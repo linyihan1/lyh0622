@@ -73,6 +73,32 @@
             window.clearInterval(lyhBannerTimer);
         });
         box.addEventListener("mouseleave", lyhStart);
+
+        /* 手机端手指左右滑动切换（滑动距离超过 40px 且横向位移更大时生效） */
+        var lyhStartX = 0;
+        var lyhStartY = 0;
+        var lyhTouching = false;
+        box.addEventListener("touchstart", function (event) {
+            var touch = event.touches[0];
+            lyhStartX = touch.clientX;
+            lyhStartY = touch.clientY;
+            lyhTouching = true;
+            window.clearInterval(lyhBannerTimer);
+        }, { passive: true });
+        box.addEventListener("touchend", function (event) {
+            if (!lyhTouching) {
+                return;
+            }
+            lyhTouching = false;
+            var touch = event.changedTouches[0];
+            var dy = touch.clientY - lyhStartY;
+            var dx = touch.clientX - lyhStartX;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                lyhGoTo(dx < 0 ? lyhBannerIndex + 1 : lyhBannerIndex - 1);
+            }
+            lyhStart();
+        }, { passive: true });
+
         lyhStart();
     }
 

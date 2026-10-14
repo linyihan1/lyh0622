@@ -200,6 +200,8 @@ window.LYH = (function () {
             var total = lyhCart.count();
             Array.prototype.forEach.call(nodes, function (node) {
                 node.textContent = total;
+                /* 数量为 0 时不显示角标，更接近 App 的观感 */
+                node.style.display = total > 0 ? "" : "none";
             });
         }
     };
