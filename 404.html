@@ -9,9 +9,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>页面走丢了 · 唯品会特卖商城 - 24002120622 林奕含</title>
     <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <!-- 默认手机版：右下角按钮可切换电脑版，选择会被记住 -->
+    <script>(function () {
+        var lyhMode = "mobile";
+        try { lyhMode = window.localStorage.getItem("lyh_view") || "mobile"; } catch (lyhErr) { }
+        if (lyhMode !== "desktop") { document.documentElement.className += " lyh-app"; }
+    })();</script>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 <!-- ===================== 网站头部 ===================== -->
@@ -62,5 +69,6 @@
 <script src="js/icons.js"></script>
 <script src="js/mock-fallback.js"></script>
 <script src="js/common.js"></script>
+<script src="js/mobile.js"></script>
 </body>
 </html>

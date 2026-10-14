@@ -12,9 +12,16 @@
     <meta name="description" content="唯品会特卖商城教学演示站点 - 高级网页设计I 课程作品 - 24002120622 林奕含">
     <title>唯品会特卖商城 · 首页 - 24002120622 林奕含</title>
     <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <!-- 默认手机版：右下角按钮可切换电脑版，选择会被记住 -->
+    <script>(function () {
+        var lyhMode = "mobile";
+        try { lyhMode = window.localStorage.getItem("lyh_view") || "mobile"; } catch (lyhErr) { }
+        if (lyhMode !== "desktop") { document.documentElement.className += " lyh-app"; }
+    })();</script>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 <div class="lyh-api-warn">
@@ -50,7 +57,7 @@
             <img src="images/logo.svg" alt="唯品会">
         </a>
         <div class="lyh-search">
-            <input type="text" class="lyh-search-input" placeholder="搜索商品 / 品牌（试试“毛呢大衣”）" aria-label="搜索商品">
+            <input type="text" class="lyh-search-input" placeholder="搜索商品 / 品牌" aria-label="搜索商品">
             <button type="button" class="lyh-search-btn">
                 <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-search"></use></svg>
                 <span>搜索</span>
@@ -281,6 +288,7 @@
 <script src="js/icons.js"></script>
 <script src="js/mock-fallback.js"></script>
 <script src="js/common.js"></script>
+<script src="js/mobile.js"></script>
 <script src="js/index.js"></script>
 </body>
 </html>
