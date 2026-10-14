@@ -1,0 +1,1298 @@
+@charset "utf-8";
+/* ==========================================================================
+   唯品会特卖商城 · 手机版（App 风格）样式
+   学号：24002120622   姓名：林奕含   班级：商务24006
+   说明：站点默认以手机版呈现：顶部搜索栏 + 内容区 + 底部 Tab 栏。
+        在 html 上添加 lyh-app 类即启用本文件中的全部规则（js/mobile.js 会自动添加），
+        点右下角按钮可切换为电脑版（html 上的 lyh-desktop 类）。
+        宽屏下手机版以 430px 的手机画面居中显示，方便在电脑上预览。
+   ========================================================================== */
+
+/* ============ 尺寸变量（两种模式共用） ============ */
+:root {
+    --lyh-appbar-h: 56px;
+    --lyh-tabbar-h: 54px;
+    --lyh-app-max: 430px;
+}
+
+/* ==========================================================================
+   1. 全局：容器、字体、页面留白
+   ========================================================================== */
+html.lyh-app body {
+    padding-bottom: calc(var(--lyh-tabbar-h) + 18px);
+    font-size: 13px;
+    background: var(--lyh-bg);
+    -webkit-tap-highlight-color: transparent;
+}
+
+html.lyh-app .lyh-container,
+html.lyh-app .lyh-container-fluid {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 12px;
+}
+
+html.lyh-app .lyh-panel,
+html.lyh-app .lyh-card {
+    padding: 14px;
+}
+
+html.lyh-app .lyh-section-title {
+    margin: 18px 0 10px;
+    padding-left: 9px;
+    border-left-width: 3px;
+    font-size: 16px;
+}
+
+html.lyh-app .lyh-section-title .lyh-section-sub {
+    display: none;
+}
+
+html.lyh-app .lyh-tabs {
+    overflow-x: auto;
+}
+
+html.lyh-app .lyh-tab {
+    flex: 0 0 auto;
+    padding: 9px 12px;
+    font-size: 13px;
+}
+
+/* 移动端取消桌面的悬停位移效果 */
+html.lyh-app .lyh-goods-card:hover,
+html.lyh-app .lyh-brand-item:hover,
+html.lyh-app .lyh-help-cate a:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+html.lyh-app .lyh-to-top {
+    display: none;
+}
+
+html.lyh-app .lyh-api-warn {
+    padding: 7px 12px;
+    font-size: 12px;
+    text-align: left;
+}
+
+/* 横向滚动条在手机上隐藏 */
+html.lyh-app .lyh-nav-list::-webkit-scrollbar,
+html.lyh-app .lyh-filter-opts::-webkit-scrollbar,
+html.lyh-app .lyh-session-list::-webkit-scrollbar,
+html.lyh-app .lyh-aside-menu::-webkit-scrollbar,
+html.lyh-app .lyh-admin-menu::-webkit-scrollbar,
+html.lyh-app .lyh-admin-table-wrap::-webkit-scrollbar,
+html.lyh-app .lyh-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* ==========================================================================
+   2. 顶部：隐藏桌面工具条，头部变成搜索栏
+   ========================================================================== */
+html.lyh-app .lyh-topbar {
+    display: none;
+}
+
+html.lyh-app .lyh-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: var(--lyh-appbar-h);
+    padding: 0;
+    border-bottom: 1px solid var(--lyh-line);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(6px);
+}
+
+html.lyh-app .lyh-header-inner {
+    height: var(--lyh-appbar-h);
+    gap: 10px;
+}
+
+html.lyh-app .lyh-logo img {
+    width: 84px;
+}
+
+html.lyh-app .lyh-search {
+    flex: 1;
+    width: auto;
+}
+
+html.lyh-app .lyh-search-input {
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 17px;
+    background: #f2f2f5;
+    font-size: 13px;
+}
+
+html.lyh-app .lyh-search-btn {
+    width: 40px;
+    height: 34px;
+    border-radius: 17px;
+    margin-left: 6px;
+    font-size: 0;
+}
+
+html.lyh-app .lyh-search-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+html.lyh-app .lyh-search-hot {
+    top: 40px;
+    padding: 8px 12px;
+}
+
+html.lyh-app .lyh-header-tools {
+    gap: 0;
+}
+
+html.lyh-app .lyh-cart {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+}
+
+html.lyh-app .lyh-cart > span:not(.lyh-cart-num) {
+    display: none;
+}
+
+html.lyh-app .lyh-cart svg {
+    width: 22px;
+    height: 22px;
+}
+
+html.lyh-app .lyh-cart-num {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border: 1px solid #fff;
+    font-size: 10px;
+    line-height: 14px;
+}
+
+html.lyh-app .lyh-user {
+    display: none;
+}
+
+/* 主导航 → 横向滚动分类条 */
+html.lyh-app .lyh-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--lyh-line);
+}
+
+html.lyh-app .lyh-nav-cate {
+    display: none;
+}
+
+html.lyh-app .lyh-nav-inner {
+    padding: 0 4px;
+}
+
+html.lyh-app .lyh-nav-list {
+    height: 40px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+html.lyh-app .lyh-nav-list a {
+    height: 40px;
+    padding: 0 12px;
+    color: var(--lyh-text-sub);
+    font-size: 13px;
+    line-height: 40px;
+    white-space: nowrap;
+}
+
+html.lyh-app .lyh-nav-list a:hover {
+    background: transparent;
+    color: var(--lyh-pink);
+}
+
+html.lyh-app .lyh-nav-list .lyh-nav-active {
+    background: transparent;
+    color: var(--lyh-pink);
+    font-weight: bold;
+    box-shadow: inset 0 -2px 0 var(--lyh-pink);
+}
+
+/* 面包屑 */
+html.lyh-app .lyh-crumb {
+    padding: 10px 0 6px;
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   3. 底部 Tab 栏
+   ========================================================================== */
+.lyh-tabbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 70;
+    display: flex;
+    max-width: var(--lyh-app-max);
+    height: var(--lyh-tabbar-h);
+    margin: 0 auto;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--lyh-line);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+}
+
+.lyh-tabbar-item {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    color: #9a9aa5;
+    font-size: 11px;
+}
+
+.lyh-tabbar-item svg {
+    width: 22px;
+    height: 22px;
+}
+
+.lyh-tabbar-item.lyh-tabbar-on {
+    color: var(--lyh-pink);
+    font-weight: bold;
+}
+
+.lyh-tabbar-badge {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    min-width: 16px;
+    height: 16px;
+    margin-left: 6px;
+    padding: 0 4px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    background: var(--lyh-pink);
+    color: #fff;
+    font-size: 10px;
+    font-style: normal;
+    line-height: 14px;
+    text-align: center;
+}
+
+html:not(.lyh-app) .lyh-tabbar {
+    display: none;
+}
+
+/* ==========================================================================
+   4. 手机版 / 电脑版 切换按钮
+   ========================================================================== */
+.lyh-view-toggle {
+    position: fixed;
+    right: 12px;
+    bottom: calc(var(--lyh-tabbar-h) + 14px);
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.lyh-view-toggle svg {
+    width: 14px;
+    height: 14px;
+}
+
+.lyh-view-toggle:hover {
+    background: var(--lyh-pink);
+    color: #fff;
+}
+
+html:not(.lyh-app) .lyh-view-toggle {
+    bottom: 22px;
+}
+
+/* 宽屏下的手机画面居中对齐 */
+@media (min-width: 760px) {
+    html.lyh-app {
+        background: #e4e4ec;
+        background-image: radial-gradient(circle at 50% 0, #f3f3f8 0%, #e4e4ec 60%);
+    }
+
+    html.lyh-app body {
+        max-width: var(--lyh-app-max);
+        margin: 0 auto;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 18px 50px rgba(0, 0, 0, 0.14);
+    }
+
+    html.lyh-app .lyh-view-toggle {
+        right: calc(50% - var(--lyh-app-max) / 2 + 12px);
+    }
+}
+
+/* ==========================================================================
+   5. 首页
+   ========================================================================== */
+html.lyh-app .lyh-index-top {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+html.lyh-app .lyh-index-aside {
+    display: block;
+    flex: none;
+}
+
+html.lyh-app .lyh-notice {
+    display: none;
+}
+
+html.lyh-app .lyh-banner,
+html.lyh-app .lyh-banner-track,
+html.lyh-app .lyh-banner-slide {
+    height: 168px;
+}
+
+html.lyh-app .lyh-banner-text {
+    top: 22px;
+    left: 18px;
+}
+
+html.lyh-app .lyh-banner-title {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+html.lyh-app .lyh-banner-tag {
+    margin-bottom: 8px;
+    padding: 2px 10px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-banner-desc {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-banner-btn {
+    display: inline-flex;
+    height: 32px;
+    margin-top: 14px;
+    padding: 0 16px;
+    font-size: 13px;
+}
+
+html.lyh-app .lyh-banner-arrow {
+    width: 30px;
+    height: 44px;
+    margin-top: -22px;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.16);
+}
+
+html.lyh-app .lyh-cate-nav {
+    flex-wrap: wrap;
+    gap: 4px 0;
+    padding: 14px 6px;
+}
+
+html.lyh-app .lyh-cate-nav a {
+    flex: 0 0 25%;
+    gap: 6px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-cate-nav img {
+    width: 46px;
+    height: 46px;
+}
+
+html.lyh-app .lyh-quick-entry a {
+    padding: 12px 0;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-flashsale {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px;
+}
+
+html.lyh-app .lyh-flashsale-title {
+    font-size: 18px;
+}
+
+html.lyh-app .lyh-flashsale-title span {
+    display: block;
+    margin: 4px 0 0;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-countdown {
+    gap: 6px;
+    font-size: 13px;
+}
+
+html.lyh-app .lyh-countdown-box {
+    min-width: 38px;
+    padding: 4px 8px;
+    font-size: 17px;
+}
+
+html.lyh-app .lyh-chart {
+    gap: 10px;
+    height: 96px;
+}
+
+html.lyh-app .lyh-chart-bar {
+    width: 20px;
+}
+
+html.lyh-app .lyh-brand-wall {
+    gap: 8px;
+}
+
+html.lyh-app .lyh-brand-item {
+    width: calc((100% - 24px) / 4);
+    padding: 10px 4px;
+}
+
+html.lyh-app .lyh-brand-logo {
+    height: 30px;
+    font-size: 11px;
+}
+
+html.lyh-app .lyh-brand-item small {
+    font-size: 11px;
+}
+
+html.lyh-app .lyh-promise {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    margin-top: 18px;
+}
+
+html.lyh-app .lyh-promise-item {
+    flex: 0 0 calc(50% - 6px);
+    gap: 8px;
+}
+
+html.lyh-app .lyh-promise-item svg {
+    width: 26px;
+    height: 26px;
+}
+
+html.lyh-app .lyh-promise-item h4 {
+    font-size: 13px;
+}
+
+html.lyh-app .lyh-promise-item p {
+    font-size: 11px;
+}
+
+/* ==========================================================================
+   6. 商品卡片与列表（通用）
+   ========================================================================== */
+html.lyh-app .lyh-goods-list {
+    gap: 10px;
+}
+
+html.lyh-app .lyh-goods-list-col4 .lyh-goods-card,
+html.lyh-app .lyh-goods-list-col5 .lyh-goods-card,
+html.lyh-app .lyh-skeleton-card {
+    width: calc((100% - 10px) / 2);
+}
+
+html.lyh-app .lyh-skeleton-card {
+    height: 240px;
+}
+
+html.lyh-app .lyh-goods-info {
+    padding: 8px 10px 10px;
+}
+
+html.lyh-app .lyh-goods-brand {
+    font-size: 11px;
+}
+
+html.lyh-app .lyh-goods-title {
+    height: 38px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+html.lyh-app .lyh-goods-discount {
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-goods-fav {
+    width: 26px;
+    height: 26px;
+}
+
+html.lyh-app .lyh-price-now {
+    font-size: 17px;
+}
+
+html.lyh-app .lyh-price-old,
+html.lyh-app .lyh-price-off,
+html.lyh-app .lyh-goods-tag {
+    font-size: 11px;
+}
+
+html.lyh-app .lyh-goods-metas {
+    font-size: 11px;
+}
+
+/* ==========================================================================
+   7. 栏目页
+   ========================================================================== */
+html.lyh-app .lyh-filter {
+    padding: 4px 12px 10px;
+}
+
+html.lyh-app .lyh-filter-row {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 0;
+}
+
+html.lyh-app .lyh-filter-label {
+    flex: none;
+    padding-top: 0;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-filter-opts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+}
+
+html.lyh-app .lyh-filter-opt {
+    flex: 0 0 auto;
+    padding: 4px 11px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+html.lyh-app .lyh-sortbar {
+    position: sticky;
+    top: var(--lyh-appbar-h);
+    z-index: 50;
+    gap: 8px;
+    margin: 10px 0;
+    padding: 8px 12px;
+}
+
+html.lyh-app .lyh-sort-list {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+html.lyh-app .lyh-sort-item {
+    flex: 0 0 auto;
+    height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+html.lyh-app .lyh-sort-total {
+    flex: 0 0 auto;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-pager {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 18px 0 6px;
+}
+
+html.lyh-app .lyh-pager-btn {
+    min-width: 32px;
+    height: 32px;
+    font-size: 12px;
+    line-height: 30px;
+}
+
+html.lyh-app .lyh-pager-total {
+    flex: 0 0 100%;
+    margin: 0 0 4px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   8. 商品详情页
+   ========================================================================== */
+html.lyh-app .lyh-detail-main {
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    background: transparent;
+}
+
+html.lyh-app .lyh-gallery {
+    flex: none;
+    max-width: 100%;
+}
+
+html.lyh-app .lyh-gallery-stage {
+    border: 0;
+    border-radius: 0;
+}
+
+html.lyh-app .lyh-gallery-thumbs {
+    gap: 8px;
+    padding: 10px 12px 0;
+}
+
+html.lyh-app .lyh-gallery-thumb {
+    width: 62px;
+    height: 62px;
+}
+
+html.lyh-app .lyh-detail-info {
+    padding: 14px;
+    border-radius: 10px;
+    background: #fff;
+    margin: 0 12px;
+}
+
+html.lyh-app .lyh-detail-title {
+    font-size: 17px;
+}
+
+html.lyh-app .lyh-detail-pricebox {
+    gap: 10px;
+    margin: 12px 0;
+    padding: 12px 14px;
+}
+
+html.lyh-app .lyh-detail-pricebox .lyh-price-now {
+    font-size: 26px;
+}
+
+html.lyh-app .lyh-detail-pricebox .lyh-price-now .lyh-price-symbol {
+    font-size: 15px;
+}
+
+html.lyh-app .lyh-detail-row {
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 0;
+}
+
+html.lyh-app .lyh-detail-spec {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-detail-service {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12px;
+}
+
+/* 底部购买操作栏 */
+html.lyh-app .lyh-detail-actions {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 75;
+    max-width: var(--lyh-app-max);
+    margin: 0 auto;
+    padding: 8px 12px;
+    border-top: 1px solid var(--lyh-line);
+    background: #fff;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+}
+
+html.lyh-app .lyh-detail-add-js,
+html.lyh-app .lyh-detail-buy-js {
+    flex: 1;
+    height: 42px;
+    padding: 0 8px;
+    font-size: 14px;
+}
+
+html.lyh-app .lyh-detail-fav-js {
+    flex: 0 0 48px;
+    height: 42px;
+    padding: 0;
+}
+
+html.lyh-app .lyh-detail-fav-js span {
+    display: none;
+}
+
+html.lyh-app.lyh-page-detail .lyh-tabbar {
+    display: none;
+}
+
+html.lyh-app.lyh-page-detail body {
+    padding-bottom: 72px;
+}
+
+html.lyh-app .lyh-detail-body {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+html.lyh-app .lyh-detail-content,
+html.lyh-app .lyh-aside-card {
+    padding: 14px;
+}
+
+html.lyh-app .lyh-detail-param dl {
+    width: 100%;
+}
+
+html.lyh-app .lyh-detail-param dt {
+    flex: 0 0 78px;
+}
+
+html.lyh-app .lyh-detail-desc img {
+    width: 100%;
+}
+
+html.lyh-app .lyh-detail-aside {
+    flex: none;
+}
+
+/* ==========================================================================
+   9. 购物车
+   ========================================================================== */
+html.lyh-app .lyh-cart-page {
+    padding: 6px 12px 12px;
+}
+
+html.lyh-app .lyh-cart-head {
+    display: none;
+}
+
+html.lyh-app .lyh-cart-row {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    grid-template-areas:
+        "check goods op"
+        ".     num   sum";
+    align-items: center;
+    gap: 6px 8px;
+    padding: 12px 0;
+}
+
+html.lyh-app .lyh-cart-col-check { grid-area: check; flex: none; }
+html.lyh-app .lyh-cart-col-goods { grid-area: goods; }
+html.lyh-app .lyh-cart-col-op { grid-area: op; flex: none; }
+html.lyh-app .lyh-cart-col-num { grid-area: num; flex: none; text-align: left; }
+html.lyh-app .lyh-cart-col-sum { grid-area: sum; flex: none; }
+html.lyh-app .lyh-cart-col-price { display: none; }
+
+html.lyh-app .lyh-cart-goods img {
+    width: 74px;
+    height: 74px;
+}
+
+html.lyh-app .lyh-cart-goods-info h4 {
+    font-size: 13px;
+    max-height: 40px;
+}
+
+html.lyh-app .lyh-cart-goods-spec {
+    font-size: 11px;
+}
+
+html.lyh-app .lyh-stepper-btn {
+    width: 28px;
+    height: 28px;
+}
+
+html.lyh-app .lyh-stepper-num {
+    width: 44px;
+    height: 28px;
+}
+
+html.lyh-app .lyh-cart-bar {
+    position: fixed;
+    right: 0;
+    bottom: var(--lyh-tabbar-h);
+    left: 0;
+    z-index: 74;
+    max-width: var(--lyh-app-max);
+    margin: 0 auto;
+    padding: 8px 12px;
+    border-radius: 0;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.07);
+}
+
+html.lyh-app .lyh-cart-bar-left {
+    gap: 12px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-cart-clear-js,
+html.lyh-app .lyh-cart-coupon {
+    display: none;
+}
+
+html.lyh-app .lyh-cart-bar-total strong {
+    font-size: 19px;
+}
+
+html.lyh-app .lyh-cart-pay-js {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+}
+
+html.lyh-app.lyh-page-cart body {
+    padding-bottom: calc(var(--lyh-tabbar-h) + 76px);
+}
+
+/* 购物车页底部有结算栏，切换按钮需要再上移一层 */
+html.lyh-app.lyh-page-cart .lyh-view-toggle {
+    bottom: calc(var(--lyh-tabbar-h) + 78px);
+}
+
+html.lyh-app .lyh-modal {
+    width: auto;
+    margin: 0 18px;
+}
+
+/* ==========================================================================
+   10. 限时特卖专场
+   ========================================================================== */
+html.lyh-app .lyh-session {
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+}
+
+html.lyh-app .lyh-session-list {
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+html.lyh-app .lyh-session-item {
+    flex: 0 0 auto;
+    padding: 8px 16px;
+}
+
+html.lyh-app .lyh-session-item b {
+    font-size: 15px;
+}
+
+html.lyh-app .lyh-flash-list {
+    gap: 10px;
+}
+
+html.lyh-app .lyh-flash-goods {
+    width: calc((100% - 10px) / 2);
+}
+
+html.lyh-app .lyh-flash-progress {
+    padding: 0 10px;
+}
+
+html.lyh-app .lyh-progress {
+    height: 12px;
+}
+
+/* ==========================================================================
+   11. 品牌特卖
+   ========================================================================== */
+html.lyh-app .lyh-brand-tools {
+    gap: 6px;
+}
+
+html.lyh-app .lyh-brand-search-js {
+    width: 120px;
+    height: 30px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-brand-item {
+    width: calc((100% - 16px) / 3);
+}
+
+/* ==========================================================================
+   12. 会员中心
+   ========================================================================== */
+html.lyh-app .lyh-layout {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+html.lyh-app .lyh-aside {
+    flex: none;
+    width: 100%;
+}
+
+html.lyh-app .lyh-aside-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    text-align: left;
+}
+
+html.lyh-app .lyh-aside-user img {
+    width: 46px;
+    height: 46px;
+    margin: 0;
+}
+
+html.lyh-app .lyh-aside-user h3 {
+    font-size: 15px;
+}
+
+html.lyh-app .lyh-aside-menu {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+html.lyh-app .lyh-aside-menu a {
+    flex: 0 0 auto;
+    padding: 11px 14px;
+    border-bottom: 2px solid transparent;
+    border-left: 0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+html.lyh-app .lyh-aside-menu a.lyh-aside-menu-on {
+    border-bottom-color: var(--lyh-pink);
+    background: transparent;
+}
+
+html.lyh-app .lyh-main {
+    width: 100%;
+}
+
+html.lyh-app .lyh-card-title {
+    font-size: 15px;
+}
+
+html.lyh-app .lyh-form-item {
+    flex-direction: column;
+    gap: 4px;
+}
+
+html.lyh-app .lyh-form-label {
+    flex: none;
+    padding-top: 0;
+    text-align: left;
+}
+
+html.lyh-app .lyh-form-ctrl {
+    width: 100%;
+}
+
+html.lyh-app .lyh-stat-row {
+    flex-wrap: wrap;
+}
+
+html.lyh-app .lyh-stat {
+    flex: 0 0 calc(50% - 7px);
+    padding: 14px;
+}
+
+html.lyh-app .lyh-stat-num {
+    font-size: 22px;
+}
+
+html.lyh-app .lyh-order-head {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-order-body {
+    gap: 10px;
+    padding: 12px;
+}
+
+html.lyh-app .lyh-order-body img {
+    width: 62px;
+    height: 62px;
+}
+
+html.lyh-app .lyh-order-body-info h4 {
+    font-size: 13px;
+}
+
+html.lyh-app .lyh-address,
+html.lyh-app .lyh-coupon-list .lyh-address {
+    width: 100%;
+}
+
+/* ==========================================================================
+   13. 后台管理
+   ========================================================================== */
+html.lyh-app .lyh-admin-layout {
+    flex-direction: column;
+    min-height: auto;
+}
+
+html.lyh-app .lyh-admin-aside {
+    flex: none;
+    width: 100%;
+}
+
+html.lyh-app .lyh-admin-logo {
+    height: 48px;
+    padding: 0 14px;
+}
+
+html.lyh-app .lyh-admin-logo img {
+    width: 96px;
+}
+
+html.lyh-app .lyh-admin-menu {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+html.lyh-app .lyh-admin-menu a {
+    flex: 0 0 auto;
+    padding: 12px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+html.lyh-app .lyh-admin-menu a span {
+    display: inline;
+}
+
+html.lyh-app .lyh-admin-top {
+    height: auto;
+    padding: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+html.lyh-app .lyh-admin-top h2 {
+    font-size: 16px;
+}
+
+html.lyh-app .lyh-admin-content {
+    padding: 12px;
+}
+
+html.lyh-app .lyh-admin-stats {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+html.lyh-app .lyh-admin-stat {
+    flex: 0 0 calc(50% - 5px);
+    padding: 14px;
+}
+
+html.lyh-app .lyh-admin-stat-num {
+    font-size: 22px;
+}
+
+html.lyh-app .lyh-admin-charts {
+    flex-direction: column;
+    gap: 12px;
+}
+
+html.lyh-app .lyh-bar-chart {
+    height: 150px;
+}
+
+html.lyh-app .lyh-donut {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+html.lyh-app .lyh-donut-legend {
+    width: 100%;
+}
+
+html.lyh-app .lyh-admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+}
+
+html.lyh-app .lyh-admin-search {
+    flex-direction: column;
+    max-width: 100%;
+}
+
+html.lyh-app .lyh-admin-search .lyh-input {
+    width: 100%;
+}
+
+html.lyh-app .lyh-admin-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+html.lyh-app .lyh-table {
+    min-width: 720px;
+}
+
+html.lyh-app .lyh-admin-pager-js {
+    padding: 0 12px;
+}
+
+/* ==========================================================================
+   14. 登录页
+   ========================================================================== */
+html.lyh-app .lyh-login {
+    min-height: 100vh;
+    padding: 24px 14px;
+    align-items: flex-start;
+}
+
+html.lyh-app .lyh-login-box {
+    flex-direction: column;
+    width: 100%;
+    border-radius: 12px;
+}
+
+html.lyh-app .lyh-login-left {
+    flex: none;
+    padding: 24px 20px;
+}
+
+html.lyh-app .lyh-login-left img.lyh-login-logo {
+    width: 132px;
+    margin-bottom: 14px;
+}
+
+html.lyh-app .lyh-login-left h2 {
+    font-size: 20px;
+}
+
+html.lyh-app .lyh-login-left p {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-login-feature {
+    display: none;
+}
+
+html.lyh-app .lyh-login-right {
+    padding: 22px 20px;
+}
+
+html.lyh-app .lyh-login-tabs {
+    gap: 20px;
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+
+html.lyh-app .lyh-login-captcha-input {
+    padding-right: 120px;
+}
+
+html.lyh-app .lyh-login-captcha {
+    width: 108px;
+}
+
+/* ==========================================================================
+   15. 帮助中心
+   ========================================================================== */
+html.lyh-app .lyh-help-cate {
+    gap: 10px;
+}
+
+html.lyh-app .lyh-help-cate a {
+    width: 100%;
+    padding: 14px;
+}
+
+html.lyh-app .lyh-help-search-js {
+    width: 130px;
+    height: 30px;
+    font-size: 12px;
+}
+
+html.lyh-app .lyh-faq-q {
+    padding: 13px 2px;
+    font-size: 14px;
+}
+
+html.lyh-app .lyh-detail-aside {
+    flex: none;
+    width: 100%;
+}
+
+/* ==========================================================================
+   16. 页脚与 404
+   ========================================================================== */
+html.lyh-app .lyh-footer {
+    margin-top: 20px;
+}
+
+html.lyh-app .lyh-footer-service,
+html.lyh-app .lyh-footer-main {
+    display: none;
+}
+
+html.lyh-app .lyh-footer-copy {
+    padding: 16px 12px;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+html.lyh-app .lyh-404 {
+    padding: 40px 16px;
+}
+
+html.lyh-app .lyh-404-code {
+    font-size: 68px;
+}
+
+html.lyh-app .lyh-404 h2 {
+    font-size: 18px;
+}
+
+html.lyh-app.lyh-page-login body {
+    padding-bottom: 0;
+}
+
+html.lyh-app.lyh-page-login .lyh-view-toggle {
+    bottom: 22px;
+}
