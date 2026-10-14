@@ -1,0 +1,394 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": [
+    {
+      "id": "VIP1048",
+      "title": "【轻奢设计】智能运动手表心率监测",
+      "brand": "HUAWEI",
+      "categoryId": "digital",
+      "categoryName": "数码",
+      "price": 899,
+      "originPrice": 1299,
+      "discount": "6.9折",
+      "sales": 9896,
+      "rating": 4.6,
+      "stock": 804,
+      "tags": [
+        "快抢",
+        "快抢"
+      ],
+      "image": "images/goods/g-34.svg",
+      "sizes": [
+        "标准版",
+        "高配版"
+      ],
+      "colors": [
+        "幻夜黑",
+        "冰晶蓝",
+        "云杉绿"
+      ],
+      "params": {
+        "品牌": "HUAWEI",
+        "货号": "LYH20260048",
+        "适用季节": "四季通用",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "长期有效"
+      },
+      "desc": "配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。",
+      "freeShip": false
+    },
+    {
+      "id": "VIP1019",
+      "title": "【补水保湿】玻尿酸精华液30ml提亮肤色",
+      "brand": "PROYA",
+      "categoryId": "beauty",
+      "categoryName": "美妆",
+      "price": 99,
+      "originPrice": 329,
+      "discount": "3折",
+      "sales": 9763,
+      "rating": 4.8,
+      "stock": 167,
+      "tags": [
+        "品牌清仓",
+        "限时直降"
+      ],
+      "image": "images/goods/g-28.svg",
+      "sizes": [
+        "30ml",
+        "50ml"
+      ],
+      "colors": [
+        "豆沙色",
+        "枫叶红",
+        "蜜桃色"
+      ],
+      "params": {
+        "品牌": "PROYA",
+        "货号": "LYH20260019",
+        "适用季节": "四季通用",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "未开封三年"
+      },
+      "desc": "质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。",
+      "freeShip": true
+    },
+    {
+      "id": "VIP1038",
+      "title": "【A类面料】新生儿爬服连体衣两件装",
+      "brand": "BABYCARE",
+      "categoryId": "baby",
+      "categoryName": "母婴",
+      "price": 79,
+      "originPrice": 219,
+      "discount": "3.6折",
+      "sales": 9526,
+      "rating": 4.6,
+      "stock": 274,
+      "tags": [
+        "满199减30",
+        "正品保障"
+      ],
+      "image": "images/goods/g-47.svg",
+      "sizes": [
+        "66cm",
+        "73cm",
+        "80cm",
+        "90cm"
+      ],
+      "colors": [
+        "奶白色",
+        "浅蓝色",
+        "浅粉色"
+      ],
+      "params": {
+        "品牌": "BABYCARE",
+        "货号": "LYH20260038",
+        "适用季节": "春秋",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "长期有效"
+      },
+      "desc": "通过A类婴幼儿纺织品检测标准，面料柔软透气，宝宝贴身穿着更安心。",
+      "freeShip": true
+    },
+    {
+      "id": "VIP1009",
+      "title": "【打底必备】纯棉圆领短袖T恤女简约百搭",
+      "brand": "MUJI",
+      "categoryId": "woman",
+      "categoryName": "女装",
+      "price": 39,
+      "originPrice": 99,
+      "discount": "3.9折",
+      "sales": 9393,
+      "rating": 4.8,
+      "stock": 537,
+      "tags": [
+        "限时直降",
+        "品牌清仓"
+      ],
+      "image": "images/goods/g-13.svg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "米白色",
+        "燕麦灰",
+        "雾霾蓝"
+      ],
+      "params": {
+        "品牌": "MUJI",
+        "货号": "LYH20260009",
+        "适用季节": "秋冬",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "长期有效"
+      },
+      "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+      "freeShip": true
+    },
+    {
+      "id": "VIP1028",
+      "title": "【百搭显瘦】弹力过膝长靴女高跟",
+      "brand": "STELLA",
+      "categoryId": "shoes",
+      "categoryName": "鞋靴箱包",
+      "price": 259,
+      "originPrice": 799,
+      "discount": "3.2折",
+      "sales": 9156,
+      "rating": 4.6,
+      "stock": 644,
+      "tags": [
+        "七天无理由",
+        "七天无理由"
+      ],
+      "image": "images/goods/g-20.svg",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        "米白色",
+        "黑色",
+        "焦糖色"
+      ],
+      "params": {
+        "品牌": "STELLA",
+        "货号": "LYH20260028",
+        "适用季节": "秋冬",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "长期有效"
+      },
+      "desc": "鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。",
+      "freeShip": false
+    },
+    {
+      "id": "VIP1047",
+      "title": "【运动防水】挂脖式蓝牙耳机长续航",
+      "brand": "EDIFIER",
+      "categoryId": "digital",
+      "categoryName": "数码",
+      "price": 199,
+      "originPrice": 399,
+      "discount": "5折",
+      "sales": 8919,
+      "rating": 4.9,
+      "stock": 751,
+      "tags": [
+        "包邮",
+        "官方直营"
+      ],
+      "image": "images/goods/g-38.svg",
+      "sizes": [
+        "标准版",
+        "高配版"
+      ],
+      "colors": [
+        "幻夜黑",
+        "冰晶蓝",
+        "云杉绿"
+      ],
+      "params": {
+        "品牌": "EDIFIER",
+        "货号": "LYH20260047",
+        "适用季节": "四季通用",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "长期有效"
+      },
+      "desc": "配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。",
+      "freeShip": true
+    },
+    {
+      "id": "VIP1018",
+      "title": "【豆沙色】水润唇膏滋润不拔干",
+      "brand": "LANCOME",
+      "categoryId": "beauty",
+      "categoryName": "美妆",
+      "price": 129,
+      "originPrice": 269,
+      "discount": "4.8折",
+      "sales": 8786,
+      "rating": 4.6,
+      "stock": 114,
+      "tags": [
+        "正品保障",
+        "满199减30"
+      ],
+      "image": "images/goods/g-27.svg",
+      "sizes": [
+        "30ml",
+        "50ml"
+      ],
+      "colors": [
+        "豆沙色",
+        "枫叶红",
+        "蜜桃色"
+      ],
+      "params": {
+        "品牌": "LANCOME",
+        "货号": "LYH20260018",
+        "适用季节": "四季通用",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "未开封三年"
+      },
+      "desc": "质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。",
+      "freeShip": true
+    },
+    {
+      "id": "VIP1037",
+      "title": "【纯棉亲肤】婴儿连体衣春秋长袖哈衣",
+      "brand": "COTTONBABY",
+      "categoryId": "baby",
+      "categoryName": "母婴",
+      "price": 59,
+      "originPrice": 169,
+      "discount": "3.5折",
+      "sales": 8549,
+      "rating": 4.9,
+      "stock": 221,
+      "tags": [
+        "官方直营",
+        "包邮"
+      ],
+      "image": "images/goods/g-46.svg",
+      "sizes": [
+        "66cm",
+        "73cm",
+        "80cm",
+        "90cm"
+      ],
+      "colors": [
+        "奶白色",
+        "浅蓝色",
+        "浅粉色"
+      ],
+      "params": {
+        "品牌": "COTTONBABY",
+        "货号": "LYH20260037",
+        "适用季节": "春秋",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "长期有效"
+      },
+      "desc": "通过A类婴幼儿纺织品检测标准，面料柔软透气，宝宝贴身穿着更安心。",
+      "freeShip": true
+    },
+    {
+      "id": "VIP1008",
+      "title": "【学院风】圆领套头卫衣女秋冬薄款百搭上衣",
+      "brand": "ONLY",
+      "categoryId": "woman",
+      "categoryName": "女装",
+      "price": 79,
+      "originPrice": 259,
+      "discount": "3.1折",
+      "sales": 8416,
+      "rating": 4.6,
+      "stock": 484,
+      "tags": [
+        "快抢",
+        "快抢"
+      ],
+      "image": "images/goods/g-08.svg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "米白色",
+        "燕麦灰",
+        "雾霾蓝"
+      ],
+      "params": {
+        "品牌": "ONLY",
+        "货号": "LYH20260008",
+        "适用季节": "秋冬",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "长期有效"
+      },
+      "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+      "freeShip": false
+    },
+    {
+      "id": "VIP1027",
+      "title": "【秋冬新款】真皮短靴女粗跟切尔西靴",
+      "brand": "DAPHNE",
+      "categoryId": "shoes",
+      "categoryName": "鞋靴箱包",
+      "price": 199,
+      "originPrice": 599,
+      "discount": "3.3折",
+      "sales": 8179,
+      "rating": 4.9,
+      "stock": 591,
+      "tags": [
+        "品牌清仓",
+        "限时直降"
+      ],
+      "image": "images/goods/g-19.svg",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        "米白色",
+        "黑色",
+        "焦糖色"
+      ],
+      "params": {
+        "品牌": "DAPHNE",
+        "货号": "LYH20260027",
+        "适用季节": "秋冬",
+        "发货地": "广州仓",
+        "发货时效": "48小时内发货",
+        "保质期": "长期有效"
+      },
+      "desc": "鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。",
+      "freeShip": true
+    }
+  ]
+}

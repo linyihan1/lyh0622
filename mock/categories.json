@@ -1,0 +1,54 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": [
+    {
+      "id": "woman",
+      "name": "女装",
+      "icon": "images/category/cat-woman.svg",
+      "count": 9
+    },
+    {
+      "id": "man",
+      "name": "男装",
+      "icon": "images/category/cat-man.svg",
+      "count": 6
+    },
+    {
+      "id": "beauty",
+      "name": "美妆",
+      "icon": "images/category/cat-beauty.svg",
+      "count": 8
+    },
+    {
+      "id": "shoes",
+      "name": "鞋靴箱包",
+      "icon": "images/category/cat-shoes.svg",
+      "count": 13
+    },
+    {
+      "id": "baby",
+      "name": "母婴",
+      "icon": "images/category/cat-baby.svg",
+      "count": 3
+    },
+    {
+      "id": "home",
+      "name": "居家",
+      "icon": "images/category/cat-home.svg",
+      "count": 3
+    },
+    {
+      "id": "digital",
+      "name": "数码",
+      "icon": "images/category/cat-digital.svg",
+      "count": 7
+    },
+    {
+      "id": "food",
+      "name": "食品",
+      "icon": "images/category/cat-food.svg",
+      "count": 3
+    }
+  ]
+}

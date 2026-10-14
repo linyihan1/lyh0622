@@ -1,0 +1,94 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": [
+    {
+      "id": "VIP24001",
+      "nickname": "林奕含",
+      "phone": "138****6622",
+      "level": "白银会员",
+      "points": 2860,
+      "orders": 26,
+      "amount": 8620,
+      "joinDate": "2026-03-12",
+      "status": "正常"
+    },
+    {
+      "id": "VIP24002",
+      "nickname": "张明",
+      "phone": "135****1188",
+      "level": "黄金会员",
+      "points": 5420,
+      "orders": 41,
+      "amount": 15680,
+      "joinDate": "2025-11-02",
+      "status": "正常"
+    },
+    {
+      "id": "VIP24003",
+      "nickname": "王婷婷",
+      "phone": "139****7788",
+      "level": "白银会员",
+      "points": 2180,
+      "orders": 18,
+      "amount": 5240,
+      "joinDate": "2026-01-20",
+      "status": "正常"
+    },
+    {
+      "id": "VIP24004",
+      "nickname": "陈琳",
+      "phone": "137****2255",
+      "level": "钻石会员",
+      "points": 9860,
+      "orders": 63,
+      "amount": 32180,
+      "joinDate": "2025-06-08",
+      "status": "已冻结"
+    },
+    {
+      "id": "VIP24005",
+      "nickname": "刘轩",
+      "phone": "136****9911",
+      "level": "普通会员",
+      "points": 860,
+      "orders": 7,
+      "amount": 1980,
+      "joinDate": "2026-05-16",
+      "status": "正常"
+    },
+    {
+      "id": "VIP24006",
+      "nickname": "赵欣",
+      "phone": "138****3344",
+      "level": "黄金会员",
+      "points": 4720,
+      "orders": 35,
+      "amount": 12940,
+      "joinDate": "2025-09-27",
+      "status": "正常"
+    },
+    {
+      "id": "VIP24007",
+      "nickname": "孙浩然",
+      "phone": "133****5566",
+      "level": "普通会员",
+      "points": 1120,
+      "orders": 9,
+      "amount": 2460,
+      "joinDate": "2026-07-05",
+      "status": "正常"
+    },
+    {
+      "id": "VIP24008",
+      "nickname": "周雨萌",
+      "phone": "131****7788",
+      "level": "白银会员",
+      "points": 3060,
+      "orders": 29,
+      "amount": 9180,
+      "joinDate": "2026-02-11",
+      "status": "正常"
+    }
+  ]
+}

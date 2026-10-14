@@ -1,0 +1,30 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": [
+    {
+      "id": 1,
+      "image": "images/banner/banner-01.svg",
+      "tag": "品牌特卖",
+      "title": "秋冬上新 · 大牌直降",
+      "desc": "全场 1 折起，正品保障 · 七天无理由退换",
+      "link": "list.html"
+    },
+    {
+      "id": 2,
+      "image": "images/banner/banner-02.svg",
+      "tag": "限时秒杀",
+      "title": "早 10 晚 8 准时开抢",
+      "desc": "爆款直降 , 手慢无 · 每人限购 2 件",
+      "link": "flashsale.html"
+    },
+    {
+      "id": 3,
+      "image": "images/banner/banner-03.svg",
+      "tag": "美妆专场",
+      "title": "大牌美妆 低至 3 折",
+      "desc": "精华面霜口红，专柜同源 · 假一赔十",
+      "link": "list.html"
+    }
+  ]
+}

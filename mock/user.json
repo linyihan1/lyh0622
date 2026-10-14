@@ -1,0 +1,74 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "id": "VIP24002120622",
+    "nickname": "林奕含",
+    "studentNo": "24002120622",
+    "className": "商务24006",
+    "avatar": "images/avatar.svg",
+    "level": "白银会员",
+    "points": 2860,
+    "coupons": 6,
+    "favorites": 18,
+    "phone": "138****6622",
+    "email": "linyihan@example.com",
+    "gender": "女",
+    "birthday": "2006-03-18",
+    "signature": "品牌特卖的忠实用户，喜欢在换季时囤货。",
+    "notify": {
+      "sms": true,
+      "email": true,
+      "app": false
+    },
+    "addresses": [
+      {
+        "id": "a1",
+        "name": "林奕含",
+        "phone": "138****6622",
+        "isDefault": true,
+        "region": "辽宁省 大连市 甘井子区",
+        "detail": "大连东软信息学院 学生公寓 6 号楼 302"
+      },
+      {
+        "id": "a2",
+        "name": "林奕含",
+        "phone": "138****6622",
+        "isDefault": false,
+        "region": "广东省 广州市 天河区",
+        "detail": "天河路 385 号 太古汇写字楼 12 层"
+      },
+      {
+        "id": "a3",
+        "name": "林女士",
+        "phone": "139****8899",
+        "isDefault": false,
+        "region": "浙江省 杭州市 西湖区",
+        "detail": "文一西路 88 号 湖畔花园 3 幢 501"
+      }
+    ],
+    "couponList": [
+      {
+        "id": "c1",
+        "amount": 30,
+        "limit": 199,
+        "scope": "全场通用",
+        "expire": "2026-11-30"
+      },
+      {
+        "id": "c2",
+        "amount": 50,
+        "limit": 299,
+        "scope": "服饰专享",
+        "expire": "2026-10-31"
+      },
+      {
+        "id": "c3",
+        "amount": 100,
+        "limit": 599,
+        "scope": "美妆专享",
+        "expire": "2026-12-31"
+      }
+    ]
+  }
+}

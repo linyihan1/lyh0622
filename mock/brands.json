@@ -1,0 +1,102 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": [
+    {
+      "id": "b1",
+      "name": "CORALINE",
+      "cn": "珂萊",
+      "discount": "1.5折起",
+      "hot": 9821,
+      "desc": "都市女装 · 通勤优雅"
+    },
+    {
+      "id": "b2",
+      "name": "SKECHERS",
+      "cn": "斯凯奇",
+      "discount": "3折起",
+      "hot": 8760,
+      "desc": "舒适运动鞋 · 轻量减震"
+    },
+    {
+      "id": "b3",
+      "name": "PROYA",
+      "cn": "珀莱雅",
+      "discount": "4折起",
+      "hot": 7633,
+      "desc": "国货美妆 · 精华专家"
+    },
+    {
+      "id": "b4",
+      "name": "YOUNGOR",
+      "cn": "雅戈尔",
+      "discount": "2折起",
+      "hot": 6420,
+      "desc": "男装衬衫 · 免烫商务"
+    },
+    {
+      "id": "b5",
+      "name": "VICTORIA",
+      "cn": "维多利亚",
+      "discount": "2.5折起",
+      "hot": 5910,
+      "desc": "女士箱包 · 通勤托特"
+    },
+    {
+      "id": "b6",
+      "name": "LI-NING",
+      "cn": "李宁",
+      "discount": "3.5折起",
+      "hot": 5208,
+      "desc": "运动生活 · 国潮新风"
+    },
+    {
+      "id": "b7",
+      "name": "BABYCARE",
+      "cn": "babycare",
+      "discount": "5折起",
+      "hot": 4812,
+      "desc": "母婴用品 · A类面料"
+    },
+    {
+      "id": "b8",
+      "name": "HONOR",
+      "cn": "荣耀",
+      "discount": "6.5折起",
+      "hot": 4305,
+      "desc": "数码手机 · 长续航"
+    },
+    {
+      "id": "b9",
+      "name": "NIVEA",
+      "cn": "妮维雅",
+      "discount": "3折起",
+      "hot": 3980,
+      "desc": "身体护理 · 温和滋润"
+    },
+    {
+      "id": "b10",
+      "name": "IKEA",
+      "cn": "宜家",
+      "discount": "4折起",
+      "hot": 3610,
+      "desc": "家居软装 · 简约实用"
+    },
+    {
+      "id": "b11",
+      "name": "MAYBELLINE",
+      "cn": "美宝莲",
+      "discount": "2折起",
+      "hot": 3305,
+      "desc": "彩妆口红 · 持久显色"
+    },
+    {
+      "id": "b12",
+      "name": "DAPHNE",
+      "cn": "达芙妮",
+      "discount": "1.8折起",
+      "hot": 2980,
+      "desc": "女士鞋靴 · 舒适粗跟"
+    }
+  ]
+}

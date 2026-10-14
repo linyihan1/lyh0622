@@ -1,0 +1,327 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": [
+    {
+      "id": "LYH20260912001",
+      "status": "待付款",
+      "time": "2026-09-12 20:14",
+      "goods": [
+        {
+          "id": "VIP1001",
+          "title": "【秋冬新款】韩版宽松中长款毛呢大衣女气质百搭外套",
+          "brand": "CORALINE",
+          "categoryId": "woman",
+          "categoryName": "女装",
+          "price": 199,
+          "originPrice": 623,
+          "discount": "3.2折",
+          "sales": 1577,
+          "rating": 4.7,
+          "stock": 113,
+          "tags": [
+            "限时直降",
+            "品牌清仓"
+          ],
+          "image": "images/goods/g-01.svg",
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+          ],
+          "colors": [
+            "米白色",
+            "燕麦灰",
+            "雾霾蓝"
+          ],
+          "params": {
+            "品牌": "CORALINE",
+            "货号": "LYH20260001",
+            "适用季节": "秋冬",
+            "发货地": "广州仓",
+            "发货时效": "48小时内发货",
+            "保质期": "长期有效"
+          },
+          "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+          "freeShip": true,
+          "num": 1
+        },
+        {
+          "id": "VIP1016",
+          "title": "【明星同款】丝绒雾面口红持久滋润不易脱色",
+          "brand": "MAYBELLINE",
+          "categoryId": "beauty",
+          "categoryName": "美妆",
+          "price": 59,
+          "originPrice": 139,
+          "discount": "4.2折",
+          "sales": 6832,
+          "rating": 4.7,
+          "stock": 908,
+          "tags": [
+            "快抢",
+            "快抢"
+          ],
+          "image": "images/goods/g-25.svg",
+          "sizes": [
+            "30ml",
+            "50ml"
+          ],
+          "colors": [
+            "豆沙色",
+            "枫叶红",
+            "蜜桃色"
+          ],
+          "params": {
+            "品牌": "MAYBELLINE",
+            "货号": "LYH20260016",
+            "适用季节": "四季通用",
+            "发货地": "广州仓",
+            "发货时效": "48小时内发货",
+            "保质期": "未开封三年"
+          },
+          "desc": "质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。",
+          "freeShip": false,
+          "num": 2
+        }
+      ],
+      "total": 317
+    },
+    {
+      "id": "LYH20260908017",
+      "status": "待发货",
+      "time": "2026-09-08 11:02",
+      "goods": [
+        {
+          "id": "VIP1024",
+          "title": "【正品保障】经典小白鞋女百搭休闲板鞋平底运动鞋",
+          "brand": "SKECHERS",
+          "categoryId": "shoes",
+          "categoryName": "鞋靴箱包",
+          "price": 89,
+          "originPrice": 318,
+          "discount": "2.8折",
+          "sales": 5248,
+          "rating": 4.8,
+          "stock": 432,
+          "tags": [
+            "快抢",
+            "快抢"
+          ],
+          "image": "images/goods/g-16.svg",
+          "sizes": [
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40"
+          ],
+          "colors": [
+            "米白色",
+            "黑色",
+            "焦糖色"
+          ],
+          "params": {
+            "品牌": "SKECHERS",
+            "货号": "LYH20260024",
+            "适用季节": "秋冬",
+            "发货地": "广州仓",
+            "发货时效": "48小时内发货",
+            "保质期": "长期有效"
+          },
+          "desc": "鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。",
+          "freeShip": false,
+          "num": 1
+        }
+      ],
+      "total": 89
+    },
+    {
+      "id": "LYH20260901006",
+      "status": "待收货",
+      "time": "2026-09-01 09:36",
+      "goods": [
+        {
+          "id": "VIP1019",
+          "title": "【补水保湿】玻尿酸精华液30ml提亮肤色",
+          "brand": "PROYA",
+          "categoryId": "beauty",
+          "categoryName": "美妆",
+          "price": 99,
+          "originPrice": 329,
+          "discount": "3折",
+          "sales": 9763,
+          "rating": 4.8,
+          "stock": 167,
+          "tags": [
+            "品牌清仓",
+            "限时直降"
+          ],
+          "image": "images/goods/g-28.svg",
+          "sizes": [
+            "30ml",
+            "50ml"
+          ],
+          "colors": [
+            "豆沙色",
+            "枫叶红",
+            "蜜桃色"
+          ],
+          "params": {
+            "品牌": "PROYA",
+            "货号": "LYH20260019",
+            "适用季节": "四季通用",
+            "发货地": "广州仓",
+            "发货时效": "48小时内发货",
+            "保质期": "未开封三年"
+          },
+          "desc": "质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。",
+          "freeShip": true,
+          "num": 1
+        }
+      ],
+      "total": 99
+    },
+    {
+      "id": "LYH20260822009",
+      "status": "已完成",
+      "time": "2026-08-22 18:47",
+      "goods": [
+        {
+          "id": "VIP1030",
+          "title": "【轻奢风】大容量单肩手提包女通勤托特包百搭斜挎包",
+          "brand": "VICTORIA",
+          "categoryId": "shoes",
+          "categoryName": "鞋靴箱包",
+          "price": 129,
+          "originPrice": 329,
+          "discount": "3.9折",
+          "sales": 1710,
+          "rating": 4.5,
+          "stock": 750,
+          "tags": [
+            "满199减30",
+            "正品保障"
+          ],
+          "image": "images/goods/g-22.svg",
+          "sizes": [
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40"
+          ],
+          "colors": [
+            "米白色",
+            "黑色",
+            "焦糖色"
+          ],
+          "params": {
+            "品牌": "VICTORIA",
+            "货号": "LYH20260030",
+            "适用季节": "秋冬",
+            "发货地": "广州仓",
+            "发货时效": "48小时内发货",
+            "保质期": "长期有效"
+          },
+          "desc": "鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。",
+          "freeShip": true,
+          "num": 1
+        },
+        {
+          "id": "VIP1043",
+          "title": "【新品上市】5G智能手机 256G 全网通",
+          "brand": "HONOR",
+          "categoryId": "digital",
+          "categoryName": "数码",
+          "price": 1299,
+          "originPrice": 1999,
+          "discount": "6.5折",
+          "sales": 5011,
+          "rating": 4.6,
+          "stock": 539,
+          "tags": [
+            "品牌清仓",
+            "限时直降"
+          ],
+          "image": "images/goods/g-40.svg",
+          "sizes": [
+            "标准版",
+            "高配版"
+          ],
+          "colors": [
+            "幻夜黑",
+            "冰晶蓝",
+            "云杉绿"
+          ],
+          "params": {
+            "品牌": "HONOR",
+            "货号": "LYH20260043",
+            "适用季节": "四季通用",
+            "发货地": "广州仓",
+            "发货时效": "48小时内发货",
+            "保质期": "长期有效"
+          },
+          "desc": "配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。",
+          "freeShip": true,
+          "num": 1
+        }
+      ],
+      "total": 218
+    },
+    {
+      "id": "LYH20260815004",
+      "status": "已完成",
+      "time": "2026-08-15 13:20",
+      "goods": [
+        {
+          "id": "VIP1036",
+          "title": "【超轻钛架】方形金属框太阳镜男女同款",
+          "brand": "PARIM",
+          "categoryId": "shoes",
+          "categoryName": "鞋靴箱包",
+          "price": 119,
+          "originPrice": 359,
+          "discount": "3.3折",
+          "sales": 7572,
+          "rating": 4.7,
+          "stock": 168,
+          "tags": [
+            "七天无理由",
+            "七天无理由"
+          ],
+          "image": "images/goods/g-56.svg",
+          "sizes": [
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40"
+          ],
+          "colors": [
+            "米白色",
+            "黑色",
+            "焦糖色"
+          ],
+          "params": {
+            "品牌": "PARIM",
+            "货号": "LYH20260036",
+            "适用季节": "秋冬",
+            "发货地": "广州仓",
+            "发货时效": "48小时内发货",
+            "保质期": "长期有效"
+          },
+          "desc": "鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。",
+          "freeShip": false,
+          "num": 3
+        }
+      ],
+      "total": 387
+    }
+  ]
+}

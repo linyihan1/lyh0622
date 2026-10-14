@@ -1,0 +1,138 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "id": "VIP1001",
+    "title": "【秋冬新款】韩版宽松中长款毛呢大衣女气质百搭外套",
+    "brand": "CORALINE",
+    "categoryId": "woman",
+    "categoryName": "女装",
+    "price": 199,
+    "originPrice": 623,
+    "discount": "3.2折",
+    "sales": 1577,
+    "rating": 4.7,
+    "stock": 113,
+    "tags": [
+      "限时直降",
+      "品牌清仓"
+    ],
+    "image": "images/goods/g-01.svg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "米白色",
+      "燕麦灰",
+      "雾霾蓝"
+    ],
+    "params": {
+      "品牌": "CORALINE",
+      "货号": "LYH20260001",
+      "适用季节": "秋冬",
+      "发货地": "广州仓",
+      "发货时效": "48小时内发货",
+      "保质期": "长期有效"
+    },
+    "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+    "freeShip": true,
+    "thumbs": [
+      "images/goods/g-01.svg",
+      "images/goods/g-02.svg",
+      "images/goods/g-03.svg"
+    ],
+    "detailImages": [
+      "images/goods/g-01.svg",
+      "images/goods/g-02.svg",
+      "images/goods/g-03.svg"
+    ],
+    "services": [
+      "正品保障",
+      "七天无理由退换",
+      "满199包邮",
+      "极速退款"
+    ],
+    "comments": [
+      {
+        "id": "CM001",
+        "user": "林**含",
+        "avatar": "images/avatar.svg",
+        "star": 5,
+        "spec": "米白色 / M",
+        "text": "尺码很准，面料比想象中厚实，做工也没得挑，这个价格买到很值。",
+        "tags": [
+          "尺码标准",
+          "面料舒适"
+        ],
+        "time": "2026-09-11"
+      },
+      {
+        "id": "CM002",
+        "user": "张**明",
+        "avatar": "images/avatar.svg",
+        "star": 5,
+        "spec": "米白色 / M",
+        "text": "物流很快，包装完好，实物和图片几乎没有差别，会回购。",
+        "tags": [
+          "物流快",
+          "包装好"
+        ],
+        "time": "2026-09-12"
+      },
+      {
+        "id": "CM003",
+        "user": "王**婷",
+        "avatar": "images/avatar.svg",
+        "star": 4,
+        "spec": "米白色 / M",
+        "text": "颜色比图片略深一点，但很百搭，整体还是满意的。",
+        "tags": [
+          "颜色好看"
+        ],
+        "time": "2026-09-13"
+      },
+      {
+        "id": "CM004",
+        "user": "陈**琳",
+        "avatar": "images/avatar.svg",
+        "star": 5,
+        "spec": "米白色 / M",
+        "text": "第二次买了，质量稳定，洗过一次也没有变形起球。",
+        "tags": [
+          "耐穿",
+          "不起球"
+        ],
+        "time": "2026-09-14"
+      },
+      {
+        "id": "CM005",
+        "user": "刘**轩",
+        "avatar": "images/avatar.svg",
+        "star": 5,
+        "spec": "米白色 / M",
+        "text": "客服态度不错，帮我把尺码问题解释清楚了，推荐。",
+        "tags": [
+          "客服耐心"
+        ],
+        "time": "2026-09-15"
+      },
+      {
+        "id": "CM006",
+        "user": "赵**欣",
+        "avatar": "images/avatar.svg",
+        "star": 4,
+        "spec": "米白色 / M",
+        "text": "版型显瘦，就是细节线头有点多，剪一下就好。",
+        "tags": [
+          "显瘦"
+        ],
+        "time": "2026-09-16"
+      }
+    ],
+    "commentTotal": 1286
+  }
+}

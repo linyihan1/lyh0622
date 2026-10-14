@@ -1,0 +1,1154 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "sessions": [
+      {
+        "id": "s1",
+        "name": "服饰专场",
+        "time": "10:00",
+        "state": "抢购中",
+        "progress": 72
+      },
+      {
+        "id": "s2",
+        "name": "美妆专场",
+        "time": "14:00",
+        "state": "即将开始",
+        "progress": 35
+      },
+      {
+        "id": "s3",
+        "name": "鞋包专场",
+        "time": "20:00",
+        "state": "即将开始",
+        "progress": 18
+      },
+      {
+        "id": "s4",
+        "name": "家居专场",
+        "time": "22:00",
+        "state": "已结束",
+        "progress": 100
+      }
+    ],
+    "goods": [
+      {
+        "id": "VIP1001",
+        "title": "【秋冬新款】韩版宽松中长款毛呢大衣女气质百搭外套",
+        "brand": "CORALINE",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 199,
+        "originPrice": 623,
+        "discount": "3.2折",
+        "sales": 1577,
+        "rating": 4.7,
+        "stock": 113,
+        "tags": [
+          "限时直降",
+          "品牌清仓"
+        ],
+        "image": "images/goods/g-01.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "CORALINE",
+          "货号": "LYH20260001",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1002",
+        "title": "【加厚显瘦】双面呢羊毛大衣女小个子短款外套",
+        "brand": "MIYAN",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 259,
+        "originPrice": 899,
+        "discount": "2.9折",
+        "sales": 2554,
+        "rating": 4.9,
+        "stock": 166,
+        "tags": [
+          "正品保障",
+          "满199减30"
+        ],
+        "image": "images/goods/g-02.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "MIYAN",
+          "货号": "LYH20260002",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1003",
+        "title": "【职场通勤】长款风衣外套女收腰显瘦",
+        "brand": "JORYA",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 289,
+        "originPrice": 999,
+        "discount": "2.9折",
+        "sales": 3531,
+        "rating": 4.6,
+        "stock": 219,
+        "tags": [
+          "品牌清仓",
+          "限时直降"
+        ],
+        "image": "images/goods/g-03.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "JORYA",
+          "货号": "LYH20260003",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1004",
+        "title": "【法式复古】碎花雪纺连衣裙女收腰显瘦中长裙",
+        "brand": "LILY",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 139,
+        "originPrice": 459,
+        "discount": "3折",
+        "sales": 4508,
+        "rating": 4.8,
+        "stock": 272,
+        "tags": [
+          "七天无理由",
+          "七天无理由"
+        ],
+        "image": "images/goods/g-04.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "LILY",
+          "货号": "LYH20260004",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": false
+      },
+      {
+        "id": "VIP1010",
+        "title": "【免烫商务】男士长袖衬衫修身正装白衬衫",
+        "brand": "YOUNGOR",
+        "categoryId": "man",
+        "categoryName": "男装",
+        "price": 129,
+        "originPrice": 399,
+        "discount": "3.2折",
+        "sales": 970,
+        "rating": 4.5,
+        "stock": 590,
+        "tags": [
+          "正品保障",
+          "满199减30"
+        ],
+        "image": "images/goods/g-10.svg",
+        "sizes": [
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "colors": [
+          "商务黑",
+          "藏青色",
+          "浅灰色"
+        ],
+        "params": {
+          "品牌": "YOUNGOR",
+          "货号": "LYH20260010",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1011",
+        "title": "【休闲格纹】男士加绒保暖衬衫秋冬外套",
+        "brand": "GXG",
+        "categoryId": "man",
+        "categoryName": "男装",
+        "price": 149,
+        "originPrice": 459,
+        "discount": "3.2折",
+        "sales": 1947,
+        "rating": 4.7,
+        "stock": 643,
+        "tags": [
+          "品牌清仓",
+          "限时直降"
+        ],
+        "image": "images/goods/g-11.svg",
+        "sizes": [
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "colors": [
+          "商务黑",
+          "藏青色",
+          "浅灰色"
+        ],
+        "params": {
+          "品牌": "GXG",
+          "货号": "LYH20260011",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1012",
+        "title": "【基础百搭】男士纯棉短袖T恤宽松半袖",
+        "brand": "SEMIR",
+        "categoryId": "man",
+        "categoryName": "男装",
+        "price": 49,
+        "originPrice": 139,
+        "discount": "3.5折",
+        "sales": 2924,
+        "rating": 4.9,
+        "stock": 696,
+        "tags": [
+          "七天无理由",
+          "七天无理由"
+        ],
+        "image": "images/goods/g-14.svg",
+        "sizes": [
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "colors": [
+          "商务黑",
+          "藏青色",
+          "浅灰色"
+        ],
+        "params": {
+          "品牌": "SEMIR",
+          "货号": "LYH20260012",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。",
+        "freeShip": false
+      },
+      {
+        "id": "VIP1013",
+        "title": "【羊毛混纺】男士中长款大衣双面呢外套",
+        "brand": "JODOLL",
+        "categoryId": "man",
+        "categoryName": "男装",
+        "price": 329,
+        "originPrice": 1099,
+        "discount": "3折",
+        "sales": 3901,
+        "rating": 4.6,
+        "stock": 749,
+        "tags": [
+          "官方直营",
+          "包邮"
+        ],
+        "image": "images/goods/g-03.svg",
+        "sizes": [
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "colors": [
+          "商务黑",
+          "藏青色",
+          "浅灰色"
+        ],
+        "params": {
+          "品牌": "JODOLL",
+          "货号": "LYH20260013",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1016",
+        "title": "【明星同款】丝绒雾面口红持久滋润不易脱色",
+        "brand": "MAYBELLINE",
+        "categoryId": "beauty",
+        "categoryName": "美妆",
+        "price": 59,
+        "originPrice": 139,
+        "discount": "4.2折",
+        "sales": 6832,
+        "rating": 4.7,
+        "stock": 908,
+        "tags": [
+          "快抢",
+          "快抢"
+        ],
+        "image": "images/goods/g-25.svg",
+        "sizes": [
+          "30ml",
+          "50ml"
+        ],
+        "colors": [
+          "豆沙色",
+          "枫叶红",
+          "蜜桃色"
+        ],
+        "params": {
+          "品牌": "MAYBELLINE",
+          "货号": "LYH20260016",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "未开封三年"
+        },
+        "desc": "质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。",
+        "freeShip": false
+      },
+      {
+        "id": "VIP1017",
+        "title": "【枫叶红】哑光唇釉显白保湿滋润",
+        "brand": "3CE",
+        "categoryId": "beauty",
+        "categoryName": "美妆",
+        "price": 69,
+        "originPrice": 169,
+        "discount": "4.1折",
+        "sales": 7809,
+        "rating": 4.9,
+        "stock": 61,
+        "tags": [
+          "限时直降",
+          "品牌清仓"
+        ],
+        "image": "images/goods/g-26.svg",
+        "sizes": [
+          "30ml",
+          "50ml"
+        ],
+        "colors": [
+          "豆沙色",
+          "枫叶红",
+          "蜜桃色"
+        ],
+        "params": {
+          "品牌": "3CE",
+          "货号": "LYH20260017",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "未开封三年"
+        },
+        "desc": "质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1018",
+        "title": "【豆沙色】水润唇膏滋润不拔干",
+        "brand": "LANCOME",
+        "categoryId": "beauty",
+        "categoryName": "美妆",
+        "price": 129,
+        "originPrice": 269,
+        "discount": "4.8折",
+        "sales": 8786,
+        "rating": 4.6,
+        "stock": 114,
+        "tags": [
+          "正品保障",
+          "满199减30"
+        ],
+        "image": "images/goods/g-27.svg",
+        "sizes": [
+          "30ml",
+          "50ml"
+        ],
+        "colors": [
+          "豆沙色",
+          "枫叶红",
+          "蜜桃色"
+        ],
+        "params": {
+          "品牌": "LANCOME",
+          "货号": "LYH20260018",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "未开封三年"
+        },
+        "desc": "质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1019",
+        "title": "【补水保湿】玻尿酸精华液30ml提亮肤色",
+        "brand": "PROYA",
+        "categoryId": "beauty",
+        "categoryName": "美妆",
+        "price": 99,
+        "originPrice": 329,
+        "discount": "3折",
+        "sales": 9763,
+        "rating": 4.8,
+        "stock": 167,
+        "tags": [
+          "品牌清仓",
+          "限时直降"
+        ],
+        "image": "images/goods/g-28.svg",
+        "sizes": [
+          "30ml",
+          "50ml"
+        ],
+        "colors": [
+          "豆沙色",
+          "枫叶红",
+          "蜜桃色"
+        ],
+        "params": {
+          "品牌": "PROYA",
+          "货号": "LYH20260019",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "未开封三年"
+        },
+        "desc": "质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1024",
+        "title": "【正品保障】经典小白鞋女百搭休闲板鞋平底运动鞋",
+        "brand": "SKECHERS",
+        "categoryId": "shoes",
+        "categoryName": "鞋靴箱包",
+        "price": 89,
+        "originPrice": 318,
+        "discount": "2.8折",
+        "sales": 5248,
+        "rating": 4.8,
+        "stock": 432,
+        "tags": [
+          "快抢",
+          "快抢"
+        ],
+        "image": "images/goods/g-16.svg",
+        "sizes": [
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40"
+        ],
+        "colors": [
+          "米白色",
+          "黑色",
+          "焦糖色"
+        ],
+        "params": {
+          "品牌": "SKECHERS",
+          "货号": "LYH20260024",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。",
+        "freeShip": false
+      },
+      {
+        "id": "VIP1025",
+        "title": "【轻便透气】女款运动跑步鞋减震软底",
+        "brand": "ANTA",
+        "categoryId": "shoes",
+        "categoryName": "鞋靴箱包",
+        "price": 129,
+        "originPrice": 399,
+        "discount": "3.2折",
+        "sales": 6225,
+        "rating": 4.5,
+        "stock": 485,
+        "tags": [
+          "限时直降",
+          "品牌清仓"
+        ],
+        "image": "images/goods/g-17.svg",
+        "sizes": [
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40"
+        ],
+        "colors": [
+          "米白色",
+          "黑色",
+          "焦糖色"
+        ],
+        "params": {
+          "品牌": "ANTA",
+          "货号": "LYH20260025",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1026",
+        "title": "【厚底增高】百搭老爹鞋女休闲运动鞋",
+        "brand": "FILA",
+        "categoryId": "shoes",
+        "categoryName": "鞋靴箱包",
+        "price": 199,
+        "originPrice": 599,
+        "discount": "3.3折",
+        "sales": 7202,
+        "rating": 4.7,
+        "stock": 538,
+        "tags": [
+          "正品保障",
+          "满199减30"
+        ],
+        "image": "images/goods/g-18.svg",
+        "sizes": [
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40"
+        ],
+        "colors": [
+          "米白色",
+          "黑色",
+          "焦糖色"
+        ],
+        "params": {
+          "品牌": "FILA",
+          "货号": "LYH20260026",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1027",
+        "title": "【秋冬新款】真皮短靴女粗跟切尔西靴",
+        "brand": "DAPHNE",
+        "categoryId": "shoes",
+        "categoryName": "鞋靴箱包",
+        "price": 199,
+        "originPrice": 599,
+        "discount": "3.3折",
+        "sales": 8179,
+        "rating": 4.9,
+        "stock": 591,
+        "tags": [
+          "品牌清仓",
+          "限时直降"
+        ],
+        "image": "images/goods/g-19.svg",
+        "sizes": [
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40"
+        ],
+        "colors": [
+          "米白色",
+          "黑色",
+          "焦糖色"
+        ],
+        "params": {
+          "品牌": "DAPHNE",
+          "货号": "LYH20260027",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1037",
+        "title": "【纯棉亲肤】婴儿连体衣春秋长袖哈衣",
+        "brand": "COTTONBABY",
+        "categoryId": "baby",
+        "categoryName": "母婴",
+        "price": 59,
+        "originPrice": 169,
+        "discount": "3.5折",
+        "sales": 8549,
+        "rating": 4.9,
+        "stock": 221,
+        "tags": [
+          "官方直营",
+          "包邮"
+        ],
+        "image": "images/goods/g-46.svg",
+        "sizes": [
+          "66cm",
+          "73cm",
+          "80cm",
+          "90cm"
+        ],
+        "colors": [
+          "奶白色",
+          "浅蓝色",
+          "浅粉色"
+        ],
+        "params": {
+          "品牌": "COTTONBABY",
+          "货号": "LYH20260037",
+          "适用季节": "春秋",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "通过A类婴幼儿纺织品检测标准，面料柔软透气，宝宝贴身穿着更安心。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1038",
+        "title": "【A类面料】新生儿爬服连体衣两件装",
+        "brand": "BABYCARE",
+        "categoryId": "baby",
+        "categoryName": "母婴",
+        "price": 79,
+        "originPrice": 219,
+        "discount": "3.6折",
+        "sales": 9526,
+        "rating": 4.6,
+        "stock": 274,
+        "tags": [
+          "满199减30",
+          "正品保障"
+        ],
+        "image": "images/goods/g-47.svg",
+        "sizes": [
+          "66cm",
+          "73cm",
+          "80cm",
+          "90cm"
+        ],
+        "colors": [
+          "奶白色",
+          "浅蓝色",
+          "浅粉色"
+        ],
+        "params": {
+          "品牌": "BABYCARE",
+          "货号": "LYH20260038",
+          "适用季节": "春秋",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "通过A类婴幼儿纺织品检测标准，面料柔软透气，宝宝贴身穿着更安心。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1039",
+        "title": "【外出服】婴儿加厚连体棉服抱被两用",
+        "brand": "PUREBABY",
+        "categoryId": "baby",
+        "categoryName": "母婴",
+        "price": 129,
+        "originPrice": 359,
+        "discount": "3.6折",
+        "sales": 1103,
+        "rating": 4.8,
+        "stock": 327,
+        "tags": [
+          "包邮",
+          "官方直营"
+        ],
+        "image": "images/goods/g-48.svg",
+        "sizes": [
+          "66cm",
+          "73cm",
+          "80cm",
+          "90cm"
+        ],
+        "colors": [
+          "奶白色",
+          "浅蓝色",
+          "浅粉色"
+        ],
+        "params": {
+          "品牌": "PUREBABY",
+          "货号": "LYH20260039",
+          "适用季节": "春秋",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "通过A类婴幼儿纺织品检测标准，面料柔软透气，宝宝贴身穿着更安心。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1040",
+        "title": "【北欧风】简约抱枕靠垫套装含芯",
+        "brand": "IKEA",
+        "categoryId": "home",
+        "categoryName": "居家",
+        "price": 39,
+        "originPrice": 99,
+        "discount": "3.9折",
+        "sales": 2080,
+        "rating": 4.5,
+        "stock": 380,
+        "tags": [
+          "快抢",
+          "快抢"
+        ],
+        "image": "images/goods/g-43.svg",
+        "sizes": [
+          "标准款",
+          "加大款"
+        ],
+        "colors": [
+          "奶咖色",
+          "莫兰迪灰",
+          "燕麦色"
+        ],
+        "params": {
+          "品牌": "IKEA",
+          "货号": "LYH20260040",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "简约百搭的家居单品，色系柔和，能轻松融入北欧风、日式风的居家环境。",
+        "freeShip": false
+      },
+      {
+        "id": "VIP1041",
+        "title": "【轻奢绒面】沙发抱枕靠垫办公室腰枕",
+        "brand": "HOMEZEST",
+        "categoryId": "home",
+        "categoryName": "居家",
+        "price": 59,
+        "originPrice": 159,
+        "discount": "3.7折",
+        "sales": 3057,
+        "rating": 4.7,
+        "stock": 433,
+        "tags": [
+          "限时直降",
+          "品牌清仓"
+        ],
+        "image": "images/goods/g-44.svg",
+        "sizes": [
+          "标准款",
+          "加大款"
+        ],
+        "colors": [
+          "奶咖色",
+          "莫兰迪灰",
+          "燕麦色"
+        ],
+        "params": {
+          "品牌": "HOMEZEST",
+          "货号": "LYH20260041",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "简约百搭的家居单品，色系柔和，能轻松融入北欧风、日式风的居家环境。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1042",
+        "title": "【四季通用】棉麻抱枕套靠垫套",
+        "brand": "MORPHY",
+        "categoryId": "home",
+        "categoryName": "居家",
+        "price": 45,
+        "originPrice": 129,
+        "discount": "3.5折",
+        "sales": 4034,
+        "rating": 4.9,
+        "stock": 486,
+        "tags": [
+          "正品保障",
+          "满199减30"
+        ],
+        "image": "images/goods/g-45.svg",
+        "sizes": [
+          "标准款",
+          "加大款"
+        ],
+        "colors": [
+          "奶咖色",
+          "莫兰迪灰",
+          "燕麦色"
+        ],
+        "params": {
+          "品牌": "MORPHY",
+          "货号": "LYH20260042",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "简约百搭的家居单品，色系柔和，能轻松融入北欧风、日式风的居家环境。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1043",
+        "title": "【新品上市】5G智能手机 256G 全网通",
+        "brand": "HONOR",
+        "categoryId": "digital",
+        "categoryName": "数码",
+        "price": 1299,
+        "originPrice": 1999,
+        "discount": "6.5折",
+        "sales": 5011,
+        "rating": 4.6,
+        "stock": 539,
+        "tags": [
+          "品牌清仓",
+          "限时直降"
+        ],
+        "image": "images/goods/g-40.svg",
+        "sizes": [
+          "标准版",
+          "高配版"
+        ],
+        "colors": [
+          "幻夜黑",
+          "冰晶蓝",
+          "云杉绿"
+        ],
+        "params": {
+          "品牌": "HONOR",
+          "货号": "LYH20260043",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1044",
+        "title": "【长续航】千元机 128G 大电池大屏",
+        "brand": "REDMI",
+        "categoryId": "digital",
+        "categoryName": "数码",
+        "price": 899,
+        "originPrice": 1299,
+        "discount": "6.9折",
+        "sales": 5988,
+        "rating": 4.8,
+        "stock": 592,
+        "tags": [
+          "七天无理由",
+          "七天无理由"
+        ],
+        "image": "images/goods/g-41.svg",
+        "sizes": [
+          "标准版",
+          "高配版"
+        ],
+        "colors": [
+          "幻夜黑",
+          "冰晶蓝",
+          "云杉绿"
+        ],
+        "params": {
+          "品牌": "REDMI",
+          "货号": "LYH20260044",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。",
+        "freeShip": false
+      },
+      {
+        "id": "VIP1045",
+        "title": "【轻薄机身】拍照手机 256G 高像素",
+        "brand": "VIVO",
+        "categoryId": "digital",
+        "categoryName": "数码",
+        "price": 1099,
+        "originPrice": 1699,
+        "discount": "6.5折",
+        "sales": 6965,
+        "rating": 4.5,
+        "stock": 645,
+        "tags": [
+          "官方直营",
+          "包邮"
+        ],
+        "image": "images/goods/g-42.svg",
+        "sizes": [
+          "标准版",
+          "高配版"
+        ],
+        "colors": [
+          "幻夜黑",
+          "冰晶蓝",
+          "云杉绿"
+        ],
+        "params": {
+          "品牌": "VIVO",
+          "货号": "LYH20260045",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1046",
+        "title": "【主动降噪】无线蓝牙头戴式耳机",
+        "brand": "SONY",
+        "categoryId": "digital",
+        "categoryName": "数码",
+        "price": 699,
+        "originPrice": 1299,
+        "discount": "5.4折",
+        "sales": 7942,
+        "rating": 4.7,
+        "stock": 698,
+        "tags": [
+          "满199减30",
+          "正品保障"
+        ],
+        "image": "images/goods/g-37.svg",
+        "sizes": [
+          "标准版",
+          "高配版"
+        ],
+        "colors": [
+          "幻夜黑",
+          "冰晶蓝",
+          "云杉绿"
+        ],
+        "params": {
+          "品牌": "SONY",
+          "货号": "LYH20260046",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1050",
+        "title": "【每日坚果】混合果仁30包礼盒装",
+        "brand": "THREESQUIRRELS",
+        "categoryId": "food",
+        "categoryName": "食品",
+        "price": 69,
+        "originPrice": 199,
+        "discount": "3.5折",
+        "sales": 2450,
+        "rating": 4.5,
+        "stock": 910,
+        "tags": [
+          "正品保障",
+          "满199减30"
+        ],
+        "image": "images/goods/g-52.svg",
+        "sizes": [
+          "标准装",
+          "家庭装"
+        ],
+        "colors": [
+          "原味",
+          "混合口味"
+        ],
+        "params": {
+          "品牌": "THREESQUIRRELS",
+          "货号": "LYH20260050",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "未开封三年"
+        },
+        "desc": "独立小包装便于携带，新鲜度有保障，办公室下午茶和家庭分享都合适。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1051",
+        "title": "【手工曲奇】黄油饼干礼盒装送礼",
+        "brand": "AKOKO",
+        "categoryId": "food",
+        "categoryName": "食品",
+        "price": 89,
+        "originPrice": 259,
+        "discount": "3.4折",
+        "sales": 3427,
+        "rating": 4.7,
+        "stock": 63,
+        "tags": [
+          "品牌清仓",
+          "限时直降"
+        ],
+        "image": "images/goods/g-53.svg",
+        "sizes": [
+          "标准装",
+          "家庭装"
+        ],
+        "colors": [
+          "原味",
+          "混合口味"
+        ],
+        "params": {
+          "品牌": "AKOKO",
+          "货号": "LYH20260051",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "未开封三年"
+        },
+        "desc": "独立小包装便于携带，新鲜度有保障，办公室下午茶和家庭分享都合适。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1052",
+        "title": "【轻食代餐】全麦欧包早餐组合装",
+        "brand": "MILE",
+        "categoryId": "food",
+        "categoryName": "食品",
+        "price": 49,
+        "originPrice": 139,
+        "discount": "3.5折",
+        "sales": 4404,
+        "rating": 4.9,
+        "stock": 116,
+        "tags": [
+          "七天无理由",
+          "七天无理由"
+        ],
+        "image": "images/goods/g-54.svg",
+        "sizes": [
+          "标准装",
+          "家庭装"
+        ],
+        "colors": [
+          "原味",
+          "混合口味"
+        ],
+        "params": {
+          "品牌": "MILE",
+          "货号": "LYH20260052",
+          "适用季节": "四季通用",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "未开封三年"
+        },
+        "desc": "独立小包装便于携带，新鲜度有保障，办公室下午茶和家庭分享都合适。",
+        "freeShip": false
+      }
+    ]
+  }
+}

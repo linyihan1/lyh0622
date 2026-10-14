@@ -1,0 +1,579 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "kpi": [
+      {
+        "name": "今日销售额（元）",
+        "value": "286,430",
+        "trend": "+12.6%",
+        "up": true
+      },
+      {
+        "name": "今日订单量（笔）",
+        "value": "1,286",
+        "trend": "+8.3%",
+        "up": true
+      },
+      {
+        "name": "新增会员（人）",
+        "value": "342",
+        "trend": "+5.1%",
+        "up": true
+      },
+      {
+        "name": "退货率",
+        "value": "2.4%",
+        "trend": "-0.6%",
+        "up": false
+      }
+    ],
+    "weekSales": [
+      {
+        "day": "周一",
+        "value": 1820,
+        "amount": 182000
+      },
+      {
+        "day": "周二",
+        "value": 2360,
+        "amount": 236000
+      },
+      {
+        "day": "周三",
+        "value": 1980,
+        "amount": 198000
+      },
+      {
+        "day": "周四",
+        "value": 2740,
+        "amount": 274000
+      },
+      {
+        "day": "周五",
+        "value": 3120,
+        "amount": 312000
+      },
+      {
+        "day": "周六",
+        "value": 3580,
+        "amount": 358000
+      },
+      {
+        "day": "周日",
+        "value": 2860,
+        "amount": 286430
+      }
+    ],
+    "categoryShare": [
+      {
+        "name": "女装",
+        "value": 32,
+        "color": "#f10180"
+      },
+      {
+        "name": "美妆",
+        "value": 24,
+        "color": "#ff7ab0"
+      },
+      {
+        "name": "鞋靴箱包",
+        "value": 19,
+        "color": "#ff6a00"
+      },
+      {
+        "name": "数码",
+        "value": 14,
+        "color": "#7b3ff2"
+      },
+      {
+        "name": "其他",
+        "value": 11,
+        "color": "#c9ccd6"
+      }
+    ],
+    "tableTotal": 52,
+    "table": [
+      {
+        "id": "VIP1001",
+        "title": "【秋冬新款】韩版宽松中长款毛呢大衣女气质百搭外套",
+        "brand": "CORALINE",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 199,
+        "originPrice": 623,
+        "discount": "3.2折",
+        "sales": 1577,
+        "rating": 4.7,
+        "stock": 113,
+        "tags": [
+          "限时直降",
+          "品牌清仓"
+        ],
+        "image": "images/goods/g-01.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "CORALINE",
+          "货号": "LYH20260001",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1002",
+        "title": "【加厚显瘦】双面呢羊毛大衣女小个子短款外套",
+        "brand": "MIYAN",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 259,
+        "originPrice": 899,
+        "discount": "2.9折",
+        "sales": 2554,
+        "rating": 4.9,
+        "stock": 166,
+        "tags": [
+          "正品保障",
+          "满199减30"
+        ],
+        "image": "images/goods/g-02.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "MIYAN",
+          "货号": "LYH20260002",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1003",
+        "title": "【职场通勤】长款风衣外套女收腰显瘦",
+        "brand": "JORYA",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 289,
+        "originPrice": 999,
+        "discount": "2.9折",
+        "sales": 3531,
+        "rating": 4.6,
+        "stock": 219,
+        "tags": [
+          "品牌清仓",
+          "限时直降"
+        ],
+        "image": "images/goods/g-03.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "JORYA",
+          "货号": "LYH20260003",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1004",
+        "title": "【法式复古】碎花雪纺连衣裙女收腰显瘦中长裙",
+        "brand": "LILY",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 139,
+        "originPrice": 459,
+        "discount": "3折",
+        "sales": 4508,
+        "rating": 4.8,
+        "stock": 272,
+        "tags": [
+          "七天无理由",
+          "七天无理由"
+        ],
+        "image": "images/goods/g-04.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "LILY",
+          "货号": "LYH20260004",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": false
+      },
+      {
+        "id": "VIP1005",
+        "title": "【气质通勤】纯色针织连衣裙女秋冬内搭打底裙",
+        "brand": "OCHIRLY",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 159,
+        "originPrice": 529,
+        "discount": "3折",
+        "sales": 5485,
+        "rating": 4.5,
+        "stock": 325,
+        "tags": [
+          "官方直营",
+          "包邮"
+        ],
+        "image": "images/goods/g-05.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "OCHIRLY",
+          "货号": "LYH20260005",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1006",
+        "title": "【温柔风】灯芯绒背心连衣裙两件套",
+        "brand": "URBAN",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 169,
+        "originPrice": 559,
+        "discount": "3折",
+        "sales": 6462,
+        "rating": 4.7,
+        "stock": 378,
+        "tags": [
+          "满199减30",
+          "正品保障"
+        ],
+        "image": "images/goods/g-06.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "URBAN",
+          "货号": "LYH20260006",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1007",
+        "title": "【慵懒风】加绒加厚连帽卫衣女宽松显瘦上衣",
+        "brand": "BASIC",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 89,
+        "originPrice": 299,
+        "discount": "3折",
+        "sales": 7439,
+        "rating": 4.9,
+        "stock": 431,
+        "tags": [
+          "包邮",
+          "官方直营"
+        ],
+        "image": "images/goods/g-07.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "BASIC",
+          "货号": "LYH20260007",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1008",
+        "title": "【学院风】圆领套头卫衣女秋冬薄款百搭上衣",
+        "brand": "ONLY",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 79,
+        "originPrice": 259,
+        "discount": "3.1折",
+        "sales": 8416,
+        "rating": 4.6,
+        "stock": 484,
+        "tags": [
+          "快抢",
+          "快抢"
+        ],
+        "image": "images/goods/g-08.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "ONLY",
+          "货号": "LYH20260008",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": false
+      },
+      {
+        "id": "VIP1009",
+        "title": "【打底必备】纯棉圆领短袖T恤女简约百搭",
+        "brand": "MUJI",
+        "categoryId": "woman",
+        "categoryName": "女装",
+        "price": 39,
+        "originPrice": 99,
+        "discount": "3.9折",
+        "sales": 9393,
+        "rating": 4.8,
+        "stock": 537,
+        "tags": [
+          "限时直降",
+          "品牌清仓"
+        ],
+        "image": "images/goods/g-13.svg",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "colors": [
+          "米白色",
+          "燕麦灰",
+          "雾霾蓝"
+        ],
+        "params": {
+          "品牌": "MUJI",
+          "货号": "LYH20260009",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1010",
+        "title": "【免烫商务】男士长袖衬衫修身正装白衬衫",
+        "brand": "YOUNGOR",
+        "categoryId": "man",
+        "categoryName": "男装",
+        "price": 129,
+        "originPrice": 399,
+        "discount": "3.2折",
+        "sales": 970,
+        "rating": 4.5,
+        "stock": 590,
+        "tags": [
+          "正品保障",
+          "满199减30"
+        ],
+        "image": "images/goods/g-10.svg",
+        "sizes": [
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "colors": [
+          "商务黑",
+          "藏青色",
+          "浅灰色"
+        ],
+        "params": {
+          "品牌": "YOUNGOR",
+          "货号": "LYH20260010",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1011",
+        "title": "【休闲格纹】男士加绒保暖衬衫秋冬外套",
+        "brand": "GXG",
+        "categoryId": "man",
+        "categoryName": "男装",
+        "price": 149,
+        "originPrice": 459,
+        "discount": "3.2折",
+        "sales": 1947,
+        "rating": 4.7,
+        "stock": 643,
+        "tags": [
+          "品牌清仓",
+          "限时直降"
+        ],
+        "image": "images/goods/g-11.svg",
+        "sizes": [
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "colors": [
+          "商务黑",
+          "藏青色",
+          "浅灰色"
+        ],
+        "params": {
+          "品牌": "GXG",
+          "货号": "LYH20260011",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。",
+        "freeShip": true
+      },
+      {
+        "id": "VIP1012",
+        "title": "【基础百搭】男士纯棉短袖T恤宽松半袖",
+        "brand": "SEMIR",
+        "categoryId": "man",
+        "categoryName": "男装",
+        "price": 49,
+        "originPrice": 139,
+        "discount": "3.5折",
+        "sales": 2924,
+        "rating": 4.9,
+        "stock": 696,
+        "tags": [
+          "七天无理由",
+          "七天无理由"
+        ],
+        "image": "images/goods/g-14.svg",
+        "sizes": [
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "colors": [
+          "商务黑",
+          "藏青色",
+          "浅灰色"
+        ],
+        "params": {
+          "品牌": "SEMIR",
+          "货号": "LYH20260012",
+          "适用季节": "秋冬",
+          "发货地": "广州仓",
+          "发货时效": "48小时内发货",
+          "保质期": "长期有效"
+        },
+        "desc": "商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。",
+        "freeShip": false
+      }
+    ]
+  }
+}
