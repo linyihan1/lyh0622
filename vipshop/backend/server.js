@@ -20,11 +20,18 @@ app.use((req, res, next) => {
 });
 
 // lyh_挂载路由（统一前缀 /api）
-app.use('/api/ai', require('./routes/lyh_ai'));
+app.use('/api/ai', require('./routes/lyh_ai'));          // 情感分析（原有）
+app.use('/api/kb', require('./routes/lyh_kb'));           // 知识库管理
+app.use('/api/rag', require('./routes/lyh_rag'));         // RAG 智能问答
+app.use('/api/image', require('./routes/lyh_image'));     // 图像识别
 
 // lyh_健康检查
 app.get('/api/health', (req, res) => {
-  res.json({ code: 0, msg: 'ok', data: { service: 'lyh_vipshop_chat', time: new Date().toISOString() } });
+  res.json({ code: 0, msg: 'ok', data: {
+    service: 'lyh_llm_multi',
+    modules: ['ai', 'kb', 'rag', 'image'],
+    time: new Date().toISOString()
+  }});
 });
 
 // lyh_托管前端静态页面（实验指导书要求 express.static 托管前端）

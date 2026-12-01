@@ -1,303 +1,201 @@
-// lyh_唯品会评论情感分类 · 前端主逻辑
-// 职责：评论输入 → fetch /api/ai/chat → 渲染结构化结果卡片 → 历史记录
-// 约定：所有 DOM id / 函数 / 常量 / 事件处理 均以 lyh_ 开头
+// lyh_多模块前端逻辑
+const API = ''; // lyh_同域托管，直接相对路径
 
-'use strict';
-
-// ══════════════════════════════════════════════════════════
-// lyh_常量 & 状态
-// ══════════════════════════════════════════════════════════
-const LYH_API_BASE = '';  // lyh_空表示同域，由 express.static 托管前端时走同源
-const LYH_API_CHAT = LYH_API_BASE + '/api/ai/chat';
-const LYH_API_HIST = LYH_API_BASE + '/api/ai/history';
-const LYH_API_HEAL = LYH_API_BASE + '/api/health';
-
-const LYH_SENTIMENT_MAP = {
-  positive: { label: '😊 正面', cls: 'pos' },
-  neutral:  { label: '😐 中性', cls: 'neu' },
-  negative: { label: '😠 负面', cls: 'neg' }
-};
-
-// lyh_快速示例（四个典型场景）
-const LYH_SAMPLES = {
-  positive: '物流很快第二天就到了，包装也很精美，衣服面料摸着很舒服，就是领口有点大不太满意。',
-  neutral:  '唯品会买的欧莱雅复颜玻尿酸精华，用了一周感觉皮肤没什么变化，价格倒是挺便宜的。',
-  negative: '鞋子刚穿第一天就开胶了，客服态度还特别差，再也不在唯品会买鞋了！',
-  unknown:  '真的假的？这个价格能买到正品吗？'
-};
-
-// lyh_状态
-let lyh_historyCache = [];
-
-// ══════════════════════════════════════════════════════════
-// lyh_DOM 引用
-// ══════════════════════════════════════════════════════════
-const $ = (id) => document.getElementById(id);
-const lyhComment = $('lyh_comment');
-const lyhCount = $('lyh_count');
-const lyhBtnSubmit = $('lyh_btn_submit');
-const lyhBtnText = $('lyh_btn_text');
-const lyhBtnClear = $('lyh_btn_clear');
-const lyhLoading = $('lyh_loading');
-const lyhEmpty = $('lyh_empty');
-const lyhResult = $('lyh_result');
-const lyhError = $('lyh_error');
-const lyhStatusDot = $('lyh_status_dot');
-const lyhStatusText = $('lyh_status_text');
-
-// ══════════════════════════════════════════════════════════
-// lyh_初始化
-// ══════════════════════════════════════════════════════════
-document.addEventListener('DOMContentLoaded', () => {
-  console.log('[lyh_init] 唯品会评论情感分类前端启动');
-
-  // lyh_字数计数
-  lyhComment.addEventListener('input', () => {
-    lyhCount.textContent = lyhComment.value.length;
+// ═══ 导航切换 ═══
+document.querySelectorAll('.lyh_nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.lyh_nav a').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.lyh_page').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+    document.getElementById('page-' + a.dataset.tab).classList.add('active');
+    lyh_onTab(a.dataset.tab);
   });
-
-  // lyh_提交按钮
-  lyhBtnSubmit.addEventListener('click', lyhHandleSubmit);
-
-  // lyh_清空
-  lyhBtnClear.addEventListener('click', () => {
-    lyhComment.value = '';
-    lyhCount.textContent = '0';
-    lyhHideResult();
-    lyhComment.focus();
-  });
-
-  // lyh_Enter 发送 / Shift+Enter 换行
-  lyhComment.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      lyhHandleSubmit();
-    }
-  });
-
-  // lyh_示例按钮
-  document.querySelectorAll('.lyh-sample').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.sample;
-      if (LYH_SAMPLES[key]) {
-        lyhComment.value = LYH_SAMPLES[key];
-        lyhCount.textContent = lyhComment.value.length;
-        lyhComment.focus();
-        lyhComment.setSelectionRange(lyhComment.value.length, lyhComment.value.length);
-      }
-    });
-  });
-
-  // lyh_启动健康检查
-  lyhCheckHealth();
-
-  // lyh_加载历史
-  lyhLoadHistory();
 });
 
-// ══════════════════════════════════════════════════════════
-// lyh_核心：提交分析
-// ══════════════════════════════════════════════════════════
-async function lyhHandleSubmit() {
-  const text = lyhComment.value.trim();
-  if (!text) {
-    lyhShowError('请先输入一条唯品会商品评论');
-    lyhComment.focus();
-    return;
-  }
+function lyh_onTab(tab) {
+  if (tab === 'kb') lyh_loadKB();
+  if (tab === 'rag') lyh_ragInit();
+  if (tab === 'ai') lyh_aiInit();
+}
 
-  // lyh_切换到加载态
-  lyhSetLoading(true);
-  lyhHideError();
-  lyhHideResult();
+// ═══ ① 情感分析 ═══
+function lyh_aiInit() {
+  // lyh_健康检查
+  fetch(API + '/api/health').then(r => r.json()).then(d => {
+    if (d.code === 0) console.log('[lyh] 后端在线，模块:', d.data.modules.join('/'));
+  });
+}
 
+async function lyh_doAI() {
+  const comment = document.getElementById('lyh_comment').value.trim();
+  if (!comment) { alert('先输入点啥～'); return; }
+  const box = document.getElementById('lyh_ai_result');
+  box.innerHTML = '<div class="lyh_card">⏳ 正在分析...</div>';
   try {
-    console.log('[lyh_request] POST', LYH_API_CHAT, { comment: text });
-
-    const resp = await fetch(LYH_API_CHAT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ comment: text })
+    const r = await fetch(API + '/api/ai/chat', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ comment })
     });
-
-    const body = await resp.json();
-    console.log('[lyh_response]', body);
-
-    if (!resp.ok || body.code !== 0) {
-      throw new Error(body.msg || `HTTP ${resp.status}`);
-    }
-
-    // lyh_渲染结果
-    lyhRenderResult(text, body.data);
-
-    // lyh_刷新历史
-    lyhLoadHistory();
-
-  } catch (e) {
-    console.error('[lyh_error]', e);
-    lyhShowError('分析失败：' + e.message);
-    lyhSetLoading(false);
-  }
+    const d = await r.json();
+    if (d.code !== 0) { box.innerHTML = '<div class="lyh_err">' + d.msg + '</div>'; return; }
+    const s = d.data;
+    const cls = s.sentiment === 'positive' ? 'pos' : s.sentiment === 'negative' ? 'neg' : 'neu';
+    const emoji = { positive:'😊', neutral:'😐', negative:'😠' }[s.sentiment];
+    box.innerHTML = `
+      <div class="lyh_result_card ${cls}">
+        <div class="lyh_big">${emoji} ${s.sentiment}</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:4px">置信度</div>
+        <div class="lyh_conf_bar"><div class="lyh_conf_fill" style="width:${Math.round(s.confidence*100)}%"></div></div>
+        <div style="font-size:13px;margin-top:6px">${Math.round(s.confidence*100)}%</div>
+        <div style="margin-top:16px"><strong>🎯 维度标签：</strong>${(s.aspects||[]).map(a=>`<span class="lyh_tag">${a}</span>`).join('') || '—'}</div>
+        <div style="margin-top:8px"><strong>🏷️ 命名实体：</strong>${(s.entities||[]).map(e=>`<span class="lyh_tag green">${e.name}·${e.type}</span>`).join('') || '—'}</div>
+        <div style="margin-top:8px"><strong>📝 摘要：</strong>${s.summary || '—'}</div>
+        ${s.need_review ? '<div style="margin-top:8px" class="lyh_tag red">⚠️ 需人工复核</div>' : ''}
+      </div>`;
+  } catch (e) { box.innerHTML = '<div class="lyh_err">' + e.message + '</div>'; }
 }
 
-// ══════════════════════════════════════════════════════════
-// lyh_渲染：结果卡片
-// ══════════════════════════════════════════════════════════
-function lyhRenderResult(comment, data) {
-  console.log('[lyh_render] data =', data);
-  lyhSetLoading(false);
-  lyhEmpty.classList.add('hidden');
-  lyhResult.classList.remove('hidden');
-
-  // lyh_原文
-  $('lyh_original_comment').textContent = comment;
-
-  // lyh_sentiment
-  const card = $('lyh_sentiment_card');
-  card.classList.remove('lyh-pos', 'lyh-neu', 'lyh-neg');
-  const sentInfo = LYH_SENTIMENT_MAP[data.sentiment] || LYH_SENTIMENT_MAP.neutral;
-  card.classList.add('lyh-' + sentInfo.cls);
-  $('lyh_sentiment_icon').textContent = sentInfo.label.split(' ')[0];
-  $('lyh_sentiment_label').textContent = sentInfo.label.split(' ')[1];
-
-  // lyh_置信度进度条
-  const conf = Math.max(0, Math.min(1, data.confidence || 0));
-  $('lyh_sentiment_fill').style.width = (conf * 100).toFixed(0) + '%';
-  $('lyh_confidence_val').textContent = (conf * 100).toFixed(1) + '%';
-
-  // lyh_复核标记
-  const rev = $('lyh_rev_badge');
-  if (data.need_review) rev.classList.remove('hidden');
-  else rev.classList.add('hidden');
-
-  // lyh_aspects 标签
-  const aspectsBox = $('lyh_aspects');
-  aspectsBox.innerHTML = '';
-  (data.aspects || []).forEach(a => {
-    const tag = document.createElement('span');
-    tag.className = 'lyh-tag';
-    tag.textContent = '#' + a;
-    aspectsBox.appendChild(tag);
+// ═══ ② 知识库管理 ═══
+document.addEventListener('DOMContentLoaded', () => {
+  // lyh_上传
+  const drop = document.getElementById('lyh_drop');
+  const fileInput = document.getElementById('lyh_kb_file');
+  drop.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', e => lyh_uploadKB(e.target.files));
+  ['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop', e => lyh_uploadKB(e.dataTransfer.files));
+  // lyh_图片上传
+  const idrop = document.getElementById('lyh_img_drop');
+  const iinput = document.getElementById('lyh_img_file');
+  idrop.addEventListener('click', () => iinput.click());
+  iinput.addEventListener('change', e => { lyh_previewImg(e.target.files[0]); });
+  ['dragover','dragenter'].forEach(ev => idrop.addEventListener(ev, e => { e.preventDefault(); }));
+  idrop.addEventListener('drop', e => { e.preventDefault(); lyh_previewImg(e.dataTransfer.files[0]); });
+  // lyh_回车发 RAG
+  document.getElementById('lyh_rag_q').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); lyh_doRAG(); }
   });
-  if (!data.aspects || data.aspects.length === 0) {
-    aspectsBox.innerHTML = '<span style="color:var(--lyh-text-mute);font-size:12px;">（未识别到明确维度）</span>';
+  lyh_onTab('ai');
+});
+
+async function lyh_uploadKB(files) {
+  for (const f of files) {
+    const fd = new FormData(); fd.append('file', f);
+    try {
+      const r = await fetch(API + '/api/kb/upload', { method:'POST', body: fd });
+      const d = await r.json();
+      if (d.code === 0) console.log('[lyh_kb] 上传成功:', d.data.name, d.data.words, '字');
+      else alert('上传失败: ' + d.msg);
+    } catch (e) { alert('网络错误: ' + e.message); }
   }
-
-  // lyh_entities 实体
-  const entBox = $('lyh_entities');
-  entBox.innerHTML = '';
-  (data.entities || []).forEach(e => {
-    const ent = document.createElement('span');
-    ent.className = 'lyh-entity';
-    ent.innerHTML = `<span>${lyhEscapeHtml(e.name)}</span><span class="lyh-entity-type">· ${e.type || ''}</span>`;
-    entBox.appendChild(ent);
-  });
-  if (!data.entities || data.entities.length === 0) {
-    entBox.innerHTML = '<span style="color:var(--lyh-text-mute);font-size:12px;">（未识别到命名实体）</span>';
-  }
-
-  // lyh_summary
-  $('lyh_summary').textContent = data.summary || '(模型未返回摘要)';
-
-  // lyh_原始 JSON（调试用）
-  $('lyh_raw_json').textContent = JSON.stringify(data, null, 2);
+  lyh_loadKB();
 }
 
-function lyhHideResult() {
-  lyhResult.classList.add('hidden');
-  lyhEmpty.classList.remove('hidden');
+async function lyh_loadKB() {
+  const listR = await fetch(API + '/api/kb/list').then(r => r.json());
+  const statsR = await fetch(API + '/api/kb/stats').then(r => r.json());
+  const list = listR.data || [];
+  const s = statsR.data || {};
+  // lyh_统计
+  document.getElementById('kb_total').textContent = list.length;
+  document.getElementById('kb_types').textContent = Object.keys(s.types||{}).join(' ') || '-';
+  document.getElementById('kb_words').textContent = list.reduce((a,b)=>a+(b.words||0),0);
+  document.getElementById('kb_top').textContent = (s.top_keywords||[]).map(k=>k.word).join(' ') || '-';
+  // lyh_列表
+  const box = document.getElementById('lyh_kb_list');
+  if (!list.length) { box.innerHTML = '<div style="color:var(--muted);text-align:center;padding:30px">暂无文档，上传一些吧～</div>'; return; }
+  box.innerHTML = list.map(d => `
+    <div class="lyh_file">
+      <span class="name">📄 ${d.name}</span>
+      <span class="meta">${d.type} · ${d.words}字</span>
+      <span class="meta">${new Date(d.created).toLocaleDateString()}</span>
+      <button onclick="lyh_delKB('${d.id}')">删除</button>
+    </div>
+  `).join('');
 }
 
-function lyhSetLoading(isLoading) {
-  if (isLoading) {
-    lyhLoading.classList.remove('hidden');
-    lyhResult.classList.add('hidden');
-    lyhEmpty.classList.add('hidden');
-    lyhBtnSubmit.disabled = true;
-    lyhBtnText.textContent = '分析中...';
-  } else {
-    lyhLoading.classList.add('hidden');
-    lyhBtnSubmit.disabled = false;
-    lyhBtnText.textContent = '🔍 一键分析';
-  }
+async function lyh_delKB(id) {
+  if (!confirm('确定删除？')) return;
+  await fetch(API + '/api/kb/' + id, { method: 'DELETE' });
+  lyh_loadKB();
 }
 
-function lyhShowError(msg) {
-  lyhError.classList.remove('hidden');
-  lyhError.textContent = msg;
-  lyhEmpty.classList.add('hidden');
-  lyhResult.classList.add('hidden');
-}
-function lyhHideError() { lyhError.classList.add('hidden'); }
-
-function lyhEscapeHtml(s) {
-  if (!s) return '';
-  return String(s).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
+async function lyh_kbSearch() {
+  const q = document.getElementById('lyh_kb_q').value.trim();
+  if (!q) { document.getElementById('lyh_kb_hits').innerHTML = ''; return; }
+  const r = await fetch(API + '/api/kb/search?q=' + encodeURIComponent(q)).then(r => r.json());
+  const hits = r.data || [];
+  const box = document.getElementById('lyh_kb_hits');
+  if (!hits.length) { box.innerHTML = '<div style="color:var(--muted)">没找到...</div>'; return; }
+  box.innerHTML = hits.map(h => `<div style="margin-bottom:10px;padding:10px;background:var(--card2);border-radius:6px;font-size:13px">
+    <span class="lyh_tag">${h.doc_name}</span> ${h.snippet}
+  </div>`).join('');
 }
 
-// ══════════════════════════════════════════════════════════
-// lyh_健康检查
-// ══════════════════════════════════════════════════════════
-async function lyhCheckHealth() {
+// ═══ ③ RAG 问答 ═══
+async function lyh_ragInit() {
+  const r = await fetch(API + '/api/kb/list').then(x => x.json());
+  document.getElementById('rag_kb_cnt').textContent = (r.data || []).length;
+}
+function lyh_ask(q) { document.getElementById('lyh_rag_q').value = q; lyh_doRAG(); }
+
+async function lyh_doRAG() {
+  const q = document.getElementById('lyh_rag_q').value.trim();
+  if (!q) return;
+  const chat = document.getElementById('lyh_rag_chat');
+  chat.innerHTML += `<div class="lyh_msg user"><div class="lyh_bubble">${q}</div></div>`;
+  document.getElementById('lyh_rag_q').value = '';
+  const tmpId = 'lyh_tmp_' + Date.now();
+  chat.innerHTML += `<div class="lyh_msg bot" id="${tmpId}"><div class="lyh_bubble">⏳ 思考中...</div></div>`;
+  chat.scrollTop = chat.scrollHeight;
   try {
-    const resp = await fetch(LYH_API_HEAL);
-    if (resp.ok) {
-      lyhStatusDot.className = 'lyh-dot lyh-dot-ok';
-      lyhStatusText.textContent = '后端已连接 · deepseek-ai/DeepSeek-V4-Flash';
-    } else throw new Error('bad status');
-  } catch (e) {
-    lyhStatusDot.className = 'lyh-dot lyh-dot-bad';
-    lyhStatusText.textContent = '⚠️ 后端未启动（node server.js）';
-  }
-}
-
-// ══════════════════════════════════════════════════════════
-// lyh_历史记录
-// ══════════════════════════════════════════════════════════
-async function lyhLoadHistory() {
-  try {
-    const resp = await fetch(LYH_API_HIST);
-    const body = await resp.json();
-    if (body.code === 0) {
-      lyh_historyCache = body.data || [];
-      lyhRenderHistory();
+    const r = await fetch(API + '/api/rag/chat', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ question: q })
+    });
+    const d = await r.json();
+    const el = document.getElementById(tmpId);
+    if (d.code === 0) {
+      const srcs = d.data.sources.filter(Boolean).map(s => `<span class="lyh_tag">${s}</span>`).join(' ');
+      el.innerHTML = `<div class="lyh_bubble">${d.data.answer}</div>${srcs ? `<div class="lyh_src">📎 参考来源：${srcs}</div>` : ''}`;
+    } else {
+      el.innerHTML = `<div class="lyh_bubble" style="color:#fca5a5">❌ ${d.msg}</div>`;
     }
   } catch (e) {
-    console.warn('[lyh_history] 加载失败', e.message);
+    document.getElementById(tmpId).innerHTML = `<div class="lyh_bubble" style="color:#fca5a5">❌ ${e.message}</div>`;
   }
+  chat.scrollTop = chat.scrollHeight;
 }
 
-function lyhRenderHistory() {
-  const list = $('lyh_history_list');
-  const count = $('lyh_history_count');
-  count.textContent = '(' + lyh_historyCache.length + ')';
+// ═══ ④ 图像识别 ═══
+let lyh_selectedImg = null;
+function lyh_previewImg(file) {
+  if (!file) return;
+  lyh_selectedImg = file;
+  const drop = document.getElementById('lyh_img_drop');
+  const reader = new FileReader();
+  reader.onload = e => {
+    drop.innerHTML = `<img src="${e.target.result}">`;
+  };
+  reader.readAsDataURL(file);
+}
 
-  if (lyh_historyCache.length === 0) {
-    list.innerHTML = '<p class="lyh-empty-small">暂无历史记录</p>';
-    return;
+async function lyh_doImage() {
+  if (!lyh_selectedImg) { alert('先上传一张图片～'); return; }
+  const desc = document.getElementById('lyh_img_desc');
+  desc.innerHTML = '⏳ 视觉模型正在识别...';
+  const fd = new FormData(); fd.append('image', lyh_selectedImg);
+  try {
+    const r = await fetch(API + '/api/image/describe', { method: 'POST', body: fd });
+    const d = await r.json();
+    if (d.code === 0) {
+      desc.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-bottom:8px">模型：${d.data.model}</div>${d.data.description}`;
+    } else {
+      desc.innerHTML = '<div class="lyh_err">' + d.msg + '</div>';
+    }
+  } catch (e) {
+    desc.innerHTML = '<div class="lyh_err">' + e.message + '</div>';
   }
-
-  list.innerHTML = '';
-  lyh_historyCache.forEach(item => {
-    const sentCls = LYH_SENTIMENT_MAP[item.result.sentiment]?.cls || 'neu';
-    const sentLabel = LYH_SENTIMENT_MAP[item.result.sentiment]?.label?.split(' ')[1] || '中性';
-
-    const row = document.createElement('div');
-    row.className = 'lyh-history-item';
-    row.innerHTML = `
-      <div class="lyh-hist-sentiment ${sentCls}">${sentLabel}</div>
-      <div class="lyh-hist-comment">${lyhEscapeHtml(item.comment)}</div>
-      <div class="lyh-hist-conf">${((item.result.confidence || 0) * 100).toFixed(0)}%</div>
-    `;
-    // lyh_点历史行 → 回填评论 + 显示结果
-    row.addEventListener('click', () => {
-      lyhComment.value = item.comment;
-      lyhCount.textContent = item.comment.length;
-      lyhRenderResult(item.comment, item.result);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    list.appendChild(row);
-  });
 }

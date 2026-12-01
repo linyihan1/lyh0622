@@ -1,148 +1,227 @@
-<!--
-  lyh_唯品会评论情感分类 · 前端首页
-  作者：林奕含 / 学号：24002120622
-  时间：2026-11-25
-  模型：deepseek-ai/DeepSeek-V4-Flash（硅基流动）
-  功能：Harness Engineering · 评论情感三分类 + 维度 + 实体 + 摘要 + 复核标记
--->
 <!DOCTYPE html>
+<!-- lyh_多模块 LLM 应用（情感分类 + 知识库 + RAG + 图像识别） -->
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>唯品会评论情感分析 · LLM 应用设计</title>
-  <link rel="stylesheet" href="css/lyh_style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>唯品会 · LLM 多模块应用</title>
+<style>
+/* lyh_全局深色主题 */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1420;--card:#1a1f30;--card2:#222838;--line:#2d3348;
+  --text:#e4e8f1;--muted:#8b93a7;--brand:#E60012;--teal:#22d3ee;--green:#22c55e;
+}
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.lyh_app{display:flex;min-height:100vh}
+
+/* lyh_左侧导航 */
+.lyh_sider{width:220px;background:#0a0e18;border-right:1px solid var(--line);padding:24px 0;flex-shrink:0}
+.lyh_logo{padding:0 20px 24px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.lyh_logo h2{font-size:16px;color:var(--brand);letter-spacing:2px}
+.lyh_logo p{font-size:11px;color:var(--muted);margin-top:4px}
+.lyh_nav a{display:block;padding:12px 20px;color:var(--muted);text-decoration:none;font-size:14px;border-left:3px solid transparent;transition:.2s}
+.lyh_nav a:hover{background:var(--card2);color:var(--text)}
+.lyh_nav a.active{color:var(--teal);background:rgba(34,211,238,.08);border-left-color:var(--teal)}
+.lyh_nav .lyh_ico{margin-right:8px}
+.lyh_footer{position:absolute;bottom:24px;padding:0 20px;font-size:11px;color:var(--muted)}
+
+/* lyh_右侧内容 */
+.lyh_main{flex:1;padding:32px 40px;overflow-y:auto}
+.lyh_page{display:none}
+.lyh_page.active{display:block;animation:lyh_fade .25s}
+@keyframes lyh_fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.lyh_h1{font-size:22px;margin-bottom:6px}
+.lyh_sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+
+/* lyh_卡片通用 */
+.lyh_card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+.lyh_btn{background:var(--brand);color:#fff;border:0;padding:10px 22px;border-radius:8px;font-size:13px;cursor:pointer;transition:.2s}
+.lyh_btn:hover{background:#c00}
+.lyh_btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.lyh_btn.ghost:hover{background:var(--card2)}
+.lyh_btn.teal{background:var(--teal);color:#000;font-weight:600}
+.lyh_btn:disabled{opacity:.5;cursor:not-allowed}
+.lyh_input,.lyh_textarea{width:100%;background:#0d1220;border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font-size:14px;font-family:inherit;outline:none}
+.lyh_input:focus,.lyh_textarea:focus{border-color:var(--teal)}
+.lyh_textarea{resize:vertical;min-height:100px}
+.lyh_row{display:flex;gap:12px;align-items:center}
+.lyh_spacer{flex:1}
+.lyh_tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;margin:2px;background:rgba(34,211,238,.15);color:var(--teal)}
+.lyh_tag.red{background:rgba(230,0,18,.15);color:var(--brand)}
+.lyh_tag.green{background:rgba(34,197,94,.15);color:var(--green)}
+
+/* lyh_统计卡 */
+.lyh_stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.lyh_stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+.lyh_stat .num{font-size:26px;font-weight:700;color:var(--teal)}
+.lyh_stat .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* lyh_知识库上传区 */
+.lyh_drop{border:2px dashed var(--line);border-radius:10px;padding:40px;text-align:center;cursor:pointer;transition:.2s}
+.lyh_drop:hover,.lyh_drop.drag{border-color:var(--teal);background:rgba(34,211,238,.05)}
+.lyh_drop p{color:var(--muted);font-size:14px}
+.lyh_drop strong{color:var(--teal);font-size:18px;display:block;margin-bottom:6px}
+.lyh_file_list{margin-top:16px}
+.lyh_file{display:flex;align-items:center;padding:10px 14px;background:var(--card2);border-radius:8px;margin-bottom:8px}
+.lyh_file .name{flex:1;font-size:13px}
+.lyh_file .meta{color:var(--muted);font-size:12px;margin-right:12px}
+.lyh_file button{background:transparent;border:0;color:#f87171;cursor:pointer;font-size:13px}
+
+/* lyh_情感分析结果 */
+.lyh_result{margin-top:16px}
+.lyh_result_card{border-radius:12px;padding:24px;border:1px solid var(--line)}
+.lyh_result_card.pos{border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.06)}
+.lyh_result_card.neu{border-color:rgba(234,179,8,.4);background:rgba(234,179,8,.06)}
+.lyh_result_card.neg{border-color:rgba(230,0,18,.4);background:rgba(230,0,18,.06)}
+.lyh_big{font-size:40px;font-weight:700}
+.lyh_conf_bar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden;margin-top:8px}
+.lyh_conf_fill{height:100%;background:var(--teal);border-radius:3px;transition:.4s}
+
+/* lyh_RAG 聊天 */
+.lyh_chat_box{max-height:480px;overflow-y:auto;padding:8px}
+.lyh_msg{margin-bottom:14px;display:flex;gap:10px}
+.lyh_msg.user{flex-direction:row-reverse}
+.lyh_bubble{max-width:75%;padding:12px 16px;border-radius:10px;font-size:14px;line-height:1.6}
+.lyh_msg.bot .lyh_bubble{background:var(--card2);border:1px solid var(--line)}
+.lyh_msg.user .lyh_bubble{background:var(--brand);color:#fff}
+.lyh_src{margin-top:6px;font-size:11px;color:var(--muted)}
+
+/* lyh_图像识别 */
+.lyh_img_area{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lyh_upload_zone{border:2px dashed var(--line);border-radius:10px;padding:40px;text-align:center;cursor:pointer;min-height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.lyh_upload_zone:hover{border-color:var(--teal)}
+.lyh_upload_zone img{max-width:100%;max-height:260px;border-radius:8px;object-fit:contain}
+.lyh_desc{background:var(--card2);border-radius:10px;padding:20px;font-size:14px;line-height:1.8;min-height:280px}
+
+.lyh_err{background:rgba(230,0,18,.1);border:1px solid rgba(230,0,18,.3);color:#fca5a5;padding:10px;border-radius:8px;font-size:13px;margin-top:10px}
+.lyh_ok{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#86efac;padding:10px;border-radius:8px;font-size:13px;margin-top:10px}
+</style>
 </head>
 <body>
+<div class="lyh_app">
+  <!-- lyh_左侧导航 -->
+  <aside class="lyh_sider">
+    <div class="lyh_logo"><h2>唯品会 · LLM</h2><p>林奕含 24002120622</p></div>
+    <nav class="lyh_nav">
+      <a href="#" class="active" data-tab="ai"><span class="lyh_ico">🎯</span>情感分析</a>
+      <a href="#" data-tab="kb"><span class="lyh_ico">📚</span>知识库管理</a>
+      <a href="#" data-tab="rag"><span class="lyh_ico">💬</span>智能问答 RAG</a>
+      <a href="#" data-tab="image"><span class="lyh_ico">🖼️</span>图像识别</a>
+    </nav>
+    <div class="lyh_footer">API: deepseek-v4.1-flash<br>SiliconFlow</div>
+  </aside>
 
-  <!-- lyh_顶部标题区 -->
-  <header class="lyh-header">
-    <div class="lyh-brand">
-      <span class="lyh-brand-logo">V</span>
-      <div class="lyh-brand-text">
-        <h1>唯品会 · 评论情感分析</h1>
-        <p class="lyh-brand-sub">Harness Engineering · 大模型 JSON 结构化输出</p>
-      </div>
-    </div>
-    <div class="lyh-status">
-      <span id="lyh_status_dot" class="lyh-dot lyh-dot-ok"></span>
-      <span id="lyh_status_text">检测连接中...</span>
-    </div>
-  </header>
+  <main class="lyh_main">
 
-  <main class="lyh-main">
+    <!-- ═══ ① 情感分析 ═══ -->
+    <section class="lyh_page active" id="page-ai">
+      <h1 class="lyh_h1">🎯 唯品会评论情感分析</h1>
+      <p class="lyh_sub">输入一条唯品会商品评论 → LLM 返回六字段 JSON（情感/置信度/维度/实体/摘要/复核）</p>
 
-    <!-- lyh_左侧：评论输入区 -->
-    <section class="lyh-panel lyh-input-panel">
-      <h2 class="lyh-panel-title">📝 输入一条唯品会商品评论</h2>
-      <textarea id="lyh_comment" class="lyh-textarea" maxlength="500"
-        placeholder="粘贴一条唯品会商品评论，例如：物流很快第二天就到了，包装很精美，衣服面料舒服，就是领口有点大..."></textarea>
-
-      <div class="lyh-actions">
-        <span class="lyh-counter"><span id="lyh_count">0</span>/500</span>
-        <div class="lyh-btns">
-          <button id="lyh_btn_clear" class="lyh-btn lyh-btn-ghost">清空</button>
-          <button id="lyh_btn_submit" class="lyh-btn lyh-btn-primary">
-            <span id="lyh_btn_text">🔍 一键分析</span>
-          </button>
+      <div class="lyh_card">
+        <textarea class="lyh_textarea" id="lyh_comment" placeholder="粘贴一条唯品会商品评论..."></textarea>
+        <div class="lyh_row" style="margin-top:12px">
+          <button class="lyh_btn teal" onclick="lyh_doAI()">🔍 一键分析</button>
+          <span class="lyh_spacer"></span>
+          <button class="lyh_btn ghost" onclick="document.getElementById('lyh_comment').value='物流很快第二天就到了，包装也很严实，衣服品质不错。'">正面示例</button>
+          <button class="lyh_btn ghost" onclick="document.getElementById('lyh_comment').value('衣服收到了，快递一般吧，质量还可以。')">中性示例</button>
+          <button class="lyh_btn ghost" onclick="document.getElementById('lyh_comment').value('穿了两次就起球了，颜色和图片差很远，退货还不让退，太差了！')">负面示例</button>
         </div>
       </div>
 
-      <!-- lyh_快速示例：点一下自动填入 -->
-      <div class="lyh-samples">
-        <span class="lyh-samples-label">💡 试试示例：</span>
-        <button class="lyh-sample" data-sample="positive">物流很快第二天就到了，包装也很精美，衣服面料摸着很舒服，就是领口有点大不太满意。</button>
-        <button class="lyh-sample" data-sample="neutral">唯品会买的欧莱雅复颜玻尿酸精华，用了一周感觉皮肤没什么变化，价格倒是挺便宜的。</button>
-        <button class="lyh-sample" data-sample="negative">鞋子刚穿第一天就开胶了，客服态度还特别差，再也不在唯品会买鞋了！</button>
-        <button class="lyh-sample" data-sample="unknown">真的假的？这个价格能买到正品吗？</button>
+      <div id="lyh_ai_result"></div>
+    </section>
+
+    <!-- ═══ ② 知识库管理 ═══ -->
+    <section class="lyh_page" id="page-kb">
+      <h1 class="lyh_h1">📚 知识库管理</h1>
+      <p class="lyh_sub">上传 Word / PDF / TXT / Markdown 文档，系统自动提取文本并建库，供 RAG 问答检索</p>
+
+      <div class="lyh_stats" id="lyh_kb_stats">
+        <div class="lyh_stat"><div class="num" id="kb_total">0</div><div class="lbl">文档总数</div></div>
+        <div class="lyh_stat"><div class="num" id="kb_types">-</div><div class="lbl">类型分布</div></div>
+        <div class="lyh_stat"><div class="num" id="kb_words">0</div><div class="lbl">总字数</div></div>
+        <div class="lyh_stat"><div class="num" id="kb_top">-</div><div class="lbl">Top 关键词</div></div>
+      </div>
+
+      <div class="lyh_card">
+        <div class="lyh_drop" id="lyh_drop">
+          <strong>📎 点击或拖拽上传</strong>
+          <p>支持 Word / PDF / TXT / Markdown，单个不超过 10MB</p>
+          <input type="file" id="lyh_kb_file" accept=".doc,.docx,.pdf,.txt,.md" hidden multiple>
+        </div>
+      </div>
+
+      <div class="lyh_card">
+        <div class="lyh_row"><h3>📄 文档列表</h3><span class="lyh_spacer"></span><button class="lyh_btn ghost" onclick="lyh_loadKB()">🔄 刷新</button></div>
+        <div class="lyh_file_list" id="lyh_kb_list">加载中...</div>
+      </div>
+
+      <div class="lyh_card">
+        <h3>🔎 关键词检索</h3>
+        <div class="lyh_row" style="margin-top:10px">
+          <input class="lyh_input" id="lyh_kb_q" placeholder="输入关键词搜索知识库（如 物流、尺码、服务...）">
+          <button class="lyh_btn teal" onclick="lyh_kbSearch()">搜索</button>
+        </div>
+        <div id="lyh_kb_hits" style="margin-top:14px"></div>
       </div>
     </section>
 
-    <!-- lyh_右侧：分析结果卡片 -->
-    <section class="lyh-panel lyh-result-panel">
-      <h2 class="lyh-panel-title">🎯 结构化分析结果</h2>
+    <!-- ═══ ③ RAG 智能问答 ═══ -->
+    <section class="lyh_page" id="page-rag">
+      <h1 class="lyh_h1">💬 基于知识库的智能问答（RAG）</h1>
+      <p class="lyh_sub">先检索知识库 → 再拼 Prompt → 最后问大模型，让回答有据可依</p>
 
-      <!-- lyh_加载状态 -->
-      <div id="lyh_loading" class="lyh-loading hidden">
-        <div class="lyh-spinner"></div>
-        <p>大模型正在分析...</p>
+      <div class="lyh_card">
+        <div class="lyh_chat_box" id="lyh_rag_chat">
+          <div class="lyh_msg bot"><div class="lyh_bubble">你好！我是唯品会智能客服 🤖<br>知识库有 <span id="rag_kb_cnt">0</span> 个文档，想聊什么？</div></div>
+        </div>
       </div>
 
-      <!-- lyh_空状态 -->
-      <div id="lyh_empty" class="lyh-empty">
-        <div class="lyh-empty-icon">🤖</div>
-        <p>在左侧输入评论，点"一键分析"即可看到结构化情感结果</p>
+      <div class="lyh_card">
+        <div class="lyh_row">
+          <textarea class="lyh_textarea" id="lyh_rag_q" placeholder="问点什么，比如：唯品会的退换货政策是什么？"></textarea>
+          <button class="lyh_btn teal" style="height:100%;align-self:flex-end" onclick="lyh_doRAG()">发送</button>
+        </div>
+        <div class="lyh_row" style="margin-top:10px">
+          <span class="lyh_muted" style="font-size:12px;color:var(--muted)">快速提问：</span>
+          <button class="lyh_btn ghost" style="padding:6px 12px;font-size:12px" onclick="lyh_ask('退换货政策是什么？')">退换货政策</button>
+          <button class="lyh_btn ghost" style="padding:6px 12px;font-size:12px" onclick="lyh_ask('怎么申请会员？')">会员申请</button>
+          <button class="lyh_btn ghost" style="padding:6px 12px;font-size:12px" onclick="lyh_ask('物流一般几天到？')">物流时效</button>
+        </div>
       </div>
+    </section>
 
-      <!-- lyh_结果卡片 -->
-      <div id="lyh_result" class="lyh-result hidden">
+    <!-- ═══ ④ 图像识别 ═══ -->
+    <section class="lyh_page" id="page-image">
+      <h1 class="lyh_h1">🖼️ 图像识别 · 图片描述</h1>
+      <p class="lyh_sub">上传一张图片，视觉大模型自动生成中文描述，可用于二手商品自动生成介绍文案</p>
 
-        <!-- 原始评论 -->
-        <div class="lyh-comment-box">
-          <span class="lyh-comment-label">📌 评论原文</span>
-          <p id="lyh_original_comment"></p>
+      <div class="lyh_img_area">
+        <div class="lyh_upload_zone" id="lyh_img_drop">
+          <p style="font-size:42px;margin-bottom:8px">🖼️</p>
+          <p style="color:var(--muted)">点击或拖拽图片到此处</p>
+          <p style="color:var(--muted);font-size:12px;margin-top:4px">支持 png / jpg / webp · 最大 8MB</p>
+          <input type="file" id="lyh_img_file" accept="image/*" hidden>
         </div>
 
-        <!-- sentiment 主卡 -->
-        <div class="lyh-sentiment-card" id="lyh_sentiment_card">
-          <div class="lyh-sentiment-main">
-            <div class="lyh-sentiment-icon" id="lyh_sentiment_icon">😊</div>
-            <div class="lyh-sentiment-info">
-              <div class="lyh-sentiment-label" id="lyh_sentiment_label">正面</div>
-              <div class="lyh-sentiment-bar">
-                <div class="lyh-sentiment-fill" id="lyh_sentiment_fill"></div>
-              </div>
-              <div class="lyh-confidence">置信度 <span id="lyh_confidence_val">--</span></div>
-            </div>
+        <div>
+          <div class="lyh_row" style="margin-bottom:12px">
+            <h3>识别结果</h3>
+            <span class="lyh_spacer"></span>
+            <button class="lyh_btn teal" onclick="lyh_doImage()">🚀 开始识别</button>
           </div>
-          <div class="lyh-rev-badge hidden" id="lyh_rev_badge">⚠️ 建议人工复核</div>
+          <div class="lyh_desc" id="lyh_img_desc" style="display:flex;align-items:center;justify-content:center;color:var(--muted)">
+            👈 先上传一张图片
+          </div>
         </div>
-
-        <!-- aspects 维度标签 -->
-        <div class="lyh-field">
-          <div class="lyh-field-label">🏷️ 评论维度</div>
-          <div class="lyh-tags" id="lyh_aspects"></div>
-        </div>
-
-        <!-- entities 实体 -->
-        <div class="lyh-field">
-          <div class="lyh-field-label">🔍 命名实体</div>
-          <div class="lyh-entities" id="lyh_entities"></div>
-        </div>
-
-        <!-- summary 摘要 -->
-        <div class="lyh-field">
-          <div class="lyh-field-label">📝 一句话摘要</div>
-          <p class="lyh-summary" id="lyh_summary"></p>
-        </div>
-
-        <!-- 原始 JSON 折叠 -->
-        <details class="lyh-json-fold">
-          <summary>🔧 查看原始 JSON 响应</summary>
-          <pre id="lyh_raw_json"></pre>
-        </details>
-
-      </div>
-
-      <!-- lyh_错误提示 -->
-      <div id="lyh_error" class="lyh-error hidden"></div>
-    </section>
-
-    <!-- lyh_底部：历史记录 -->
-    <section class="lyh-panel lyh-history-panel">
-      <h2 class="lyh-panel-title">📜 历史分析记录 <span class="lyh-history-count" id="lyh_history_count">(0)</span></h2>
-      <div class="lyh-history-list" id="lyh_history_list">
-        <p class="lyh-empty-small">暂无历史记录</p>
       </div>
     </section>
 
   </main>
+</div>
 
-  <footer class="lyh-footer">
-    <p>大连东软信息学院 · 高级网页设计 I · LLM 应用设计实验</p>
-    <p>作者：林奕含 24002120622 · 模型：deepseek-ai/DeepSeek-V4-Flash</p>
-  </footer>
-
-  <script src="js/lyh_main.js"></script>
+<script src="js/lyh_main.js"></script>
 </body>
 </html>
