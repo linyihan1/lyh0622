@@ -1,76 +1,218 @@
 <!doctype html>
+<!--
+  作者: 林奕含
+  学号: 24002120622
+  创建时间: 2026-12-02 10:25
+  使用模型: Trae proprietary model
+  功能: 学生作品集首页，整合课堂基础练习 + 全栈进阶项目（GitHub Pages 永久链接），双栏布局 + 分组导航
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>林奕含的《高级网页设计》课堂实践</title>
+  <title>林奕含的作品集 · 24002120622</title>
   <style>
+    /* lyh_深色主题 CSS 变量 */
     :root{
-      --bg1:#0f172a;--bg2:#0b2545;--accent:#7dd3fc;--muted:#94a3b8
+      --bg1:#0f172a;--bg2:#0b2545;--bg3:#051026;
+      --accent:#7dd3fc;--brand:#E60012;--teal:#22d3ee;
+      --muted:#94a3b8;--green:#22c55e;--amber:#f59e0b;
+      --border:rgba(255,255,255,0.08);
     }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC",sans-serif;color:#e6eef8;background:linear-gradient(180deg,var(--bg1),var(--bg2));min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
-    .wrap{width:100%;max-width:980px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border-radius:12px;padding:28px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
-    header{display:flex;align-items:center;gap:16px}
-    .logo{width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:#05263a;font-weight:700;font-size:20px}
-    h1{margin:0;font-size:20px}
-    p.lead{margin:6px 0 0;color:var(--muted);font-size:14px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#e6eef8;background:linear-gradient(180deg,var(--bg1),var(--bg2));min-height:100vh;padding:40px 20px}
+    .wrap{max-width:1080px;margin:0 auto}
 
-    .grid{display:flex;gap:18px;margin-top:22px}
-    nav{flex:1}
-    .card{background:rgba(255,255,255,0.02);padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
-    ul{list-style:none;padding:0;margin:0}
-    li{padding:12px 10px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
-    a.link{color:var(--accent);text-decoration:none;font-weight:600}
-    .meta{color:var(--muted);font-size:13px}
+    /* lyh_头部 */
+    header{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:#05263a;font-weight:700;font-size:22px;letter-spacing:2px;flex-shrink:0}
+    h1{font-size:22px;margin:0}
+    .subtitle{color:var(--muted);font-size:14px;margin-top:4px}
+    .subtitle b{color:var(--accent)}
 
-    .prompt{white-space:pre-wrap;background:rgba(0,0,0,0.35);padding:12px;border-radius:8px;color:#dbeafe;margin-top:14px;font-size:13px}
-    footer{margin-top:18px;text-align:right;color:var(--muted);font-size:13px}
-    @media(max-width:680px){.grid{flex-direction:column}}
+    /* lyh_标签 */
+    .lyh_tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;background:rgba(34,211,238,.12);color:var(--teal);margin-left:6px}
+    .lyh_tag.green{background:rgba(34,197,94,.12);color:var(--green)}
+    .lyh_tag.amber{background:rgba(245,158,11,.12);color:var(--amber)}
+    .lyh_tag.red{background:rgba(230,0,18,.12);color:var(--brand)}
+
+    /* lyh_分组卡 */
+    .lyh_group{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px}
+    .lyh_group h2{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .lyh_group h2::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px}
+    .lyh_item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;margin-bottom:6px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);transition:.2s}
+    .lyh_item:hover{background:rgba(34,211,238,.06);transform:translateX(2px)}
+    .lyh_item .lyh_ico{font-size:18px;width:28px;text-align:center;flex-shrink:0}
+    .lyh_item .lyh_title{flex:1;font-size:14px;font-weight:500}
+    .lyh_item .lyh_desc{color:var(--muted);font-size:12px;margin-top:2px}
+    .lyh_item a.lyh_btn{background:rgba(34,211,238,.12);color:var(--teal);text-decoration:none;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;flex-shrink:0;transition:.2s}
+    .lyh_item a.lyh_btn:hover{background:rgba(34,211,238,.25)}
+    .lyh_item a.lyh_btn.outline{background:transparent;border:1px solid var(--border);color:var(--muted)}
+    .lyh_item a.lyh_btn.outline:hover{border-color:var(--accent);color:var(--accent)}
+
+    footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px;padding-top:20px;border-top:1px solid var(--border)}
+    footer a{color:var(--accent);text-decoration:none}
+
+    /* lyh_响应式 */
+    @media(max-width:640px){
+      .lyh_item{flex-wrap:wrap}
+      .lyh_item .lyh_btn{margin-top:6px}
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
+
+    <!-- ═══ lyh_头部 ═══ -->
     <header>
-      <div class="logo">林奕含</div>
+      <div class="logo">LYH</div>
       <div>
-        <h1>林奕含的《高级网页设计》课堂实践</h1>
-        <p class="lead">课堂目录 · 实践项目 · 原生代码示例</p>
+        <h1>林奕含的作品集 <span class="lyh_tag green">GitHub Pages 永久在线</span></h1>
+        <div class="subtitle">学号 <b>24002120622</b> · 高级网页设计 / LLM 应用设计 · 全部源码在 <a style="color:var(--accent)" href="https://github.com/linyihan1/lyh0622" target="_blank">github.com/linyihan1/lyh0622</a></div>
       </div>
     </header>
 
-    <div class="grid">
-      <nav class="card">
-        <h3 style="margin-top:0">课堂目录</h3>
-        <ul>
-          <li><span>Flex 布局复习</span><a class="link" href="./flex.html" target="page-view">打开</a></li>
-          <li><span>SVG 图标</span><a class="link" href="./1.html" target="page-view">打开</a></li>
-          <li><span>数字类型与运算符</span><a class="link" href="./9.23.html" target="page-view">打开</a></li>
-          <li><span>JS 对象</span><a class="link" href="./9.30.html" target="page-view">打开</a></li>
-          <li><span>JS 对象的应用</span><a class="link" href="./10.9.html" target="page-view">打开</a></li>
-          <li><span>SVG 图标与徽章</span><a class="link" href="./9.9.html" target="page-view">打开</a></li>
-          <li><span>猜数字游戏</span><a class="link" href="./10.10.html" target="page-view">打开</a></li>
-          <li><span>Swiper 轮播 · 大国重器光影展</span><a class="link" href="./swiper-task.html" target="page-view">打开</a></li>
-          <li><span>其余模块</span><span class="meta">后续在增加</span></li>
-        </ul>
-
-        <div class="prompt" aria-label="页面包含的提示词">
-创建一个新页面，包括本目录下的所有网页，并在 index.html 中提供统一入口，使用原生代码，新页面名称为 index.html，主题为林奕含的《高级网页设计》课堂实践，美化页面，课堂目录中包含 Flex 复习、SVG 图标和其他课堂模块。页面中包括本提示词。
+    <!-- ═══ lyh_一、Swiper 大国重器光影展 ═══ -->
+    <section class="lyh_group">
+      <h2>🎬 Swiper 轮播 · 大国重器光影展 <span class="lyh_tag amber">课堂任务</span></h2>
+      <div class="lyh_item">
+        <span class="lyh_ico">🎯</span>
+        <div>
+          <div class="lyh_title">Swiper 课堂任务主页面（任务一 ~ 任务四 + creative 电影墙 + 键盘控制 + 提示词工程师）</div>
+          <div class="lyh_desc">六个大国重器展品 · cube 3D · creativeEffect 电影墙 · keyboard 键盘翻页 · 任务一 AI 提示词工程师两版对比</div>
         </div>
-      </nav>
+        <a class="lyh_btn" href="https://linyihan1.github.io/lyh0622/swiper-task.html" target="_blank">打开</a>
+      </div>
+      <div class="lyh_item">
+        <span class="lyh_ico">✨</span>
+        <div>
+          <div class="lyh_title">Swiper 加分任务独立展示页（任务一/二/三综合）</div>
+          <div class="lyh_desc">提示词工程师 + creative 仿写 + 键盘超纲能力 · 答辩四连问准备</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/lyh-three-tasks.html" target="_blank">打开</a>
+      </div>
+    </section>
 
-      <section class="card" style="flex:1.2">
-        <h3 style="margin-top:0">课堂页面预览</h3>
-        <p style="color:var(--muted)">选择左侧目录中的页面，即可在这里查看；每个页面的原有内容和交互保持独立。部分 JavaScript 示例会将结果输出到浏览器控制台。</p>
-        <iframe
-          name="page-view"
-          title="课堂页面预览"
-          src="./flex.html"
-          style="display:block;width:100%;height:620px;border:1px solid rgba(255,255,255,0.12);border-radius:8px;background:#fff"
-        ></iframe>
-        <footer>共收录本目录中的 8 个课堂 HTML 页面。</footer>
-      </section>
-    </div>
+    <!-- ═══ lyh_二、移动端三大任务 ═══ -->
+    <section class="lyh_group">
+      <h2>📱 移动端三大任务 <span class="lyh_tag red">真机测试</span></h2>
+      <div class="lyh_item">
+        <span class="lyh_ico">🎬</span>
+        <div>
+          <div class="lyh_title">统一入口（单页 Tab 切换 · 视频 + 手势 + 缩放 + 摇一摇）</div>
+          <div class="lyh_desc">手机打开一个链接，四个 tab 切换不用跳转</div>
+        </div>
+        <a class="lyh_btn" href="https://linyihan1.github.io/lyh0622/mobile-home.html" target="_blank">打开</a>
+      </div>
+      <div class="lyh_item">
+        <span class="lyh_ico">🍜</span>
+        <div>
+          <div class="lyh_title">任务二 · 手势卡片（中华美食 4 道）</div>
+          <div class="lyh_desc">touch 左右滑 · 60px 阈值 · 300ms 冷却防连滑</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/mobile-gesture.html" target="_blank">打开</a>
+      </div>
+      <div class="lyh_item">
+        <span class="lyh_ico">🦆</span>
+        <div>
+          <div class="lyh_title">任务三 · 双指缩放图片查看器（AI 美食图）</div>
+          <div class="lyh_desc">双指 1~4x 缩放（两指中点基准不跳）· 双击 · 旋转 · localStorage 状态保持</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/mobile-zoom.html" target="_blank">打开</a>
+      </div>
+      <div class="lyh_item">
+        <span class="lyh_ico">🎰</span>
+        <div>
+          <div class="lyh_title">任务四 · 摇一摇抽菜谱（真机 devicemotion）</div>
+          <div class="lyh_desc">加速度阈值 18 · 1.5s 冷却 · iOS 权限 · 震动反馈 · 实时调试面板</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/mobile-sensor.html" target="_blank">打开</a>
+      </div>
+    </section>
+
+    <!-- ═══ lyh_三、LLM 大模型项目 ═══ -->
+    <section class="lyh_group">
+      <h2>🛒 LLM 大模型应用 <span class="lyh_tag">全栈</span></h2>
+      <div class="lyh_item">
+        <span class="lyh_ico">🎯</span>
+        <div>
+          <div class="lyh_title">唯品会评论情感分类 · LLM 多模块应用（情感 + 知识库 + RAG + 图像识别）</div>
+          <div class="lyh_desc">Harness Engineering · 前后端分离 · SiliconFlow DeepSeek-V4.1-Flash · JSON 结构化输出 · multer+pdf-parse+mammoth · 向量检索拼 Prompt</div>
+        </div>
+        <a class="lyh_btn" href="https://linyihan1.github.io/lyh0622/vipshop/frontend/index.html" target="_blank">GitHub Pages</a>
+      </div>
+      <div class="lyh_item">
+        <span class="lyh_ico">🖼️</span>
+        <div>
+          <div class="lyh_title">AI 大模型项目截图集锦（图片生成 / 服务编排 / 语音识别 / 智能对话 / 知识库检索）</div>
+          <div class="lyh_desc">5 张功能截图一页看全</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(2)/frontend/screenshots.html" target="_blank">打开</a>
+      </div>
+    </section>
+
+    <!-- ═══ lyh_四、课堂基础练习 ═══ -->
+    <section class="lyh_group">
+      <h2>📚 课堂基础练习 <span class="lyh_tag green">原生 HTML/CSS/JS</span></h2>
+      <div class="lyh_item">
+        <span class="lyh_ico">🔤</span>
+        <div>
+          <div class="lyh_title">01 Font Awesome 字体图标（CSS @font-face）</div>
+          <div class="lyh_desc">Solid / Regular / Brands 三种风格</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/iconfont-1.html" target="_blank">打开</a>
+      </div>
+      <div class="lyh_item">
+        <span class="lyh_ico">✨</span>
+        <div>
+          <div class="lyh_title">02 Lucide SVG 图标（矢量可编辑 · 开源线条图标集）</div>
+          <div class="lyh_desc">SVG 方式引入图标，支持描边粗细调整</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/iconfont-2.html" target="_blank">打开</a>
+      </div>
+      <div class="lyh_item">
+        <span class="lyh_ico">📰</span>
+        <div>
+          <div class="lyh_title">04 新闻 Tab 模块（国内/省内/国际/最热 · 可复用 Tab）</div>
+          <div class="lyh_desc">js/lyh-tabs.js 独立 Tab 组件</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/lyh-news.html" target="_blank">打开</a>
+      </div>
+      <div class="lyh_item">
+        <span class="lyh_ico">🏆</span>
+        <div>
+          <div class="lyh_title">05 点击排行（设计稿一比一还原 · 实时点击 / 24小时排行）</div>
+          <div class="lyh_desc">全部 lyh_ 前缀命名规范</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/lyh-rank.html" target="_blank">打开</a>
+      </div>
+      <div class="lyh_item">
+        <span class="lyh_ico">🎞️</span>
+        <div>
+          <div class="lyh_title">课堂演示视频（自动播放 · 16:9 · 有控制条）</div>
+          <div class="lyh_desc">真实操作演示录像</div>
+        </div>
+        <a class="lyh_btn outline" href="https://linyihan1.github.io/lyh0622/video.html" target="_blank">打开</a>
+      </div>
+    </section>
+
+    <!-- ═══ lyh_五、学生目录本地练习（相对路径） ═══ -->
+    <section class="lyh_group">
+      <h2>📂 本目录课堂练习（相对路径 · 本地打开） <span class="lyh_tag">基础</span></h2>
+      <div class="lyh_item"><span class="lyh_ico">📐</span><div class="lyh_title">Flex 布局复习</div><a class="lyh_btn outline" href="./flex.html">打开</a></div>
+      <div class="lyh_item"><span class="lyh_ico">🖼️</span><div class="lyh_title">SVG 图标练习</div><a class="lyh_btn outline" href="./1.html">打开</a></div>
+      <div class="lyh_item"><span class="lyh_ico">🔢</span><div class="lyh_title">数字类型与运算符</div><a class="lyh_btn outline" href="./9.23.html">打开</a></div>
+      <div class="lyh_item"><span class="lyh_ico">📦</span><div class="lyh_title">JS 对象基础</div><a class="lyh_btn outline" href="./9.30.html">打开</a></div>
+      <div class="lyh_item"><span class="lyh_ico">🛠️</span><div class="lyh_title">JS 对象的应用</div><a class="lyh_btn outline" href="./10.9.html">打开</a></div>
+      <div class="lyh_item"><span class="lyh_ico">🎖️</span><div class="lyh_title">SVG 图标与徽章</div><a class="lyh_btn outline" href="./9.9.html">打开</a></div>
+      <div class="lyh_item"><span class="lyh_ico">🎲</span><div class="lyh_title">猜数字游戏</div><a class="lyh_btn outline" href="./10.10.html">打开</a></div>
+    </section>
+
+    <footer>
+      林奕含 · 24002120622 · 高级网页设计 & LLM 应用设计 · 2026 冬<br>
+      全部源码：<a href="https://github.com/linyihan1/lyh0622" target="_blank">github.com/linyihan1/lyh0622</a>
+    </footer>
+
   </div>
 </body>
 </html>
