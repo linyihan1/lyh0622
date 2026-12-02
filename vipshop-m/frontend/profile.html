@@ -1,0 +1,89 @@
+<!--
+  作者: 林奕含
+  学号: 24002120622
+  创建时间: 2026-12-02 15:47
+  使用模型: Trae proprietary model
+  功能: 唯品会个人中心 · localStorage 自动读登录态 · 未登录跳转 login · 退出登录 · 订单/收藏/设置
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯品会 · 我的</title>
+<link rel="stylesheet" href="css/lyh_style.css">
+</head>
+<body>
+<div class="lyh_app">
+  <div class="lyh_statusbar"><span>9:41</span><span>📶 🔋</span></div>
+
+  <!-- lyh_用户信息（未登录显示去登录按钮） -->
+  <div class="lyh_profile_head" id="lyh_head">
+    <div class="lyh_avatar" id="lyh_avatar">👤</div>
+    <div>
+      <h3 id="lyh_nick">点击登录</h3>
+      <p id="lyh_sub">登录后查看订单与收藏</p>
+    </div>
+  </div>
+
+  <!-- lyh_快捷入口 -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px">
+    <div style="text-align:center;font-size:11px;color:#555"><div style="font-size:22px">📦</div>待付款</div>
+    <div style="text-align:center;font-size:11px;color:#555"><div style="font-size:22px">🚚</div>待发货</div>
+    <div style="text-align:center;font-size:11px;color:#555"><div style="font-size:22px">📮</div>待收货</div>
+    <div style="text-align:center;font-size:11px;color:#555"><div style="font-size:22px">⭐</div>我的收藏</div>
+  </div>
+
+  <!-- lyh_列表 -->
+  <ul class="lyh_profile_list">
+    <li><span>📍 收货地址</span><span class="lyh_right">›</span></li>
+    <li><span>💰 优惠券</span><span class="lyh_right">12 张 ›</span></li>
+    <li><span>💳 支付方式</span><span class="lyh_right">3 种 ›</span></li>
+    <li><span>🔔 消息通知</span><span class="lyh_right">›</span></li>
+    <li><span>⚙️ 设置</span><span class="lyh_right">›</span></li>
+    <li id="lyh_logout" style="cursor:pointer;color:var(--lyh_red)"><span>🚪 退出登录</span><span class="lyh_right">›</span></li>
+  </ul>
+
+  <nav class="lyh_tabbar">
+    <a href="index.html"><span class="lyh_ico">🏠</span>首页</a>
+    <a href="list.html"><span class="lyh_ico">📋</span>分类</a>
+    <a href="cart.html"><span class="lyh_ico">🛒</span>购物车</a>
+    <a class="lyh_active" href="profile.html"><span class="lyh_ico">👤</span>我的</a>
+  </nav>
+</div>
+
+<script src="js/lyh_main.js"></script>
+<script>
+// lyh_profile 自动渲染登录态
+(function(){
+  const u = JSON.parse(localStorage.getItem('lyh_user') || 'null');
+  const head = document.getElementById('lyh_head');
+  const nick = document.getElementById('lyh_nick');
+  const sub = document.getElementById('lyh_sub');
+  const avatar = document.getElementById('lyh_avatar');
+  const logout = document.getElementById('lyh_logout');
+
+  if(u){
+    nick.textContent = u.nickname || u.phone;
+    sub.textContent = u.phone || '';
+    avatar.textContent = u.avatar || '👤';
+    head.onclick = null; head.style.cursor = 'default';
+    logout.style.display = 'flex';
+  } else {
+    nick.textContent = '去登录 / 注册';
+    sub.textContent = '登录享专属优惠';
+    head.style.cursor = 'pointer';
+    head.onclick = ()=> location.href = 'login.html';
+    logout.style.display = 'none';
+  }
+
+  logout.addEventListener('click', ()=>{
+    localStorage.removeItem('lyh_token');
+    localStorage.removeItem('lyh_user');
+    alert('已退出登录');
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>

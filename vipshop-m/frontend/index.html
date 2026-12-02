@@ -1,0 +1,80 @@
+<!--
+  作者: 林奕含
+  学号: 24002120622
+  创建时间: 2026-12-02 15:30
+  使用模型: Trae proprietary model
+  功能: VIPshop 唯品会移动端首页 · swiper 轮播 + 分类 tab + 秒杀倒计时 + 品牌墙 + 商品瀑布流 + 底部 tab bar
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>唯品会 · 首页</title>
+<link rel="stylesheet" href="css/lyh_style.css">
+</head>
+<body>
+<div class="lyh_app">
+
+  <!-- lyh_顶部状态栏 -->
+  <div class="lyh_statusbar"><span>9:41</span><span>📶 🔋</span></div>
+
+  <!-- lyh_红底 header + 搜索 -->
+  <div class="lyh_header">
+    <div class="lyh_logo">VIP<span>shop</span></div>
+    <div class="lyh_search">
+      <span class="lyh_ico">🔍</span>
+      <input placeholder="搜索 连衣裙 运动鞋 羽绒服..." onfocus="location.href='search.html'">
+    </div>
+    <div class="lyh_msg" onclick="location.href='cart.html'">🛒</div>
+  </div>
+
+  <!-- lyh_分类 tab -->
+  <nav class="lyh_cats" id="lyh_cats"></nav>
+
+  <!-- lyh_Banner swiper -->
+  <div class="lyh_banner">
+    <div class="lyh_slides" id="lyh_banner_slides"></div>
+    <div class="lyh_dots" id="lyh_banner_dots"></div>
+  </div>
+
+  <!-- lyh_秒杀倒计时 -->
+  <div class="lyh_flash">
+    <div class="lyh_flash_head">
+      <div class="lyh_flash_title">限时秒杀</div>
+      <div class="lyh_flash_countdown">距结束 <span class="lyh_num" id="lyh_h">02</span>:<span class="lyh_num" id="lyh_m">34</span>:<span class="lyh_num" id="lyh_s">56</span></div>
+    </div>
+    <div class="lyh_flash_list" id="lyh_flash_list"></div>
+  </div>
+
+  <!-- lyh_品牌墙 -->
+  <div class="lyh_brands">
+    <h3>热门品牌</h3>
+    <div class="lyh_brand_grid" id="lyh_brand_grid"></div>
+  </div>
+
+  <!-- lyh_商品瀑布流 -->
+  <div class="lyh_products" id="lyh_products"></div>
+
+  <!-- lyh_底部 tab bar -->
+  <nav class="lyh_tabbar">
+    <a class="lyh_active" href="index.html"><span class="lyh_ico">🏠</span>首页</a>
+    <a href="list.html?cid=1"><span class="lyh_ico">📋</span>分类</a>
+    <a href="cart.html" class="lyh_badge" data-num="2"><span class="lyh_ico">🛒</span>购物车</a>
+    <a href="profile.html"><span class="lyh_ico">👤</span>我的</a>
+  </nav>
+</div>
+
+<script src="../data/lyh_mock.js"></script>
+<script src="js/lyh_main.js"></script>
+<script>
+// lyh_首页初始化
+lyh_renderCats();
+lyh_renderBanner();
+lyh_renderFlash();
+lyh_renderBrands();
+lyh_renderProducts();
+lyh_startCountdown();
+</script>
+</body>
+</html>

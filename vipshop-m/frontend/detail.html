@@ -1,0 +1,129 @@
+<!--
+  作者: 林奕含
+  学号: 24002120622
+  创建时间: 2026-12-02 15:40
+  使用模型: Trae proprietary model
+  功能: VIPshop 详情页 · URL 传 id 动态渲染 · LLM 评论情感分析（硅基流动 deepseek）· 加入购物车
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯品会 · 商品详情</title>
+<link rel="stylesheet" href="css/lyh_style.css">
+</head>
+<body>
+<div class="lyh_app">
+  <div class="lyh_statusbar"><span>9:41</span><span>📶 🔋</span></div>
+
+  <!-- lyh_多图 swiper -->
+  <div class="lyh_gallery">
+    <div class="lyh_slides" id="lyh_gallery"></div>
+    <div class="lyh_back" onclick="history.back()">‹</div>
+  </div>
+
+  <div class="lyh_d_price" id="lyh_d_price"></div>
+  <div class="lyh_d_name" id="lyh_d_name"></div>
+  <div class="lyh_d_sub" id="lyh_d_sub"></div>
+
+  <div class="lyh_d_block">
+    <h4>商品详情</h4>
+    <p class="lyh_desc" id="lyh_d_desc"></p>
+  </div>
+
+  <div class="lyh_d_block">
+    <h4>用户评价</h4>
+    <div id="lyh_d_reviews"></div>
+    <div id="lyh_llm_area" style="display:none;margin-top:12px;padding:12px;background:#e8f5e9;border-radius:8px;border-left:3px solid #4caf50">
+      <div style="font-size:12px;color:#4caf50;font-weight:700;margin-bottom:4px">🤖 AI 情感分析（deepseek-v4.1-flash）</div>
+      <div id="lyh_llm_result" style="font-size:12px;color:#333;line-height:1.6"></div>
+    </div>
+    <button class="lyh_btn lyh_btn_gray" id="lyh_llm_btn" style="margin-top:12px">🤖 点我调用大模型分析评论</button>
+  </div>
+
+  <!-- lyh_底部操作栏 -->
+  <div class="lyh_bottom">
+    <div class="lyh_action"><span class="lyh_ico">💬</span>客服</div>
+    <div class="lyh_action"><span class="lyh_ico">⭐</span>收藏</div>
+    <button class="lyh_btn" id="lyh_add_cart">加入购物车</button>
+    <button class="lyh_btn" id="lyh_buy_now" style="margin-top:0;width:auto;padding:0 20px;background:var(--lyh_red)">立即购买</button>
+  </div>
+</div>
+
+<script src="../data/lyh_mock.js"></script>
+<script src="js/lyh_main.js"></script>
+<script>
+// lyh_详情页：按 URL id 渲染 + LLM 情感分析
+const lyh_id = Number(new URLSearchParams(location.search).get('id')) || 1;
+const d = LYH_DATA.lyh_details[lyh_id] || LYH_DATA.lyh_details[1];
+
+// lyh_gallery（3 张轮播）
+const g = document.getElementById('lyh_gallery');
+for(let i=0;i<3;i++){
+  const s = document.createElement('div');
+  s.className='lyh_slide'; s.textContent = d.lyh_emoji;
+  g.appendChild(s);
+}
+// lyh_gallery swiper 自动轮播
+let lyh_gIdx=0; setInterval(()=>{lyh_gIdx=(lyh_gIdx+1)%3;g.style.transform=`translateX(-${lyh_gIdx*100}%)`},2500);
+
+document.title = d.lyh_name + ' · 唯品会';
+document.getElementById('lyh_d_price').innerHTML = '¥' + d.lyh_price + ' <small>¥' + d.lyh_old + '</small>';
+document.getElementById('lyh_d_name').textContent = d.lyh_name;
+document.getElementById('lyh_d_sub').textContent = d.lyh_sub;
+document.getElementById('lyh_d_desc').textContent = d.lyh_desc;
+
+// lyh_评价列表
+const rv = document.getElementById('lyh_d_reviews');
+if(d.lyh_reviews.length){
+  d.lyh_reviews.forEach(r=>{
+    const div = document.createElement('div');
+    div.className='lyh_d_review';
+    div.innerHTML = `<b>${r.lyh_user}</b> <span style="color:#ffb400">${r.lyh_star}</span><br>${r.lyh_text}`;
+    rv.appendChild(div);
+  });
+} else {
+  rv.innerHTML = '<div style="color:#999;font-size:12px">暂无评价，快来抢沙发吧！</div>';
+}
+
+// lyh_LLM 情感分析按钮（后端 Express 接口）
+document.getElementById('lyh_llm_btn').addEventListener('click', async ()=>{
+  const btn = document.getElementById('lyh_llm_btn');
+  btn.textContent = '🤖 大模型思考中...'; btn.disabled = true;
+  const comments = d.lyh_reviews.map(r=>r.lyh_text).join(' | ');
+  try{
+    const resp = await fetch('/api/lyh_ai/analyze', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ comments, product_name: d.lyh_name })
+    });
+    const json = await resp.json();
+    if(json.code===0){
+      const data = json.data;
+      document.getElementById('lyh_llm_area').style.display = 'block';
+      document.getElementById('lyh_llm_result').innerHTML =
+        `<b>综合情感：</b>${data.sentiment==='positive'?'😊 正面':data.sentiment==='negative'?'😞 负面':'😐 中性'} · 置信度 ${(data.confidence*100).toFixed(0)}%<br>` +
+        `<b>维度：</b>${(data.aspects||[]).join(' / ')||'—'}<br>` +
+        `<b>摘要：</b>${data.summary||'—'}`;
+    } else {
+      document.getElementById('lyh_llm_area').style.display = 'block';
+      document.getElementById('lyh_llm_result').textContent = '⚠️ 后端未启动或 API Key 未配置：' + (json.msg||'请先 node backend/server.js');
+    }
+  } catch(e){
+    document.getElementById('lyh_llm_area').style.display = 'block';
+    document.getElementById('lyh_llm_result').textContent = '⚠️ 请求失败（后端未运行）。请执行 node backend/server.js 再试。';
+  }
+  btn.textContent = '🤖 点我调用大模型分析评论'; btn.disabled = false;
+});
+
+// lyh_加入购物车
+document.getElementById('lyh_add_cart').addEventListener('click', ()=>{
+  alert('已加入购物车：' + d.lyh_name);
+});
+document.getElementById('lyh_buy_now').addEventListener('click', ()=>{
+  alert('去结算：' + d.lyh_name);
+});
+</script>
+</body>
+</html>

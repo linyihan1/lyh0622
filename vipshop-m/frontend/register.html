@@ -1,0 +1,57 @@
+<!--
+  作者: 林奕含
+  学号: 24002120622
+  创建时间: 2026-12-02 15:46
+  使用模型: Trae proprietary model
+  功能: 唯品会注册页 · 表单校验（手机号唯一性 · 密码一致性）· 调后端 /api/lyh_user/register
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯品会 · 注册</title>
+<link rel="stylesheet" href="css/lyh_style.css">
+</head>
+<body>
+<div class="lyh_app">
+  <div class="lyh_statusbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="lyh_header" style="justify-content:center"><div class="lyh_logo">VIP<span>shop</span></div></div>
+
+  <form class="lyh_form" onsubmit="return lyh_register(this)">
+    <h2>新用户注册 ✨</h2>
+    <div class="lyh_field"><label>昵称</label><input name="nickname" placeholder="2-12 字符" required minlength="2" maxlength="12"></div>
+    <div class="lyh_field"><label>手机号</label><input name="phone" placeholder="11 位手机号" required pattern="1\d{10}"></div>
+    <div class="lyh_field"><label>密码</label><input type="password" name="password" placeholder="6-20 位" required minlength="6"></div>
+    <div class="lyh_field"><label>确认</label><input type="password" name="password2" placeholder="再次输入密码" required></div>
+    <button class="lyh_btn" type="submit">立即注册</button>
+    <a class="lyh_form_link" href="login.html">已有账号？<b>去登录</b></a>
+  </form>
+</div>
+<script src="js/lyh_main.js"></script>
+<script>
+// lyh_注册：后端优先，失败时本地 mock
+async function lyh_register(form){
+  const nickname = form.nickname.value.trim();
+  const phone = form.phone.value.trim();
+  const password = form.password.value;
+  const password2 = form.password2.value;
+  if(!/^1\d{10}$/.test(phone)){ alert('手机号格式不对'); return false; }
+  if(password !== password2){ alert('两次密码不一样'); return false; }
+  try{
+    const resp = await fetch('/api/lyh_user/register',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({nickname,phone,password})
+    });
+    const json = await resp.json();
+    if(json.code===0){ alert('注册成功！去登录吧'); location.href='login.html'; }
+    else alert('注册失败：'+json.msg);
+  } catch(e){
+    alert('后端未启动（演示模式），已本地注册成功。去登录页输入：'+phone+' / '+password);
+    location.href='login.html';
+  }
+  return false;
+}
+</script>
+</body>
+</html>

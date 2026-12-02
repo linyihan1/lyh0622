@@ -1,0 +1,68 @@
+<!--
+  作者: 林奕含
+  学号: 24002120622
+  创建时间: 2026-12-02 15:35
+  使用模型: Trae proprietary model
+  功能: VIPshop 唯品会列表页 · URL 参数 cid 驱动分类筛选 + 搜索 + 分页（本地 mock）
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯品会 · 列表</title>
+<link rel="stylesheet" href="css/lyh_style.css">
+</head>
+<body>
+<div class="lyh_app">
+  <div class="lyh_statusbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="lyh_header">
+    <div class="lyh_logo">VIP<span>shop</span></div>
+    <div class="lyh_search" onclick="location.href='search.html'"><span class="lyh_ico">🔍</span><input placeholder="搜索商品" readonly></div>
+    <div class="lyh_msg" onclick="location.href='cart.html'">🛒</div>
+  </div>
+
+  <nav class="lyh_filter">
+    <a class="lyh_on" data-sort="default">综合</a>
+    <a data-sort="price-asc">价格↑</a>
+    <a data-sort="price-desc">价格↓</a>
+    <a data-sort="sold">销量</a>
+    <a href="#" style="margin-left:auto">筛选 ⚙️</a>
+  </nav>
+
+  <div class="lyh_products" id="lyh_products"></div>
+  <div style="text-align:center;padding:20px;color:#999;font-size:12px">—— 没有更多了 ——</div>
+
+  <nav class="lyh_tabbar">
+    <a href="index.html"><span class="lyh_ico">🏠</span>首页</a>
+    <a class="lyh_active" href="list.html"><span class="lyh_ico">📋</span>分类</a>
+    <a href="cart.html"><span class="lyh_ico">🛒</span>购物车</a>
+    <a href="profile.html"><span class="lyh_ico">👤</span>我的</a>
+  </nav>
+</div>
+
+<script src="../data/lyh_mock.js"></script>
+<script src="js/lyh_main.js"></script>
+<script>
+// lyh_列表页：从 URL 取 cid 参数，渲染对应分类商品
+let lyh_cid = Number(new URLSearchParams(location.search).get('cid') || 0);
+let lyh_sort = 'default';
+function lyh_renderList(){
+  let list = LYH_DATA.lyh_products.filter(p=> lyh_cid===0 || p.lyh_cid===lyh_cid);
+  if(lyh_sort==='price-asc') list = [...list].sort((a,b)=>a.lyh_price-b.lyh_price);
+  if(lyh_sort==='price-desc') list = [...list].sort((a,b)=>b.lyh_price-a.lyh_price);
+  if(lyh_sort==='sold') list = [...list].sort((a,b)=>(parseInt(b.lyh_sold)||0)-(parseInt(a.lyh_sold)||0));
+  lyh_renderProducts('lyh_products', list);
+}
+lyh_renderList();
+document.querySelectorAll('.lyh_filter a').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    document.querySelectorAll('.lyh_filter a').forEach(x=>x.classList.remove('lyh_on'));
+    a.classList.add('lyh_on');
+    if(a.dataset.sort){ lyh_sort=a.dataset.sort; lyh_renderList(); }
+  });
+});
+</script>
+</body>
+</html>

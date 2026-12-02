@@ -1,0 +1,90 @@
+<!--
+  作者: 林奕含
+  学号: 24002120622
+  创建时间: 2026-12-02 15:48
+  使用模型: Trae proprietary model
+  功能: 唯品会搜索页 · 关键词搜索 + 热门搜索词 + 历史记录 + 结果跳 list.html?kw=xxx
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯品会 · 搜索</title>
+<link rel="stylesheet" href="css/lyh_style.css">
+</head>
+<body>
+<div class="lyh_app">
+  <div class="lyh_statusbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="lyh_search_bar">
+    <div class="lyh_input">
+      <span style="margin-right:6px;color:#aaa">🔍</span>
+      <input id="lyh_kw" placeholder="搜索连衣裙 运动鞋 羽绒服..." autofocus>
+    </div>
+    <button onclick="lyh_doSearch()">搜索</button>
+  </div>
+
+  <div class="lyh_hot">
+    <h4>🔥 热门搜索</h4>
+    <div class="lyh_tags" id="lyh_hot_tags">
+      <span class="lyh_tag" onclick="lyh_setKw('羽绒服')">羽绒服</span>
+      <span class="lyh_tag" onclick="lyh_setKw('连衣裙')">连衣裙</span>
+      <span class="lyh_tag" onclick="lyh_setKw('运动鞋')">运动鞋</span>
+      <span class="lyh_tag" onclick="lyh_setKw('口红')">口红</span>
+      <span class="lyh_tag" onclick="lyh_setKw('真皮包')">真皮包</span>
+      <span class="lyh_tag" onclick="lyh_setKw('羊毛大衣')">羊毛大衣</span>
+    </div>
+  </div>
+
+  <div class="lyh_hot" id="lyh_history_box" style="display:none">
+    <h4>🕘 历史搜索 <span style="float:right;font-size:11px;color:#999;font-weight:400;cursor:pointer" onclick="localStorage.removeItem('lyh_search_history');location.reload()">清除</span></h4>
+    <div class="lyh_tags" id="lyh_history_tags"></div>
+  </div>
+
+  <div id="lyh_result" style="padding:0 10px"></div>
+</div>
+
+<script src="../data/lyh_mock.js"></script>
+<script src="js/lyh_main.js"></script>
+<script>
+// lyh_搜索逻辑
+const lyh_input = document.getElementById('lyh_kw');
+const lyh_history = JSON.parse(localStorage.getItem('lyh_search_history') || '[]');
+if(lyh_history.length){
+  document.getElementById('lyh_history_box').style.display='block';
+  const ht = document.getElementById('lyh_history_tags');
+  lyh_history.forEach(k=>{
+    const s=document.createElement('span');s.className='lyh_tag';s.textContent=k;
+    s.onclick=()=>lyh_setKw(k);ht.appendChild(s);
+  });
+}
+
+function lyh_setKw(k){ lyh_input.value=k; lyh_doSearch(); }
+function lyh_doSearch(){
+  const kw = lyh_input.value.trim();
+  if(!kw){ alert('请输入关键词'); return; }
+  // lyh_存历史
+  let h = JSON.parse(localStorage.getItem('lyh_search_history') || '[]');
+  h = [kw, ...h.filter(x=>x!==kw)].slice(0,10);
+  localStorage.setItem('lyh_search_history', JSON.stringify(h));
+  // lyh_本地搜索（mock 数组）
+  const result = LYH_DATA.lyh_products.filter(p=> p.lyh_name.includes(kw) || (p.lyh_tags||[]).some(t=>t.includes(kw)));
+  const box = document.getElementById('lyh_result');
+  if(result.length===0){
+    box.innerHTML = '<div style="text-align:center;padding:40px;color:#999">😿 没有找到相关商品</div>';
+    return;
+  }
+  box.innerHTML = `<div class="lyh_products">` + result.map(p=>
+    `<a class="lyh_card" href="detail.html?id=${p.lyh_id}">
+       <div class="lyh_img">${p.lyh_emoji}</div>
+       <div class="lyh_info">
+         <div class="lyh_name">${p.lyh_name}</div>
+         <div class="lyh_foot"><span class="lyh_price">¥${p.lyh_price}<small>¥${p.lyh_old}</small></span><span class="lyh_sold">${p.lyh_sold}</span></div>
+       </div>
+     </a>`).join('') + `</div>`;
+}
+// lyh_回车搜索
+lyh_input.addEventListener('keydown', e=>{ if(e.key==='Enter') lyh_doSearch(); });
+</script>
+</body>
+</html>
