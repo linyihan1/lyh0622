@@ -1,0 +1,18 @@
+{
+  "name": "vipshop-lyh-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "唯品会特卖商城后端（Express + MySQL，RESTful + MVC）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "db:init": "node scripts/init-db.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

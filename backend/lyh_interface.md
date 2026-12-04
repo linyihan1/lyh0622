@@ -1,195 +1,170 @@
 # 接口文档 · 唯品会特卖商城
 
-> 学号：24002120622　姓名：林奕含　班级：商务24006　时间：2026-12-04
-> 后端路径：**路径 C（本地 JSON + fetch 模拟）**
-> 所有接口统一响应结构：`{ "code": 200, "message": "success", "data": ... }`；未登录返回 `{ "code": 401, "message": "未登录", "data": null }`。
+> 姓名：林奕含　|　学号：24002120622　|　时间：2026-12-04　|　大模型：DeepSeek-V4.1-Flash
+
+- 服务地址：`http://127.0.0.1:8622`
+- 所有接口以 `/api/` 为前缀，返回统一 JSON：`{ "code": 0, "msg": "提示信息", "data": {...} }`
+- `code = 0` 表示成功，非 0 表示失败；数据库未配置时查询类接口自动降级读取 `frontend/mock/*.json`
 
 ## 一、接口总览
 
-| # | 接口 | 方法 | 路径 | 说明 |
-|---|------|------|------|------|
-| 1 | 首页轮播 | GET | `mock/banners.json` | 首页轮播图 3 条 |
-| 2 | 分类列表 | GET | `mock/categories.json` | 8 个商品分类 |
-| 3 | 商品列表 | GET | `mock/goods.json?page=1&size=12&cate=woman&keyword=大衣&sort=price` | 分页 + 筛选 + 排序 + 搜索 |
-| 4 | 商品详情 | GET | `mock/goods-detail.json?id=VIP1001` | 按 id 返回单条详情 |
-| 5 | 热卖榜 | GET | `mock/goods-hot.json` | 首页 / 购物车推荐 |
-| 6 | 限时特卖 | GET | `mock/flashsale.json` | 4 个场次与选品 |
-| 7 | 品牌特卖 | GET | `mock/brands.json` | 12 个品牌 |
-| 8 | 订单列表 | GET | `mock/orders.json` | 会员中心、后台订单 |
-| 9 | 会员资料 | GET | `mock/user.json` | 资料、地址、优惠券 |
-| 10 | 会员列表 | GET | `mock/members.json` | 后台会员管理 |
-| 11 | 看板统计 | GET | `mock/admin-stats.json` | 指标、7 日销售额、品类占比、商品表 |
-| 12 | 帮助中心 | GET | `mock/help.json` | 帮助分类与常见问题 |
-| 13 | 登录 | POST | `/api/user/login` | 返回 token 与用户信息（前端 mock 实现） |
-| 14 | 注册 | POST | `/api/user/register` | 校验手机号唯一性（前端 mock 实现） |
-| 15 | 后台列表 | GET | `/api/admin/{entity}?page=1&size=8&keyword=` | 商品 / 订单 / 会员通用列表 |
-| 16 | 后台新增 | POST | `/api/admin/{entity}` | 需携带 token |
-| 17 | 后台修改 | PUT | `/api/admin/{entity}/{id}` | 需携带 token |
-| 18 | 后台删除 | DELETE | `/api/admin/{entity}/{id}` | 需携带 token |
-| 19 | AI 客服 | POST | `{API_BASE}/chat/completions` | 大模型问答，OpenAI 兼容协议 |
+| # | 接口路径 | 方法 | 说明 | 修改时间 |
+| --- | --- | --- | --- | --- |
+| 1 | /api/health | GET | 服务与数据库健康检查 | 2026-12-04 |
+| 2 | /api/login | POST | 登录并下发 token | 2026-12-04 |
+| 3 | /api/goods | GET | 商品列表（搜索 + 分页） | 2026-12-04 |
+| 4 | /api/goods/:id | GET | 商品详情 | 2026-12-04 |
+| 5 | /api/goods | POST | 新增商品 | 2026-12-04 |
+| 6 | /api/goods/:id | PUT | 修改商品 | 2026-12-04 |
+| 7 | /api/goods/:id | DELETE | 删除商品 | 2026-12-04 |
+| 8 | /api/orders | GET | 订单列表（搜索 + 分页） | 2026-12-04 |
+| 9 | /api/orders/:id | GET | 订单详情 | 2026-12-04 |
+| 10 | /api/orders | POST | 新增订单 | 2026-12-04 |
+| 11 | /api/orders/:id | PUT | 修改订单 | 2026-12-04 |
+| 12 | /api/orders/:id | DELETE | 删除订单 | 2026-12-04 |
+| 13 | /api/members | GET | 会员列表（搜索 + 分页） | 2026-12-04 |
+| 14 | /api/members/:id | GET | 会员详情 | 2026-12-04 |
+| 15 | /api/members | POST | 新增会员 | 2026-12-04 |
+| 16 | /api/members/:id | PUT | 修改会员 | 2026-12-04 |
+| 17 | /api/members/:id | DELETE | 删除会员 | 2026-12-04 |
+| 18 | /api/stats | GET | 后台看板指标与图表 | 2026-12-04 |
+| 19 | /api/banners | GET | 首页轮播 | 2026-12-04 |
+| 20 | /api/categories | GET | 商品分类 | 2026-12-04 |
+| 21 | /api/goods-hot | GET | 热卖榜 | 2026-12-04 |
+| 22 | /api/goods-detail | GET | 商品详情页数据 | 2026-12-04 |
+| 23 | /api/flashsale | GET | 限时特卖场次 | 2026-12-04 |
+| 24 | /api/brands | GET | 品牌特卖 | 2026-12-04 |
+| 25 | /api/user | GET | 会员资料、地址、优惠券 | 2026-12-04 |
+| 26 | /api/help | GET | 帮助分类与常见问题 | 2026-12-04 |
 
-> 说明：路径 C 下 13–18 由前端 `LYH.auth` 与 `js/admin.js` 模拟实现，行为、参数与响应格式与真实后端保持一致，便于后续替换为路径 A/B。
+## 二、关键接口详情
 
-## 二、接口详情
+### 1. 健康检查
+`GET /api/health`
 
-### 1. 商品列表
-- 方法：GET
-- 路径：`mock/goods.json`
-- 请求参数：
+响应示例：
+```json
+{ "code": 0, "msg": "ok", "data": { "db": true, "time": "2026-12-04T06:00:00.000Z" } }
+```
 
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| page | number | 否 | 页码，默认 1 |
-| size | number | 否 | 每页条数，默认 12 |
-| cate | string | 否 | 分类 id，如 woman / beauty |
-| keyword | string | 否 | 商品名 / 品牌关键词 |
-| sort | string | 否 | default / sales / price / discount |
+### 2. 登录
+`POST /api/login`
 
-- 响应示例：
+请求参数：
+```json
+{ "phone": "13800006622", "password": "lyh24002120622" }
+```
 
+响应示例：
+```json
+{ "code": 0, "msg": "登录成功", "data": { "token": "lyh-m0x2ab-9k3f2a1c", "nickname": "林奕含" } }
+```
+
+失败示例：`{ "code": 1, "msg": "手机号或密码不正确", "data": null }`
+
+### 3. 商品列表
+`GET /api/goods?keyword=大衣&category=woman&page=1&pageSize=20`
+
+| 参数 | 必填 | 说明 |
+| --- | --- | --- |
+| keyword | 否 | 按标题 / 品牌模糊搜索 |
+| category | 否 | 分类编号，`all` 表示全部 |
+| page | 否 | 页码，默认 1 |
+| pageSize | 否 | 每页条数，默认 20，最大 100 |
+
+响应示例：
 ```json
 {
-  "code": 200,
-  "message": "success",
+  "code": 0,
+  "msg": "success",
   "data": {
     "total": 52,
+    "page": 1,
+    "pageSize": 20,
     "list": [
-      {
-        "id": "VIP1001",
-        "title": "秋冬新款双面毛呢大衣",
-        "brand": "ONLY",
-        "categoryId": "woman",
-        "categoryName": "女装",
-        "price": 399,
-        "originPrice": 1299,
-        "discount": "3.1折",
-        "stock": 120,
-        "sales": 2380,
-        "rating": 5,
-        "image": "images/goods/g-01.svg",
-        "tags": ["品牌特卖"]
-      }
+      { "id": "VIP1001", "title": "毛呢大衣", "brand": "CORALINE", "price": 199, "sales": 1577 }
     ]
   }
 }
 ```
 
-### 2. 商品详情
-- 方法：GET
-- 路径：`mock/goods-detail.json?id=VIP1001`
-- 请求参数：`id`（string，必填，商品 id）
-- 响应示例：
+### 4. 新增商品
+`POST /api/goods`
 
 ```json
 {
-  "code": 200,
-  "message": "success",
-  "data": {
-    "id": "VIP1001",
-    "title": "秋冬新款双面毛呢大衣",
-    "price": 399,
-    "originPrice": 1299,
-    "images": ["images/goods/g-01.svg"],
-    "thumbs": ["images/goods/g-01.svg"],
-    "params": [{ "name": "面料", "value": "羊毛 80%" }],
-    "reviews": [{ "user": "林**", "score": 5, "content": "版型很好" }]
-  }
+  "id": "VIP9001",
+  "title": "春季新款风衣",
+  "brand": "CORALINE",
+  "categoryId": "woman",
+  "categoryName": "女装",
+  "price": 299,
+  "originPrice": 799,
+  "discount": "3.7折",
+  "sales": 0,
+  "rating": 5,
+  "stock": 100,
+  "image": "images/goods/g-01.svg",
+  "tags": ["新品"],
+  "sizes": ["S", "M", "L"],
+  "colors": ["米白"],
+  "params": { "品牌": "CORALINE" },
+  "desc": "春季新款",
+  "freeShip": true,
+  "on": true
 }
 ```
 
-### 3. 登录
-- 方法：POST
-- 路径：`/api/user/login`（路径 C 为前端模拟）
-- 请求体：
+响应：`{ "code": 0, "msg": "商品新增成功", "data": { ...新增后的商品... } }`
 
-```json
-{ "phone": "13800006622", "password": "lyh24002120622", "captcha": "A1B2" }
-```
+### 5. 修改 / 删除
+- `PUT /api/goods/:id`：请求体同新增（字段可选），返回修改后的记录
+- `DELETE /api/goods/:id`：成功时 `data` 为 `null`
+- 记录不存在返回 `{ "code": 404, "msg": "商品不存在", "data": null }`
+- 数据库未配置时写操作返回 `{ "code": 503, "msg": "数据库未配置，暂不能新增商品", "data": null }`
 
-- 响应示例：
-
-```json
-{
-  "code": 200,
-  "message": "登录成功",
-  "data": {
-    "token": "lyh-m9x2k1-a8f3c2",
-    "user": { "nickname": "林奕含", "phone": "138****6622", "level": "白银会员" }
-  }
-}
-```
-
-- 失败：`{ "code": 401, "message": "手机号或密码不正确", "data": null }`
-
-### 4. 注册
-- 方法：POST
-- 路径：`/api/user/register`
-- 请求体：`{ "phone": "13900001111", "nickname": "小唯", "password": "abc12345" }`
-- 响应：`{ "code": 200, "message": "注册成功", "data": { "phone": "13900001111" } }`
-- 手机号已存在：`{ "code": 409, "message": "该手机号已注册", "data": null }`
-
-### 5. 后台通用列表
-- 方法：GET
-- 路径：`/api/admin/{entity}?page=1&size=8&keyword=`
-- `entity` 取值：`goods` / `order` / `member`
-- 请求头：`Authorization: Bearer <token>`
-- 未登录：`{ "code": 401, "message": "未登录", "data": null }`
-- 响应示例：
+### 6. 订单列表
+`GET /api/orders?keyword=&page=1&pageSize=20`
 
 ```json
 {
-  "code": 200,
-  "message": "success",
+  "code": 0,
+  "msg": "success",
   "data": {
-    "total": 30,
+    "total": 8,
     "page": 1,
-    "size": 8,
-    "list": [{ "id": "VIP1001", "title": "秋冬新款双面毛呢大衣", "price": 399 }]
+    "pageSize": 20,
+    "list": [
+      { "id": "LYH20260912001", "time": "2026-09-12 20:14", "total": 317, "count": 3, "status": "待付款", "goods": [] }
+    ]
   }
 }
 ```
 
-### 6. 后台新增 / 修改 / 删除
-- 新增：`POST /api/admin/{entity}`，请求体为实体字段，响应 `{ "code": 200, "message": "新增成功", "data": { ... } }`
-- 修改：`PUT /api/admin/{entity}/{id}`，请求体为修改字段，响应 `{ "code": 200, "message": "更新成功", "data": { ... } }`
-- 删除：`DELETE /api/admin/{entity}/{id}`，响应 `{ "code": 200, "message": "删除成功", "data": null }`
-- 三者均需 `Authorization: Bearer <token>`，无 token 返回 401，前端统一跳转 `login.html`。
-
-### 7. AI 智能客服
-- 方法：POST
-- 路径：`{API_BASE}/chat/completions`（OpenAI 兼容，默认 `https://api.deepseek.com/v1`）
-- 请求头：`Content-Type: application/json`、`Authorization: Bearer <API_KEY>`
-- 请求体：
+### 7. 会员列表
+`GET /api/members?keyword=&page=1&pageSize=20`
 
 ```json
 {
-  "model": "deepseek-chat",
-  "messages": [
-    { "role": "system", "content": "你是唯品会特卖商城的在线客服……" },
-    { "role": "user", "content": "怎么退货？" }
-  ],
-  "temperature": 0.3,
-  "max_tokens": 300
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "total": 8,
+    "page": 1,
+    "pageSize": 20,
+    "list": [
+      { "id": "VIP24001", "nickname": "林奕含", "phone": "138****6622", "level": "白银会员", "points": 2860, "orders": 26, "amount": 8620, "status": "正常" }
+    ]
+  }
 }
 ```
 
-- 响应示例：
+### 8. 后台看板
+`GET /api/stats`
 
-```json
-{
-  "choices": [
-    { "message": { "role": "assistant", "content": "签收后 7 天内可在会员中心申请无理由退换……" } }
-  ]
-}
-```
+`data` 内含 `kpi`（4 项指标）、`weekSales`（7 日销售额）、`categoryShare`（品类占比）、
+`table`（商品表格），结构见 `frontend/mock/admin-stats.json`。
 
-- 说明：API Key 由用户在页面「模型设置」中填写，仅保存于浏览器 localStorage；未配置或请求失败时自动降级为 `mock/help.json` 本地知识库检索，保证离线可运行。
+## 三、变更记录
 
-## 三、统一错误码
-
-| code | 含义 |
-|------|------|
-| 200 | 成功 |
-| 401 | 未登录 / token 失效 |
-| 409 | 数据冲突（如手机号已注册） |
-| 500 | 服务异常 |
+- 2026-12-04 首次创建：新增 26 个接口（商品 / 订单 / 会员 CRUD、登录、看板与 8 个只读数据接口）。

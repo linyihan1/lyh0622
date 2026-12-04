@@ -1,148 +1,211 @@
-# 数据库（JSON 结构）文档 · 唯品会特卖商城
+# 数据库文档 · 唯品会特卖商城
 
-> 学号：24002120622　姓名：林奕含　班级：商务24006　时间：2026-12-04
-> 后端路径：**路径 C（本地 JSON + fetch 模拟）**
-> 数据目录：`mock/`，每个文件对应一组数据表；所有文件均为 UTF-8 编码，统一外层结构 `{ code, message, data }`。
+> 姓名：林奕含　|　学号：24002120622　|　时间：2026-12-04　|　大模型：DeepSeek-V4.1-Flash
 
-## 一、实体关系
+数据库：MySQL 9.0　|　库名：`lyh_vipshop`　|　字符集：`utf8mb4`
+表名与字段名统一 `lyh_` 前缀；共 3 张业务表，每张表的测试数据均不少于 8 条
+（商品 52 条、订单 8 条、会员 8 条）。
 
+## 一、在新机器上重建数据库
+
+1. 确认 MySQL 已启动，并在 `backend/.env` 中填写连接信息（密码不写入本文件与源码）：
+   ```
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=你的密码
+   DB_NAME=lyh_vipshop
+   ```
+2. 执行初始化命令（会重建表并写入全部测试数据）：
+   ```
+   cd backend
+   npm i
+   npm run db:init
+   ```
+3. 若只想手工执行 SQL，可直接将本文档第二节的 SQL 复制到 MySQL 客户端按顺序执行，
+   效果与 `npm run db:init` 完全一致。
+
+## 二、建表与测试数据 SQL（按执行顺序，可完整重建）
+
+```sql
+
+-- 唯品会特卖商城 · 数据库结构
+-- 姓名：林奕含 | 学号：24002120622 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+-- 说明：表名与字段名统一 lyh_ 前缀，字符集 utf8mb4
+
+CREATE DATABASE IF NOT EXISTS `lyh_vipshop` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `lyh_vipshop`;
+
+DROP TABLE IF EXISTS `lyh_goods`;
+DROP TABLE IF EXISTS `lyh_orders`;
+DROP TABLE IF EXISTS `lyh_members`;
+
+CREATE TABLE `lyh_goods` (
+  `lyh_id` VARCHAR(32) NOT NULL COMMENT '商品编号',
+  `lyh_title` VARCHAR(191) NOT NULL COMMENT '商品标题',
+  `lyh_brand` VARCHAR(64) DEFAULT '' COMMENT '品牌',
+  `lyh_category_id` VARCHAR(32) DEFAULT '' COMMENT '分类编号',
+  `lyh_category_name` VARCHAR(64) DEFAULT '' COMMENT '分类名称',
+  `lyh_price` DECIMAL(10,2) DEFAULT 0.00 COMMENT '售价',
+  `lyh_origin_price` DECIMAL(10,2) DEFAULT 0.00 COMMENT '原价',
+  `lyh_discount` VARCHAR(16) DEFAULT '' COMMENT '折扣文案',
+  `lyh_sales` INT DEFAULT 0 COMMENT '销量',
+  `lyh_rating` DECIMAL(3,1) DEFAULT 0.0 COMMENT '评分',
+  `lyh_stock` INT DEFAULT 0 COMMENT '库存',
+  `lyh_image` VARCHAR(191) DEFAULT '' COMMENT '商品图路径',
+  `lyh_tags` JSON COMMENT '标签数组',
+  `lyh_sizes` JSON COMMENT '尺码数组',
+  `lyh_colors` JSON COMMENT '颜色数组',
+  `lyh_params` JSON COMMENT '参数键值对',
+  `lyh_desc` TEXT COMMENT '商品描述',
+  `lyh_free_ship` TINYINT(1) DEFAULT 0 COMMENT '是否包邮',
+  `lyh_is_on` TINYINT(1) DEFAULT 1 COMMENT '是否上架',
+  `lyh_created_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`lyh_id`),
+  KEY `idx_goods_category` (`lyh_category_id`),
+  KEY `idx_goods_sales` (`lyh_sales`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='商品表';
+
+CREATE TABLE `lyh_orders` (
+  `lyh_id` VARCHAR(32) NOT NULL COMMENT '订单编号',
+  `lyh_time` DATETIME NOT NULL COMMENT '下单时间',
+  `lyh_total` DECIMAL(10,2) DEFAULT 0.00 COMMENT '订单金额',
+  `lyh_count` INT DEFAULT 0 COMMENT '商品件数',
+  `lyh_status` VARCHAR(16) DEFAULT '待付款' COMMENT '订单状态',
+  `lyh_goods_json` JSON COMMENT '商品明细',
+  `lyh_created_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`lyh_id`),
+  KEY `idx_orders_status` (`lyh_status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='订单表';
+
+CREATE TABLE `lyh_members` (
+  `lyh_id` VARCHAR(32) NOT NULL COMMENT '会员编号',
+  `lyh_nickname` VARCHAR(64) NOT NULL COMMENT '昵称',
+  `lyh_phone` VARCHAR(20) DEFAULT '' COMMENT '手机号',
+  `lyh_level` VARCHAR(16) DEFAULT '普通会员' COMMENT '会员等级',
+  `lyh_points` INT DEFAULT 0 COMMENT '积分',
+  `lyh_orders` INT DEFAULT 0 COMMENT '累计订单数',
+  `lyh_amount` DECIMAL(10,2) DEFAULT 0.00 COMMENT '累计消费金额',
+  `lyh_join_date` DATE DEFAULT NULL COMMENT '注册日期',
+  `lyh_status` VARCHAR(16) DEFAULT '正常' COMMENT '账号状态',
+  `lyh_created_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`lyh_id`),
+  KEY `idx_members_level` (`lyh_level`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='会员表';
+
+
+-- ===== 测试数据（商品 52 条 / 订单 8 条 / 会员 8 条） =====
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1001', '【秋冬新款】韩版宽松中长款毛呢大衣女气质百搭外套', 'CORALINE', 'woman', '女装', 199, 623, '3.2折', 1577, 4.7, 113, 'images/goods/g-01.svg', '["限时直降","品牌清仓"]', '["S","M","L","XL","XXL"]', '["米白色","燕麦灰","雾霾蓝"]', '{"品牌":"CORALINE","货号":"LYH20260001","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1002', '【加厚显瘦】双面呢羊毛大衣女小个子短款外套', 'MIYAN', 'woman', '女装', 259, 899, '2.9折', 2554, 4.9, 166, 'images/goods/g-02.svg', '["正品保障","满199减30"]', '["S","M","L","XL","XXL"]', '["米白色","燕麦灰","雾霾蓝"]', '{"品牌":"MIYAN","货号":"LYH20260002","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1003', '【职场通勤】长款风衣外套女收腰显瘦', 'JORYA', 'woman', '女装', 289, 999, '2.9折', 3531, 4.6, 219, 'images/goods/g-03.svg', '["品牌清仓","限时直降"]', '["S","M","L","XL","XXL"]', '["米白色","燕麦灰","雾霾蓝"]', '{"品牌":"JORYA","货号":"LYH20260003","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1004', '【法式复古】碎花雪纺连衣裙女收腰显瘦中长裙', 'LILY', 'woman', '女装', 139, 459, '3折', 4508, 4.8, 272, 'images/goods/g-04.svg', '["七天无理由","七天无理由"]', '["S","M","L","XL","XXL"]', '["米白色","燕麦灰","雾霾蓝"]', '{"品牌":"LILY","货号":"LYH20260004","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1005', '【气质通勤】纯色针织连衣裙女秋冬内搭打底裙', 'OCHIRLY', 'woman', '女装', 159, 529, '3折', 5485, 4.5, 325, 'images/goods/g-05.svg', '["官方直营","包邮"]', '["S","M","L","XL","XXL"]', '["米白色","燕麦灰","雾霾蓝"]', '{"品牌":"OCHIRLY","货号":"LYH20260005","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1006', '【温柔风】灯芯绒背心连衣裙两件套', 'URBAN', 'woman', '女装', 169, 559, '3折', 6462, 4.7, 378, 'images/goods/g-06.svg', '["满199减30","正品保障"]', '["S","M","L","XL","XXL"]', '["米白色","燕麦灰","雾霾蓝"]', '{"品牌":"URBAN","货号":"LYH20260006","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1007', '【慵懒风】加绒加厚连帽卫衣女宽松显瘦上衣', 'BASIC', 'woman', '女装', 89, 299, '3折', 7439, 4.9, 431, 'images/goods/g-07.svg', '["包邮","官方直营"]', '["S","M","L","XL","XXL"]', '["米白色","燕麦灰","雾霾蓝"]', '{"品牌":"BASIC","货号":"LYH20260007","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1008', '【学院风】圆领套头卫衣女秋冬薄款百搭上衣', 'ONLY', 'woman', '女装', 79, 259, '3.1折', 8416, 4.6, 484, 'images/goods/g-08.svg', '["快抢","快抢"]', '["S","M","L","XL","XXL"]', '["米白色","燕麦灰","雾霾蓝"]', '{"品牌":"ONLY","货号":"LYH20260008","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1009', '【打底必备】纯棉圆领短袖T恤女简约百搭', 'MUJI', 'woman', '女装', 39, 99, '3.9折', 9393, 4.8, 537, 'images/goods/g-13.svg', '["限时直降","品牌清仓"]', '["S","M","L","XL","XXL"]', '["米白色","燕麦灰","雾霾蓝"]', '{"品牌":"MUJI","货号":"LYH20260009","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1010', '【免烫商务】男士长袖衬衫修身正装白衬衫', 'YOUNGOR', 'man', '男装', 129, 399, '3.2折', 970, 4.5, 590, 'images/goods/g-10.svg', '["正品保障","满199减30"]', '["M","L","XL","2XL","3XL"]', '["商务黑","藏青色","浅灰色"]', '{"品牌":"YOUNGOR","货号":"LYH20260010","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1011', '【休闲格纹】男士加绒保暖衬衫秋冬外套', 'GXG', 'man', '男装', 149, 459, '3.2折', 1947, 4.7, 643, 'images/goods/g-11.svg', '["品牌清仓","限时直降"]', '["M","L","XL","2XL","3XL"]', '["商务黑","藏青色","浅灰色"]', '{"品牌":"GXG","货号":"LYH20260011","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1012', '【基础百搭】男士纯棉短袖T恤宽松半袖', 'SEMIR', 'man', '男装', 49, 139, '3.5折', 2924, 4.9, 696, 'images/goods/g-14.svg', '["七天无理由","七天无理由"]', '["M","L","XL","2XL","3XL"]', '["商务黑","藏青色","浅灰色"]', '{"品牌":"SEMIR","货号":"LYH20260012","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1013', '【羊毛混纺】男士中长款大衣双面呢外套', 'JODOLL', 'man', '男装', 329, 1099, '3折', 3901, 4.6, 749, 'images/goods/g-03.svg', '["官方直营","包邮"]', '["M","L","XL","2XL","3XL"]', '["商务黑","藏青色","浅灰色"]', '{"品牌":"JODOLL","货号":"LYH20260013","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1014', '【运动休闲】男士加绒连帽卫衣宽松外套', 'LI-NING', 'man', '男装', 119, 359, '3.3折', 4878, 4.8, 802, 'images/goods/g-09.svg', '["满199减30","正品保障"]', '["M","L","XL","2XL","3XL"]', '["商务黑","藏青色","浅灰色"]', '{"品牌":"LI-NING","货号":"LYH20260014","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1015', '【商务休闲】男士休闲裤直筒免烫长裤', 'HLA', 'man', '男装', 99, 299, '3.3折', 5855, 4.5, 855, 'images/goods/g-12.svg', '["包邮","官方直营"]', '["M","L","XL","2XL","3XL"]', '["商务黑","藏青色","浅灰色"]', '{"品牌":"HLA","货号":"LYH20260015","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1016', '【明星同款】丝绒雾面口红持久滋润不易脱色', 'MAYBELLINE', 'beauty', '美妆', 59, 139, '4.2折', 6832, 4.7, 908, 'images/goods/g-25.svg', '["快抢","快抢"]', '["30ml","50ml"]', '["豆沙色","枫叶红","蜜桃色"]', '{"品牌":"MAYBELLINE","货号":"LYH20260016","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1017', '【枫叶红】哑光唇釉显白保湿滋润', '3CE', 'beauty', '美妆', 69, 169, '4.1折', 7809, 4.9, 61, 'images/goods/g-26.svg', '["限时直降","品牌清仓"]', '["30ml","50ml"]', '["豆沙色","枫叶红","蜜桃色"]', '{"品牌":"3CE","货号":"LYH20260017","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1018', '【豆沙色】水润唇膏滋润不拔干', 'LANCOME', 'beauty', '美妆', 129, 269, '4.8折', 8786, 4.6, 114, 'images/goods/g-27.svg', '["正品保障","满199减30"]', '["30ml","50ml"]', '["豆沙色","枫叶红","蜜桃色"]', '{"品牌":"LANCOME","货号":"LYH20260018","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1019', '【补水保湿】玻尿酸精华液30ml提亮肤色', 'PROYA', 'beauty', '美妆', 99, 329, '3折', 9763, 4.8, 167, 'images/goods/g-28.svg', '["品牌清仓","限时直降"]', '["30ml","50ml"]', '["豆沙色","枫叶红","蜜桃色"]', '{"品牌":"PROYA","货号":"LYH20260019","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1020', '【淡纹紧致】视黄醇精华液30ml抗初老', 'L''OREAL', 'beauty', '美妆', 129, 399, '3.2折', 1340, 4.5, 220, 'images/goods/g-29.svg', '["七天无理由","七天无理由"]', '["30ml","50ml"]', '["豆沙色","枫叶红","蜜桃色"]', '{"品牌":"L''OREAL","货号":"LYH20260020","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1021', '【舒缓修护】积雪草精华液30ml敏感肌可用', 'WINONA', 'beauty', '美妆', 159, 429, '3.7折', 2317, 4.7, 273, 'images/goods/g-30.svg', '["官方直营","包邮"]', '["30ml","50ml"]', '["豆沙色","枫叶红","蜜桃色"]', '{"品牌":"WINONA","货号":"LYH20260021","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1022', '【深层滋润】保湿面霜50g锁水晚霜', 'NIVEA', 'beauty', '美妆', 69, 199, '3.5折', 3294, 4.9, 326, 'images/goods/g-31.svg', '["满199减30","正品保障"]', '["30ml","50ml"]', '["豆沙色","枫叶红","蜜桃色"]', '{"品牌":"NIVEA","货号":"LYH20260022","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1023', '【提亮肤色】美白淡斑面霜50g', 'OLAY', 'beauty', '美妆', 149, 429, '3.5折', 4271, 4.6, 379, 'images/goods/g-32.svg', '["包邮","官方直营"]', '["30ml","50ml"]', '["豆沙色","枫叶红","蜜桃色"]', '{"品牌":"OLAY","货号":"LYH20260023","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1024', '【正品保障】经典小白鞋女百搭休闲板鞋平底运动鞋', 'SKECHERS', 'shoes', '鞋靴箱包', 89, 318, '2.8折', 5248, 4.8, 432, 'images/goods/g-16.svg', '["快抢","快抢"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"SKECHERS","货号":"LYH20260024","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1025', '【轻便透气】女款运动跑步鞋减震软底', 'ANTA', 'shoes', '鞋靴箱包', 129, 399, '3.2折', 6225, 4.5, 485, 'images/goods/g-17.svg', '["限时直降","品牌清仓"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"ANTA","货号":"LYH20260025","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1026', '【厚底增高】百搭老爹鞋女休闲运动鞋', 'FILA', 'shoes', '鞋靴箱包', 199, 599, '3.3折', 7202, 4.7, 538, 'images/goods/g-18.svg', '["正品保障","满199减30"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"FILA","货号":"LYH20260026","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1027', '【秋冬新款】真皮短靴女粗跟切尔西靴', 'DAPHNE', 'shoes', '鞋靴箱包', 199, 599, '3.3折', 8179, 4.9, 591, 'images/goods/g-19.svg', '["品牌清仓","限时直降"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"DAPHNE","货号":"LYH20260027","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1028', '【百搭显瘦】弹力过膝长靴女高跟', 'STELLA', 'shoes', '鞋靴箱包', 259, 799, '3.2折', 9156, 4.6, 644, 'images/goods/g-20.svg', '["七天无理由","七天无理由"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"STELLA","货号":"LYH20260028","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1029', '【复古工装】马丁靴女英伦风中筒靴', 'CAMEL', 'shoes', '鞋靴箱包', 219, 669, '3.3折', 733, 4.8, 697, 'images/goods/g-21.svg', '["官方直营","包邮"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"CAMEL","货号":"LYH20260029","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1030', '【轻奢风】大容量单肩手提包女通勤托特包百搭斜挎包', 'VICTORIA', 'shoes', '鞋靴箱包', 129, 329, '3.9折', 1710, 4.5, 750, 'images/goods/g-22.svg', '["满199减30","正品保障"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"VICTORIA","货号":"LYH20260030","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1031', '【通勤百搭】真皮手提包女简约大容量', 'DAVE&BELLA', 'shoes', '鞋靴箱包', 189, 599, '3.2折', 2687, 4.7, 803, 'images/goods/g-23.svg', '["包邮","官方直营"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"DAVE&BELLA","货号":"LYH20260031","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1032', '【小众设计】腋下包女软皮单肩包', 'CHARLES', 'shoes', '鞋靴箱包', 149, 429, '3.5折', 3664, 4.9, 856, 'images/goods/g-24.svg', '["快抢","快抢"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"CHARLES","货号":"LYH20260032","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1033', '【静音万向轮】20寸登机行李箱拉杆箱', 'LETOO', 'shoes', '鞋靴箱包', 199, 499, '4折', 4641, 4.6, 909, 'images/goods/g-49.svg', '["限时直降","品牌清仓"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"LETOO","货号":"LYH20260033","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1034', '【大容量】24寸拉杆箱万向轮旅行箱', 'AMERICAN', 'shoes', '鞋靴箱包', 299, 799, '3.7折', 5618, 4.8, 62, 'images/goods/g-50.svg', '["正品保障","满199减30"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"AMERICAN","货号":"LYH20260034","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1035', '【偏光防紫外线】时尚大框墨镜女', 'BOLON', 'shoes', '鞋靴箱包', 89, 269, '3.3折', 6595, 4.5, 115, 'images/goods/g-55.svg', '["品牌清仓","限时直降"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"BOLON","货号":"LYH20260035","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1036', '【超轻钛架】方形金属框太阳镜男女同款', 'PARIM', 'shoes', '鞋靴箱包', 119, 359, '3.3折', 7572, 4.7, 168, 'images/goods/g-56.svg', '["七天无理由","七天无理由"]', '["35","36","37","38","39","40"]', '["米白色","黑色","焦糖色"]', '{"品牌":"PARIM","货号":"LYH20260036","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1037', '【纯棉亲肤】婴儿连体衣春秋长袖哈衣', 'COTTONBABY', 'baby', '母婴', 59, 169, '3.5折', 8549, 4.9, 221, 'images/goods/g-46.svg', '["官方直营","包邮"]', '["66cm","73cm","80cm","90cm"]', '["奶白色","浅蓝色","浅粉色"]', '{"品牌":"COTTONBABY","货号":"LYH20260037","适用季节":"春秋","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '通过A类婴幼儿纺织品检测标准，面料柔软透气，宝宝贴身穿着更安心。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1038', '【A类面料】新生儿爬服连体衣两件装', 'BABYCARE', 'baby', '母婴', 79, 219, '3.6折', 9526, 4.6, 274, 'images/goods/g-47.svg', '["满199减30","正品保障"]', '["66cm","73cm","80cm","90cm"]', '["奶白色","浅蓝色","浅粉色"]', '{"品牌":"BABYCARE","货号":"LYH20260038","适用季节":"春秋","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '通过A类婴幼儿纺织品检测标准，面料柔软透气，宝宝贴身穿着更安心。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1039', '【外出服】婴儿加厚连体棉服抱被两用', 'PUREBABY', 'baby', '母婴', 129, 359, '3.6折', 1103, 4.8, 327, 'images/goods/g-48.svg', '["包邮","官方直营"]', '["66cm","73cm","80cm","90cm"]', '["奶白色","浅蓝色","浅粉色"]', '{"品牌":"PUREBABY","货号":"LYH20260039","适用季节":"春秋","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '通过A类婴幼儿纺织品检测标准，面料柔软透气，宝宝贴身穿着更安心。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1040', '【北欧风】简约抱枕靠垫套装含芯', 'IKEA', 'home', '居家', 39, 99, '3.9折', 2080, 4.5, 380, 'images/goods/g-43.svg', '["快抢","快抢"]', '["标准款","加大款"]', '["奶咖色","莫兰迪灰","燕麦色"]', '{"品牌":"IKEA","货号":"LYH20260040","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '简约百搭的家居单品，色系柔和，能轻松融入北欧风、日式风的居家环境。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1041', '【轻奢绒面】沙发抱枕靠垫办公室腰枕', 'HOMEZEST', 'home', '居家', 59, 159, '3.7折', 3057, 4.7, 433, 'images/goods/g-44.svg', '["限时直降","品牌清仓"]', '["标准款","加大款"]', '["奶咖色","莫兰迪灰","燕麦色"]', '{"品牌":"HOMEZEST","货号":"LYH20260041","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '简约百搭的家居单品，色系柔和，能轻松融入北欧风、日式风的居家环境。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1042', '【四季通用】棉麻抱枕套靠垫套', 'MORPHY', 'home', '居家', 45, 129, '3.5折', 4034, 4.9, 486, 'images/goods/g-45.svg', '["正品保障","满199减30"]', '["标准款","加大款"]', '["奶咖色","莫兰迪灰","燕麦色"]', '{"品牌":"MORPHY","货号":"LYH20260042","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '简约百搭的家居单品，色系柔和，能轻松融入北欧风、日式风的居家环境。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1043', '【新品上市】5G智能手机 256G 全网通', 'HONOR', 'digital', '数码', 1299, 1999, '6.5折', 5011, 4.6, 539, 'images/goods/g-40.svg', '["品牌清仓","限时直降"]', '["标准版","高配版"]', '["幻夜黑","冰晶蓝","云杉绿"]', '{"品牌":"HONOR","货号":"LYH20260043","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1044', '【长续航】千元机 128G 大电池大屏', 'REDMI', 'digital', '数码', 899, 1299, '6.9折', 5988, 4.8, 592, 'images/goods/g-41.svg', '["七天无理由","七天无理由"]', '["标准版","高配版"]', '["幻夜黑","冰晶蓝","云杉绿"]', '{"品牌":"REDMI","货号":"LYH20260044","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1045', '【轻薄机身】拍照手机 256G 高像素', 'VIVO', 'digital', '数码', 1099, 1699, '6.5折', 6965, 4.5, 645, 'images/goods/g-42.svg', '["官方直营","包邮"]', '["标准版","高配版"]', '["幻夜黑","冰晶蓝","云杉绿"]', '{"品牌":"VIVO","货号":"LYH20260045","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1046', '【主动降噪】无线蓝牙头戴式耳机', 'SONY', 'digital', '数码', 699, 1299, '5.4折', 7942, 4.7, 698, 'images/goods/g-37.svg', '["满199减30","正品保障"]', '["标准版","高配版"]', '["幻夜黑","冰晶蓝","云杉绿"]', '{"品牌":"SONY","货号":"LYH20260046","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1047', '【运动防水】挂脖式蓝牙耳机长续航', 'EDIFIER', 'digital', '数码', 199, 399, '5折', 8919, 4.9, 751, 'images/goods/g-38.svg', '["包邮","官方直营"]', '["标准版","高配版"]', '["幻夜黑","冰晶蓝","云杉绿"]', '{"品牌":"EDIFIER","货号":"LYH20260047","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1048', '【轻奢设计】智能运动手表心率监测', 'HUAWEI', 'digital', '数码', 899, 1299, '6.9折', 9896, 4.6, 804, 'images/goods/g-34.svg', '["快抢","快抢"]', '["标准版","高配版"]', '["幻夜黑","冰晶蓝","云杉绿"]', '{"品牌":"HUAWEI","货号":"LYH20260048","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。', 0, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1049', '【商务钢带】石英手表男士防水', 'TISSOT', 'digital', '数码', 1299, 2599, '5折', 1473, 4.8, 857, 'images/goods/g-35.svg', '["限时直降","品牌清仓"]', '["标准版","高配版"]', '["幻夜黑","冰晶蓝","云杉绿"]', '{"品牌":"TISSOT","货号":"LYH20260049","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"}', '配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1050', '【每日坚果】混合果仁30包礼盒装', 'THREESQUIRRELS', 'food', '食品', 69, 199, '3.5折', 2450, 4.5, 910, 'images/goods/g-52.svg', '["正品保障","满199减30"]', '["标准装","家庭装"]', '["原味","混合口味"]', '{"品牌":"THREESQUIRRELS","货号":"LYH20260050","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '独立小包装便于携带，新鲜度有保障，办公室下午茶和家庭分享都合适。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1051', '【手工曲奇】黄油饼干礼盒装送礼', 'AKOKO', 'food', '食品', 89, 259, '3.4折', 3427, 4.7, 63, 'images/goods/g-53.svg', '["品牌清仓","限时直降"]', '["标准装","家庭装"]', '["原味","混合口味"]', '{"品牌":"AKOKO","货号":"LYH20260051","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '独立小包装便于携带，新鲜度有保障，办公室下午茶和家庭分享都合适。', 1, 1);
+INSERT INTO `lyh_goods` (`lyh_id`, `lyh_title`, `lyh_brand`, `lyh_category_id`, `lyh_category_name`, `lyh_price`, `lyh_origin_price`, `lyh_discount`, `lyh_sales`, `lyh_rating`, `lyh_stock`, `lyh_image`, `lyh_tags`, `lyh_sizes`, `lyh_colors`, `lyh_params`, `lyh_desc`, `lyh_free_ship`, `lyh_is_on`) VALUES ('VIP1052', '【轻食代餐】全麦欧包早餐组合装', 'MILE', 'food', '食品', 49, 139, '3.5折', 4404, 4.9, 116, 'images/goods/g-54.svg', '["七天无理由","七天无理由"]', '["标准装","家庭装"]', '["原味","混合口味"]', '{"品牌":"MILE","货号":"LYH20260052","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"}', '独立小包装便于携带，新鲜度有保障，办公室下午茶和家庭分享都合适。', 0, 1);
+
+INSERT INTO `lyh_orders` (`lyh_id`, `lyh_time`, `lyh_total`, `lyh_count`, `lyh_status`, `lyh_goods_json`) VALUES ('LYH20260912001', '2026-09-12 20:14', 317, 3, '待付款', '[{"id":"VIP1001","title":"【秋冬新款】韩版宽松中长款毛呢大衣女气质百搭外套","brand":"CORALINE","categoryId":"woman","categoryName":"女装","price":199,"originPrice":623,"discount":"3.2折","sales":1577,"rating":4.7,"stock":113,"tags":["限时直降","品牌清仓"],"image":"images/goods/g-01.svg","sizes":["S","M","L","XL","XXL"],"colors":["米白色","燕麦灰","雾霾蓝"],"params":{"品牌":"CORALINE","货号":"LYH20260001","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"},"desc":"选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。","freeShip":true,"num":1},{"id":"VIP1016","title":"【明星同款】丝绒雾面口红持久滋润不易脱色","brand":"MAYBELLINE","categoryId":"beauty","categoryName":"美妆","price":59,"originPrice":139,"discount":"4.2折","sales":6832,"rating":4.7,"stock":908,"tags":["快抢","快抢"],"image":"images/goods/g-25.svg","sizes":["30ml","50ml"],"colors":["豆沙色","枫叶红","蜜桃色"],"params":{"品牌":"MAYBELLINE","货号":"LYH20260016","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"},"desc":"质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。","freeShip":false,"num":2}]');
+INSERT INTO `lyh_orders` (`lyh_id`, `lyh_time`, `lyh_total`, `lyh_count`, `lyh_status`, `lyh_goods_json`) VALUES ('LYH20260908017', '2026-09-08 11:02', 89, 1, '待发货', '[{"id":"VIP1024","title":"【正品保障】经典小白鞋女百搭休闲板鞋平底运动鞋","brand":"SKECHERS","categoryId":"shoes","categoryName":"鞋靴箱包","price":89,"originPrice":318,"discount":"2.8折","sales":5248,"rating":4.8,"stock":432,"tags":["快抢","快抢"],"image":"images/goods/g-16.svg","sizes":["35","36","37","38","39","40"],"colors":["米白色","黑色","焦糖色"],"params":{"品牌":"SKECHERS","货号":"LYH20260024","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"},"desc":"鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。","freeShip":false,"num":1}]');
+INSERT INTO `lyh_orders` (`lyh_id`, `lyh_time`, `lyh_total`, `lyh_count`, `lyh_status`, `lyh_goods_json`) VALUES ('LYH20260901006', '2026-09-01 09:36', 99, 1, '待收货', '[{"id":"VIP1019","title":"【补水保湿】玻尿酸精华液30ml提亮肤色","brand":"PROYA","categoryId":"beauty","categoryName":"美妆","price":99,"originPrice":329,"discount":"3折","sales":9763,"rating":4.8,"stock":167,"tags":["品牌清仓","限时直降"],"image":"images/goods/g-28.svg","sizes":["30ml","50ml"],"colors":["豆沙色","枫叶红","蜜桃色"],"params":{"品牌":"PROYA","货号":"LYH20260019","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"未开封三年"},"desc":"质地细腻好推开，上脸温和不刺激；日常通勤到重要场合都适用，是回购率很高的一款。","freeShip":true,"num":1}]');
+INSERT INTO `lyh_orders` (`lyh_id`, `lyh_time`, `lyh_total`, `lyh_count`, `lyh_status`, `lyh_goods_json`) VALUES ('LYH20260822009', '2026-08-22 18:47', 218, 2, '已完成', '[{"id":"VIP1030","title":"【轻奢风】大容量单肩手提包女通勤托特包百搭斜挎包","brand":"VICTORIA","categoryId":"shoes","categoryName":"鞋靴箱包","price":129,"originPrice":329,"discount":"3.9折","sales":1710,"rating":4.5,"stock":750,"tags":["满199减30","正品保障"],"image":"images/goods/g-22.svg","sizes":["35","36","37","38","39","40"],"colors":["米白色","黑色","焦糖色"],"params":{"品牌":"VICTORIA","货号":"LYH20260030","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"},"desc":"鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。","freeShip":true,"num":1},{"id":"VIP1043","title":"【新品上市】5G智能手机 256G 全网通","brand":"HONOR","categoryId":"digital","categoryName":"数码","price":1299,"originPrice":1999,"discount":"6.5折","sales":5011,"rating":4.6,"stock":539,"tags":["品牌清仓","限时直降"],"image":"images/goods/g-40.svg","sizes":["标准版","高配版"],"colors":["幻夜黑","冰晶蓝","云杉绿"],"params":{"品牌":"HONOR","货号":"LYH20260043","适用季节":"四季通用","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"},"desc":"配置均衡、续航扎实，满足日常影音娱乐与办公需求，系统流畅不卡顿。","freeShip":true,"num":1}]');
+INSERT INTO `lyh_orders` (`lyh_id`, `lyh_time`, `lyh_total`, `lyh_count`, `lyh_status`, `lyh_goods_json`) VALUES ('LYH20260815004', '2026-08-15 13:20', 387, 3, '已完成', '[{"id":"VIP1036","title":"【超轻钛架】方形金属框太阳镜男女同款","brand":"PARIM","categoryId":"shoes","categoryName":"鞋靴箱包","price":119,"originPrice":359,"discount":"3.3折","sales":7572,"rating":4.7,"stock":168,"tags":["七天无理由","七天无理由"],"image":"images/goods/g-56.svg","sizes":["35","36","37","38","39","40"],"colors":["米白色","黑色","焦糖色"],"params":{"品牌":"PARIM","货号":"LYH20260036","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"},"desc":"鞋底软弹减震，久站久走不易累；鞋型修长不挤脚，日常通勤和周末出游都好搭配。","freeShip":false,"num":3}]');
+INSERT INTO `lyh_orders` (`lyh_id`, `lyh_time`, `lyh_total`, `lyh_count`, `lyh_status`, `lyh_goods_json`) VALUES ('LYH20261125011', '2026-11-25 09:40', 159, 1, '待付款', '[{"id":"VIP1005","title":"【气质通勤】纯色针织连衣裙女秋冬内搭打底裙","brand":"OCHIRLY","categoryId":"woman","categoryName":"女装","price":159,"originPrice":529,"discount":"3折","sales":5485,"rating":4.5,"stock":325,"tags":["官方直营","包邮"],"image":"images/goods/g-05.svg","sizes":["S","M","L","XL","XXL"],"colors":["米白色","燕麦灰","雾霾蓝"],"params":{"品牌":"OCHIRLY","货号":"LYH20260005","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"},"desc":"选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。","freeShip":true,"num":1}]');
+INSERT INTO `lyh_orders` (`lyh_id`, `lyh_time`, `lyh_total`, `lyh_count`, `lyh_status`, `lyh_goods_json`) VALUES ('LYH20261118023', '2026-11-18 16:22', 218, 2, '待收货', '[{"id":"VIP1007","title":"【慵懒风】加绒加厚连帽卫衣女宽松显瘦上衣","brand":"BASIC","categoryId":"woman","categoryName":"女装","price":89,"originPrice":299,"discount":"3折","sales":7439,"rating":4.9,"stock":431,"tags":["包邮","官方直营"],"image":"images/goods/g-07.svg","sizes":["S","M","L","XL","XXL"],"colors":["米白色","燕麦灰","雾霾蓝"],"params":{"品牌":"BASIC","货号":"LYH20260007","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"},"desc":"选用亲肤面料，版型经过多次调整，上身显瘦不挑身材；秋冬叠穿也不显臃肿，通勤、约会都能轻松驾驭。","freeShip":true,"num":1},{"id":"VIP1010","title":"【免烫商务】男士长袖衬衫修身正装白衬衫","brand":"YOUNGOR","categoryId":"man","categoryName":"男装","price":129,"originPrice":399,"discount":"3.2折","sales":970,"rating":4.5,"stock":590,"tags":["正品保障","满199减30"],"image":"images/goods/g-10.svg","sizes":["M","L","XL","2XL","3XL"],"colors":["商务黑","藏青色","浅灰色"],"params":{"品牌":"YOUNGOR","货号":"LYH20260010","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"},"desc":"商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。","freeShip":true,"num":1}]');
+INSERT INTO `lyh_orders` (`lyh_id`, `lyh_time`, `lyh_total`, `lyh_count`, `lyh_status`, `lyh_goods_json`) VALUES ('LYH20261106035', '2026-11-06 21:08', 98, 2, '已完成', '[{"id":"VIP1012","title":"【基础百搭】男士纯棉短袖T恤宽松半袖","brand":"SEMIR","categoryId":"man","categoryName":"男装","price":49,"originPrice":139,"discount":"3.5折","sales":2924,"rating":4.9,"stock":696,"tags":["七天无理由","七天无理由"],"image":"images/goods/g-14.svg","sizes":["M","L","XL","2XL","3XL"],"colors":["商务黑","藏青色","浅灰色"],"params":{"品牌":"SEMIR","货号":"LYH20260012","适用季节":"秋冬","发货地":"广州仓","发货时效":"48小时内发货","保质期":"长期有效"},"desc":"商务休闲两相宜的经典版型，面料挺括不易皱，日常打理省心；细节走线工整，耐穿耐洗。","freeShip":false,"num":2}]');
+
+INSERT INTO `lyh_members` (`lyh_id`, `lyh_nickname`, `lyh_phone`, `lyh_level`, `lyh_points`, `lyh_orders`, `lyh_amount`, `lyh_join_date`, `lyh_status`) VALUES ('VIP24001', '林奕含', '138****6622', '白银会员', 2860, 26, 8620, '2026-03-12', '正常');
+INSERT INTO `lyh_members` (`lyh_id`, `lyh_nickname`, `lyh_phone`, `lyh_level`, `lyh_points`, `lyh_orders`, `lyh_amount`, `lyh_join_date`, `lyh_status`) VALUES ('VIP24002', '张明', '135****1188', '黄金会员', 5420, 41, 15680, '2025-11-02', '正常');
+INSERT INTO `lyh_members` (`lyh_id`, `lyh_nickname`, `lyh_phone`, `lyh_level`, `lyh_points`, `lyh_orders`, `lyh_amount`, `lyh_join_date`, `lyh_status`) VALUES ('VIP24003', '王婷婷', '139****7788', '白银会员', 2180, 18, 5240, '2026-01-20', '正常');
+INSERT INTO `lyh_members` (`lyh_id`, `lyh_nickname`, `lyh_phone`, `lyh_level`, `lyh_points`, `lyh_orders`, `lyh_amount`, `lyh_join_date`, `lyh_status`) VALUES ('VIP24004', '陈琳', '137****2255', '钻石会员', 9860, 63, 32180, '2025-06-08', '已冻结');
+INSERT INTO `lyh_members` (`lyh_id`, `lyh_nickname`, `lyh_phone`, `lyh_level`, `lyh_points`, `lyh_orders`, `lyh_amount`, `lyh_join_date`, `lyh_status`) VALUES ('VIP24005', '刘轩', '136****9911', '普通会员', 860, 7, 1980, '2026-05-16', '正常');
+INSERT INTO `lyh_members` (`lyh_id`, `lyh_nickname`, `lyh_phone`, `lyh_level`, `lyh_points`, `lyh_orders`, `lyh_amount`, `lyh_join_date`, `lyh_status`) VALUES ('VIP24006', '赵欣', '138****3344', '黄金会员', 4720, 35, 12940, '2025-09-27', '正常');
+INSERT INTO `lyh_members` (`lyh_id`, `lyh_nickname`, `lyh_phone`, `lyh_level`, `lyh_points`, `lyh_orders`, `lyh_amount`, `lyh_join_date`, `lyh_status`) VALUES ('VIP24007', '孙浩然', '133****5566', '普通会员', 1120, 9, 2460, '2026-07-05', '正常');
+INSERT INTO `lyh_members` (`lyh_id`, `lyh_nickname`, `lyh_phone`, `lyh_level`, `lyh_points`, `lyh_orders`, `lyh_amount`, `lyh_join_date`, `lyh_status`) VALUES ('VIP24008', '周雨萌', '131****7788', '白银会员', 3060, 29, 9180, '2026-02-11', '正常');
 ```
-categories（分类 1）──< goods（商品 N）
-goods（商品 1）──< orders.goods（订单明细 N）
-members（会员 1）──< orders（订单 N）
-goods（商品 1）──< goods-detail.comments（评价 N）
-users（当前登录用户 1）──< addresses / couponList
-```
 
-主键约定：`categories.id`、`goods.id`、`orders.id`、`members.id` 均为字符串主键；分类与商品通过 `goods.categoryId` 关联。
+## 三、表结构说明
 
-## 二、核心表结构
-
-### 1. goods（商品表）· `mock/goods.json`
-
-| 字段 | 类型 | 说明 | 示例 |
-|------|------|------|------|
-| id | string | 主键，商品编号 | VIP1001 |
-| title | string | 商品名称 | 秋冬新款双面毛呢大衣 |
-| brand | string | 品牌 | CORALINE |
-| categoryId | string | 外键 → categories.id | woman |
-| categoryName | string | 分类名称（冗余便于展示） | 女装 |
-| price | number | 特卖价（元） | 199 |
-| originPrice | number | 原价（元） | 623 |
-| discount | string | 折扣文案 | 3.2折 |
-| sales | number | 销量 | 1577 |
-| rating | number | 评分（0–5） | 4.7 |
-| stock | number | 库存 | 113 |
-| tags | array | 标签 | ["品牌特卖"] |
-| image | string | 主图（本地相对路径） | images/goods/g-01.svg |
-| sizes / colors | array | 规格与颜色 | ["S","M"] |
-| params | object | 参数键值对 | {"面料":"羊毛"} |
-| desc | string | 商品描述 | …… |
-| freeShip | boolean | 是否包邮 | true |
-
-测试数据：`data.total = 52`，`data.list` 共 **52 条**，覆盖 8 个分类。
-
-### 2. orders（订单表）· `mock/orders.json`
-
-| 字段 | 类型 | 说明 | 示例 |
-|------|------|------|------|
-| id | string | 主键，订单号 | SO20261101001 |
-| status | string | 订单状态 | 待发货 |
-| time | string | 下单时间 | 2026-11-01 10:20 |
-| goods | array | 订单明细（商品快照） | [{ id, title, price, num }] |
-| total | number | 订单金额（元） | 458 |
-
-测试数据：**5 条**，覆盖待付款 / 待发货 / 待收货 / 已完成。
-
-### 3. members（会员表）· `mock/members.json`
-
-| 字段 | 类型 | 说明 | 示例 |
-|------|------|------|------|
-| id | string | 主键，会员编号 | M1001 |
-| nickname | string | 昵称 | 林奕含 |
-| phone | string | 手机号（脱敏） | 138****6622 |
-| level | string | 会员等级 | 白银会员 |
-| points | number | 积分 | 2860 |
-| orders | number | 累计订单数 | 12 |
-| amount | number | 累计消费（元） | 5680 |
-| joinDate | string | 注册日期 | 2025-09-01 |
-| status | string | 账号状态 | 正常 |
-
-测试数据：**8 条**，含正常 / 禁用两种状态。
-
-### 4. categories（分类表）· `mock/categories.json`
-
+### 1. lyh_goods（商品表）
 | 字段 | 类型 | 说明 |
-|------|------|------|
-| id | string | 主键，分类 id（woman / man / beauty / shoes / baby / home / digital / food） |
-| name | string | 分类名称 |
-| icon | string | 图标 symbol 名 |
-| count | number | 该分类商品数量 |
+| --- | --- | --- |
+| lyh_id | VARCHAR(32) 主键 | 商品编号 |
+| lyh_title | VARCHAR(191) | 商品标题 |
+| lyh_brand | VARCHAR(64) | 品牌 |
+| lyh_category_id / lyh_category_name | VARCHAR | 分类编号 / 分类名称 |
+| lyh_price / lyh_origin_price | DECIMAL(10,2) | 售价 / 原价 |
+| lyh_discount | VARCHAR(16) | 折扣文案（如 3.2折） |
+| lyh_sales / lyh_rating / lyh_stock | INT / DECIMAL(3,1) / INT | 销量 / 评分 / 库存 |
+| lyh_image | VARCHAR(191) | 商品图路径 |
+| lyh_tags / lyh_sizes / lyh_colors / lyh_params | JSON | 标签 / 尺码 / 颜色 / 规格参数 |
+| lyh_desc | TEXT | 商品描述 |
+| lyh_free_ship / lyh_is_on | TINYINT(1) | 是否包邮 / 是否上架 |
 
-测试数据：**8 条**。
-
-### 5. comments（评价表）· `mock/goods-detail.json → data.comments`
-
+### 2. lyh_orders（订单表）
 | 字段 | 类型 | 说明 |
-|------|------|------|
-| id | string | 主键 |
-| user | string | 用户昵称（脱敏） |
-| avatar | string | 头像路径 |
-| star | number | 星级 1–5 |
-| spec | string | 购买规格 |
-| text | string | 评价内容 |
-| tags | array | 评价标签 |
-| time | string | 评价时间 |
+| --- | --- | --- |
+| lyh_id | VARCHAR(32) 主键 | 订单编号 |
+| lyh_time | DATETIME | 下单时间 |
+| lyh_total | DECIMAL(10,2) | 订单金额 |
+| lyh_count | INT | 商品总件数 |
+| lyh_status | VARCHAR(16) | 待付款 / 待发货 / 待收货 / 已完成 |
+| lyh_goods_json | JSON | 订单内商品明细（前端按原结构渲染） |
 
-测试数据：**6 条**，`commentTotal = 1286`。
-
-### 6. users（会员资料）· `mock/user.json`
-
+### 3. lyh_members（会员表）
 | 字段 | 类型 | 说明 |
-|------|------|------|
-| id | string | 主键 |
-| nickname / phone / email | string | 基本信息 |
-| level / points | string / number | 等级与积分 |
-| addresses | array | 收货地址（3 条，含 isDefault 默认标记） |
-| couponList | array | 优惠券（3 张，含 amount / limit / scope / expire） |
-| notify | object | 消息通知开关 |
+| --- | --- | --- |
+| lyh_id | VARCHAR(32) 主键 | 会员编号 |
+| lyh_nickname | VARCHAR(64) | 昵称 |
+| lyh_phone | VARCHAR(20) | 手机号（脱敏） |
+| lyh_level | VARCHAR(16) | 会员等级 |
+| lyh_points / lyh_orders / lyh_amount | INT / INT / DECIMAL(10,2) | 积分 / 累计订单 / 累计消费 |
+| lyh_join_date | DATE | 注册日期 |
+| lyh_status | VARCHAR(16) | 账号状态 |
 
-测试数据：地址 **3 条**、优惠券 **3 张**。
+## 四、变更记录
 
-## 三、辅助数据表
-
-| 文件 | 结构 | 测试数据 |
-|------|------|----------|
-| `mock/banners.json` | data 为数组，字段 id/image/tag/title/desc/link | 3 条 |
-| `mock/brands.json` | data 为数组，字段 id/name/cn/discount/hot/desc | 12 条 |
-| `mock/goods-hot.json` | data 为数组，字段同 goods | 10 条 |
-| `mock/flashsale.json` | data.sessions（4 条）+ data.goods（29 条） | 4 场次 / 29 商品 |
-| `mock/admin-stats.json` | data.kpi（4 条）、weekSales（7 条）、categoryShare（5 条）、table（12 条） | 12 条商品快照 |
-| `mock/help.json` | data.cates（6 条）+ data.faq（6 条） | 6 分类 / 6 问 |
-
-## 四、后端管理数据持久化
-
-后台三个实体在浏览器端通过 `localStorage` 持久化，键名如下：
-
-| 实体 | localStorage key | 说明 |
-|------|------------------|------|
-| 商品 | `lyh_admin_goods_v1` | 首次加载取接口数据，之后以本地数据为准 |
-| 订单 | `lyh_admin_order_v1` | 支持新增 / 编辑 / 删除 / 搜索 / 分页 |
-| 会员 | `lyh_admin_member_v1` | 支持新增 / 编辑 / 删除 / 搜索 / 分页 |
-
-清除浏览器 localStorage 后刷新页面，即恢复为 `mock/*.json` 初始测试数据。
-
-## 五、重建步骤（路径 C）
-
-1. 新建 `mock/` 目录；
-2. 按上表创建 `categories.json`、`goods.json`、`orders.json`、`members.json`、`help.json` 等文件；
-3. 每个文件写入统一外层结构：
-
-```json
-{ "code": 200, "message": "success", "data": { } }
-```
-
-4. 按「分类 → 商品 → 订单 → 会员」顺序录入测试数据（先建分类，商品才能引用 categoryId）；
-5. 浏览器打开 `list.html`、`detail.html`、`admin.html` 验证数据可正常渲染。
-
-> 若迁移到路径 A（Node.js + MySQL / SQLite），可将上述字段直接映射为同名数据表，主键与外键关系保持不变，接口文档中的响应结构可直接复用。
+- 2026-12-04 首次建库：创建 lyh_goods、lyh_orders、lyh_members 三张表，
+  写入商品 52 条、订单 8 条、会员 8 条测试数据。
