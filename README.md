@@ -7,8 +7,8 @@
 | 班级 | 商务24006 |
 | 选题 | 唯品会（特卖电商） |
 | 页面数量 | 12 个页面（要求 ≥ 8） |
-| 技术栈 | 原生 HTML5 + CSS3 + JavaScript（ES5/ES6 语法），无框架、无构建、无第三方库 |
-| 数据来源 | 本地 mock 接口（`mock/*.json`）+ `fetch` 请求（路径 C） |
+| 技术栈 | 前端原生 HTML5 + CSS3 + JavaScript；后端 Node.js + Express（RESTful + MVC）；数据库 MySQL |
+| 数据来源 | `/api/` 接口（Express + MySQL），数据库未配置时自动降级 `frontend/mock/*.json` |
 | 扩展能力 | 后台三实体 CRUD + token 鉴权、AI 智能客服（OpenAI 兼容接口） |
 | 素材来源 | 全部本地自绘 SVG / canvas 绘制，不引用任何网络资源 |
 
@@ -34,31 +34,31 @@
 ### 2.1 整体分层
 
 ```
-页面层（11 个 .html）
-   │  只负责结构与内容骨架，数据由脚本填充
+浏览器
+   │  http://127.0.0.1:8622
    ▼
-脚本层（js/）
-   │  common.js 提供 fetch 封装、购物车、轻提示、卡片模板等公共能力
-   │  每个页面一个独立脚本，按需组合效果
+后端（backend/，Node.js + Express，RESTful + MVC）
+   │  express.static 托管 frontend/；cors 开放跨域
+   │  routes → controllers → models → MySQL(lyh_*)
    ▼
-接口层（mock/*.json）
-   │  fetch 读取本地 JSON，返回 { code, message, data } 结构
+前端（frontend/）
+   │  12 个 .html + css/ + js/ + images/ + fonts/
+   │  LYH.fetchJson() 优先请求 /api/，失败降级 mock/*.json
    ▼
-资源层（images/、css/）
-      自绘 SVG 素材、图标精灵、纯手写样式
+数据层
+   MySQL（lyh_vipshop 库，3 张表）  ／  frontend/mock/*.json（兜底）
 ```
 
 ### 2.2 关键设计
 
-1. **接口优先 + 本地降级**
-   所有列表、详情、看板数据都通过 `fetch` 请求 `mock/*.json`。
-   若页面被以 `file://` 直接双击打开，浏览器会因同源策略拦截 `fetch`，
-   此时脚本自动回退到 `js/mock-fallback.js` 中的本地数据副本，并在页面顶部给出提示条，
+1. **接口优先 + 自动降级**
+   页面数据统一通过 `LYH.fetchJson()` 获取：在 `http/https` 下请求 `/api/` 接口，
+   数据库未配置或接口异常时自动回退到 `frontend/mock/*.json`，
    保证「接口调用」与「离线可演示」两者兼得。
 
 2. **SVG 图标精灵**
    `js/icons.js` 注入一份 `<symbol>` 精灵，页面用
-   `<svg class="lin_yihan-icon"><use href="#lin_yihan-i-cart"></use></svg>` 引用图标，
+   `<svg class="lyh-icon"><use href="#lyh-i-cart"></use></svg>` 引用图标，
    图标随文字颜色改变颜色，无额外网络请求。
 
 3. **SVG 自绘素材**
@@ -75,69 +75,44 @@
 
 ```
 vipshop-lyh/
-├── index.html            首页（一级页面）
-├── list.html             栏目首页 / 商品列表（二级页面）
-├── detail.html           商品内容页 / 商品详情（三级页面）
-├── cart.html             购物车
-├── flashsale.html        限时特卖专场
-├── brand.html            品牌特卖
-├── member.html           会员中心 / 个人设置（我的）
-├── admin.html            后台管理
-├── login.html            登录
-├── register.html         注册
-├── help.html             帮助中心（含 AI 智能客服）
-├── 404.html              404 页面
-├── README.md             项目说明（本文件）
-├── agents.md             项目规则（命名 / 目录 / 代码风格约定）
-├── 24002120622-林奕含-prompt.md      提示词记录（13 条）
-├── 24002120622-林奕含-interface.md   接口文档（含请求与响应示例）
-├── 24002120622-林奕含-database.md    数据库 / JSON 结构文档
+├── AGENTS.md                 项目规则（结构 / 命名 / 记录 / 前端约定）
+├── README.md                 项目说明（本文件）
+├── linyihan_prompt.md        提示词记录（追加式）
 ├── .gitignore
-├── css/
-│   ├── linyihan.css      全站唯一 CSS 入口（本人姓名全拼）
-│   ├── base.css          变量、重置、排版、工具类
-│   ├── components.css    头部、导航、页脚、卡片、分页、表单、弹窗等公共组件
-│   ├── pages.css         各页面专属样式（电脑版）
-│   └── mobile.css        手机版（App 风格）样式：搜索栏、底部 Tab 栏、卡片布局
-├── js/
-│   ├── icons.js          SVG 图标精灵
-│   ├── common.js         公共脚本（fetch 封装、购物车、轻提示、卡片模板）
-│   ├── mobile.js         手机版脚本：底部 Tab 栏、手机版/电脑版切换、页面标记
-│   ├── mock-fallback.js  接口数据的本地降级副本
-│   ├── index.js          首页：轮播图、倒计时、榜单、分类、品牌墙
-│   ├── list.js           栏目页：筛选、排序、分页
-│   ├── detail.js         详情页：图集、规格、数量、页签、评价
-│   ├── cart.js           购物车：勾选、增减、删除、结算弹窗
-│   ├── flashsale.js      限时特卖：场次切换、倒计时、进度条
-│   ├── brand.js          品牌特卖：品牌墙、筛选、排序
-│   ├── member.js         会员中心：面板切换、资料表单、地址、优惠券、收藏
-│   ├── admin.js          后台管理：看板图表、表格增删改查
-│   ├── login.js          登录注册：canvas 验证码、倒计时、表单校验、token 下发
-│   ├── help.js           帮助中心：分类、FAQ 折叠、关键词筛选
-│   └── ai.js             AI 智能客服：大模型调用 + 本地知识库降级
-├── mock/
-│   ├── banners.json      首页轮播
-│   ├── categories.json   商品分类
-│   ├── goods.json        商品总表（52 条）
-│   ├── goods-hot.json    首页热卖榜
-│   ├── goods-detail.json 商品详情（含详情图、参数、评价）
-│   ├── flashsale.json    限时特卖场次与选品
-│   ├── brands.json       品牌特卖
-│   ├── orders.json       我的订单
-│   ├── user.json         会员资料、地址、优惠券
-│   ├── members.json      后台会员列表
-│   ├── admin-stats.json  后台看板指标与图表数据
-│   └── help.json         帮助分类与常见问题
-└── images/
-    ├── logo.svg  logo-white.svg  avatar.svg  qrcode.svg
-    ├── empty-cart.svg  empty-order.svg  dot.svg
-    ├── banner/           轮播图 3 张
-    ├── category/         8 个分类图标
-    ├── goods/            商品图 57 张
-    └── payment/          支付宝 / 微信 / 银联图标
+├── frontend/                 前端（原生 HTML/CSS/JS，由 express.static 托管）
+│   ├── index.html            首页（一级页面）
+│   ├── list.html             栏目首页 / 商品列表（二级页面）
+│   ├── detail.html           商品内容页 / 商品详情（三级页面）
+│   ├── cart.html             购物车
+│   ├── flashsale.html        限时特卖专场
+│   ├── brand.html            品牌特卖
+│   ├── member.html           会员中心 / 个人设置（我的）
+│   ├── admin.html            后台管理
+│   ├── login.html            登录
+│   ├── register.html         注册
+│   ├── help.html             帮助中心（含 AI 智能客服）
+│   ├── 404.html              404 页面
+│   ├── css/                  linyihan.css（全站唯一入口）+ base / components / pages / mobile
+│   ├── js/                   icons / common / mobile / mock-fallback + 每页一个脚本 + ai.js
+│   ├── images/               banner / category / goods / payment 全部本地 SVG
+│   ├── mock/                 12 个 JSON（接口降级数据）
+│   └── fonts/                iconfont 预留目录
+└── backend/                  后端（Node.js + Express，RESTful + MVC）
+    ├── app.js                入口：cors、express.static(frontend)、/api、端口 8622
+    ├── package.json
+    ├── .env / .env.example   数据库凭据（.env 不入库）
+    ├── config/db.js          MySQL 连接池
+    ├── routes/               goodsRoutes / ordersRoutes / membersRoutes / index
+    ├── controllers/          goods / orders / members / common / auth
+    ├── models/               goods / orders / members
+    ├── utils/                respond（统一 JSON）/ jsonStore（兜底数据）
+    ├── sql/                  schema.sql（建表）/ init.sql（建表 + 测试数据）
+    ├── scripts/init-db.js    建库建表并写入种子数据
+    ├── lyh_interface.md      接口文档（26 个接口）
+    └── lyh_database.md       数据库文档（含完整可重建 SQL）
 ```
 
-> 目录与文件名全部使用英文小写，图片统一放在 `images/` 独立目录，首页命名为 `index.html`。
+> 前端页面位于 `frontend/`，后端位于 `backend/`；目录与文件名全部使用英文小写。
 > 所有页面只引用 `css/linyihan.css` 一个外部样式文件（内部 `@import` 汇总 4 个样式分片），
 > 满足「外部 CSS 文件名为本人姓名全拼」的要求。
 
@@ -157,14 +132,14 @@ vipshop-lyh/
 **实现原理**
 
 1. `<head>` 中一段极短的脚本在页面渲染前读取本地记录（`localStorage` 的 `lyh_view`），
-   没有手动选择过时默认给 `<html>` 加上 `lin_yihan-app` 类，**不会出现样式闪烁**。
-2. `css/mobile.css` 中所有手机版规则都写在 `html.lin_yihan-app` 下，与电脑版样式互不干扰；
+   没有手动选择过时默认给 `<html>` 加上 `lyh-app` 类，**不会出现样式闪烁**。
+2. `css/mobile.css` 中所有手机版规则都写在 `html.lyh-app` 下，与电脑版样式互不干扰；
    切换到电脑版时只移除该类，原有的 `components.css` / `pages.css` 立即接管。
 3. `js/mobile.js` 负责注入底部 Tab 栏（含购物车角标、当前页高亮）与右下角的
    「手机版 / 电脑版」切换按钮，并把用户的选择记住。
 4. 页面级差异通过 `<html>` 上的页面标记控制，例如
-   `html.lin_yihan-app.lin_yihan-page-detail .lin_yihan-detail-actions`（详情页把购买按钮固定在底部并隐藏 Tab 栏）、
-   `html.lin_yihan-app.lin_yihan-page-cart .lin_yihan-view-toggle`（购物车页把切换按钮上移，避开结算栏）。
+   `html.lyh-app.lyh-page-detail .lyh-detail-actions`（详情页把购买按钮固定在底部并隐藏 Tab 栏）、
+   `html.lyh-app.lyh-page-cart .lyh-view-toggle`（购物车页把切换按钮上移，避开结算栏）。
 5. 在电脑上打开时，手机版以 430px 宽的画面居中显示，方便在浏览器里直接演示手机效果；
    用手机访问或把浏览器窗口调窄，则是全屏的手机界面。
 
@@ -172,38 +147,51 @@ vipshop-lyh/
 
 ## 三、安装运行指南
 
-项目为纯静态站点，**没有任何依赖需要安装**。推荐用本地服务器运行，以便正常调用 `fetch` 接口。
+项目为「前端静态页面 + Express 后端」结构，需先安装后端依赖并（可选）初始化数据库。
 
-### 方式一：Python 自带服务器（推荐，无需安装额外工具）
+### 方式一：启动后端服务（推荐）
 
 ```bash
-# 进入项目根目录（index.html 所在目录）
-cd vipshop-lyh
+# 1. 安装后端依赖（先切换国内镜像）
+npm config set registry https://registry.npmmirror.com
+cd backend
+npm i
 
-# Python 3
+# 2. 配置数据库（修改 backend/.env 中的 DB_PASSWORD；不填也能运行，接口自动读 JSON）
+#    DB_HOST=127.0.0.1
+#    DB_PORT=3306
+#    DB_USER=root
+#    DB_PASSWORD=你的MySQL密码
+#    DB_NAME=lyh_vipshop
+
+# 3. 初始化数据库（建库、建表、写入测试数据）
+npm run db:init
+
+# 4. 启动服务（端口 8622）
+npm start
+```
+
+浏览器访问：`http://127.0.0.1:8622/index.html`
+
+### 方式二：只预览前端（不启动后端）
+
+在没有后端时，页面会自动降级读取 `frontend/mock/*.json`：
+
+```bash
+cd frontend
 python -m http.server 8080
-
-# 然后浏览器访问
-# http://127.0.0.1:8080/index.html
+# 访问 http://127.0.0.1:8080/index.html
 ```
 
-### 方式二：VS Code + Live Server
+也可以直接双击 `frontend/index.html`，此时脚本使用 `js/mock-fallback.js` 的本地副本。
 
-1. 用 VS Code 打开 `vipshop-lyh` 文件夹；
-2. 安装扩展 **Live Server**；
-3. 右键 `index.html` → **Open with Live Server**。
+### 演示提示
 
-### 方式三：Node.js
-
-```bash
-npx http-server -p 8080 ./
-```
-
-### 方式四：直接双击 `index.html`
-
-也可以直接用浏览器打开，但浏览器会拦截 `file://` 下的接口请求。
-此时脚本会自动切换到 `js/mock-fallback.js` 的本地数据副本，页面顶部出现橙色提示条，
-功能与样式完整，只是数据不再来自 `fetch` 接口。
+- 登录页演示账号：手机号 `13800006622`，密码 `lyh24002120622`，图形验证码按图片输入，短信验证码为 `8888`。
+- 购物车为空时，可先在商品列表或详情页点击「加入购物车」。
+- 后台管理入口：`admin.html`，**需先登录**（未登录会自动跳转登录页）；登录后可对商品 / 订单 / 会员三个实体进行搜索、分页与增删改。
+- AI 智能客服：帮助中心页面内，未填写 API Key 时使用本地知识库回答；填写后调用大模型。
+- 接口自测：`http://127.0.0.1:8622/api/goods`、`http://127.0.0.1:8622/api/health`。
 
 ### 演示提示
 
@@ -215,6 +203,8 @@ npx http-server -p 8080 ./
 ---
 
 ## 四、页面清单
+
+> 下表中的页面文件均位于 `frontend/` 目录，通过 `http://127.0.0.1:8622/文件名` 访问。
 
 | 序号 | 文件 | 页面类型 | 主要内容 |
 | --- | --- | --- | --- |
@@ -259,34 +249,39 @@ npx http-server -p 8080 ./
 
 ## 六、接口清单（要求 ≥ 5 处）
 
-共 **12 个** mock 接口，返回统一的 `{ code, message, data }` 结构，全部通过 `fetch` 访问；
-另含登录、注册、后台 CRUD 与 AI 客服接口，完整定义见
-[24002120622-林奕含-interface.md](24002120622-林奕含-interface.md)：
+后端共 **26 个** `/api/` 接口，统一返回 `{ code, msg, data }`（`code = 0` 表示成功），
+完整定义见 [backend/lyh_interface.md](backend/lyh_interface.md)：
 
-| 接口 | 使用页面 | 数据内容 |
-| --- | --- | --- |
-| `mock/banners.json` | 首页 | 3 张轮播图与文案 |
-| `mock/categories.json` | 首页、栏目页、后台 | 8 个分类及商品数量 |
-| `mock/goods.json` | 栏目页、品牌页、后台、会员中心 | 52 条商品（含价格、折扣、销量、评分、库存、标签） |
-| `mock/goods-hot.json` | 首页、购物车、详情页 | 热卖榜 10 条 |
-| `mock/goods-detail.json` | 详情页 | 商品详情、详情图、规格参数、6 条评价 |
-| `mock/flashsale.json` | 首页、限时特卖页 | 4 个场次与 32 条选品 |
-| `mock/brands.json` | 首页、品牌特卖页 | 12 个品牌与折扣信息 |
-| `mock/orders.json` | 会员中心、后台 | 5 笔订单（待付款 / 待发货 / 待收货 / 已完成） |
-| `mock/user.json` | 会员中心、登录页 | 会员资料、3 个收货地址、3 张优惠券 |
-| `mock/members.json` | 后台 | 8 位会员数据 |
-| `mock/admin-stats.json` | 后台 | 4 项指标、7 日销售额、品类占比、商品表格 |
-| `mock/help.json` | 帮助中心 | 6 个帮助分类与 6 条常见问题 |
+| 接口 | 方法 | 使用页面 | 数据内容 |
+| --- | --- | --- | --- |
+| `/api/goods` | GET / POST | 栏目页、品牌页、后台、会员中心 | 商品列表（搜索 + 分页）/ 新增商品 |
+| `/api/goods/:id` | GET / PUT / DELETE | 详情页、后台 | 商品详情 / 修改 / 删除 |
+| `/api/orders` | GET / POST | 会员中心、后台 | 订单列表 / 新增订单 |
+| `/api/orders/:id` | GET / PUT / DELETE | 后台 | 订单详情 / 修改 / 删除 |
+| `/api/members` | GET / POST | 后台 | 会员列表 / 新增会员 |
+| `/api/members/:id` | GET / PUT / DELETE | 后台 | 会员详情 / 修改 / 删除 |
+| `/api/stats` | GET | 后台 | 4 项指标、7 日销售额、品类占比、商品表格 |
+| `/api/login` | POST | 登录页 | 校验账号并下发 token |
+| `/api/health` | GET | 运维自测 | 服务与数据库状态 |
+| `/api/banners` | GET | 首页 | 3 张轮播图与文案 |
+| `/api/categories` | GET | 首页、栏目页、后台 | 8 个分类及商品数量 |
+| `/api/goods-hot` | GET | 首页、购物车、详情页 | 热卖榜 10 条 |
+| `/api/goods-detail` | GET | 详情页 | 商品详情、详情图、规格参数、6 条评价 |
+| `/api/flashsale` | GET | 首页、限时特卖页 | 4 个场次与 32 条选品 |
+| `/api/brands` | GET | 首页、品牌特卖页 | 12 个品牌与折扣信息 |
+| `/api/user` | GET | 会员中心、登录页 | 会员资料、3 个收货地址、3 张优惠券 |
+| `/api/help` | GET | 帮助中心 | 6 个帮助分类与 6 条常见问题 |
+
+> 数据库未配置时，查询类接口自动读取 `frontend/mock/*.json`，返回结构保持一致。
 
 ---
 
 ## 七、命名规范
 
-1. **布局选择器**：全部使用 class，并以姓名拼音 `lin_yihan-` 开头（林奕含 → lin_yihan），
-   与题目要求的 `zhang_san` 写法一致，例如
-   `lin_yihan-topbar`、`lin_yihan-nav`、`lin_yihan-footer`、`lin_yihan-goods-card`、`lin_yihan-countdown`。
-   CSS 中**不使用 id 选择器**，避免权重冲突；页面中唯一的 id 同样以 `lin_yihan` 开头。
-2. **命名格式**：组件块用连字符，语义化命名，如 `lin_yihan-detail-pricebox`、`lin_yihan-flash-progress`。
+1. **统一前缀 `lyh`**：CSS 类名 `lyh-`、JS 变量/函数 `lyh`、数据库表/字段 `lyh_`，
+   例如 `lyh-topbar`、`lyh-goods-card`、`lyhFetchJson`、`lyh_goods`、`lyh_price`。
+   CSS 中**不使用 id 选择器**，避免权重冲突。
+2. **命名格式**：组件块用连字符，语义化命名，如 `lyh-detail-pricebox`、`lyh-flash-progress`。
 3. **脚本命名**：全局对象 `LYH`，函数与变量沿用姓名缩写 `lyh` 前缀 + 驼峰，如 `lyhFetchJson`、`lyhRenderTable`、
    `lyhState`，含义明确；HTML / CSS 选择器使用姓名拼音前缀，脚本标识符使用 `lyh` 缩写前缀，两者互不影响。
 4. **学号姓名标注**：每个页面的 `<title>`、页面顶部 HTML 注释与页脚中都包含
@@ -330,10 +325,10 @@ git remote add origin https://github.com/<你的用户名>/vipshop-lyh.git
 git push -u origin main
 ```
 
-推送到 GitHub 后，在仓库 `Settings → Pages` 中选择 `main` 分支根目录即可获得在线访问地址；
-若使用 Gitee，则在 `服务 → Gitee Pages` 中一键部署。
+推送到 GitHub 后，在仓库 `Settings → Pages` 中选择 `main` 分支的 **`/frontend` 目录**，
+即可得到前端在线地址；后端 Express 服务需要单独部署到支持 Node.js 的环境。
 
-> 静态托管环境下 `mock/*.json` 可以直接通过 `fetch` 访问，无需任何后端服务。
+> 纯静态托管时没有 `/api/` 服务，页面会自动降级读取 `frontend/mock/*.json`，功能与样式完整。
 
 ---
 
@@ -342,7 +337,7 @@ git push -u origin main
 ### 11.1 开发过程中的 AI 辅助
 
 按课程要求，本项目在开发过程中使用了 AI 工具作为辅助，完整提示词记录见
-[24002120622-林奕含-prompt.md](24002120622-林奕含-prompt.md)（共 13 条）。具体方式如下：
+[linyihan_prompt.md](linyihan_prompt.md)（共 13 条）。具体方式如下：
 
 1. **元素选型与结构建议**：向 AI 描述唯品会页面的视觉特征后，由 AI 推荐三个代表性元素
    （顶部导航栏、商品卡片、限时特卖）并给出 HTML 结构草案，最终选型与结构由本人确认。

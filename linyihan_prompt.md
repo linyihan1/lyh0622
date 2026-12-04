@@ -109,3 +109,11 @@
 - **提示词**：帮我检查项目是否符合《高级网页设计 I 三级项目》评分标准，列出缺什么，并给出修改顺序。
 - **产出**：逐项对照表与优先级清单（agents.md、三份文档、后台三实体、鉴权、LLM、无关文件等）。
 - **本人修改**：按清单逐项补齐，并重新自测登录拦截、后台增删改查与 AI 客服。
+
+## 记录 14
+
+- **时间**：2026-12-04 14:05
+- **模型**：DeepSeek-V4.1-Flash
+- **提示词**：不破坏原代码正常运用、能跳转使用的基础上，按图片里的 AGENTS.md 规则改造项目：前端放 frontend/，后端 backend/ 用 Node.js + Express + MySQL，接口 /api/ 前缀、端口 8622，cors、express.static，数据库凭据写 .env，每表至少 8 条测试数据，命名统一 lyh 前缀，补记录文件与统一 JSON 格式。
+- **产出**：frontend/ 与 backend/ 分层；Express 服务（app.js、routes、controllers、models）；MySQL 建表与种子脚本 `npm run db:init`；前端 `LYH.fetchJson` 改为 API 优先、失败降级 mock。
+- **本人修改**：保留原页面结构与交互不变；全站类名由 lin_yihan- 统一替换为 lyh-；数据库未配置时接口自动读 mock 数据，保证页面仍可正常运行。

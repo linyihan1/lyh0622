@@ -1,62 +1,60 @@
-# agents.md · 唯品会特卖商城项目规则
+# AGENTS.md · 唯品会特卖商城项目规则
 
-> 学号：24002120622　姓名：林奕含　班级：商务24006
-> 本文件用于约定本项目的命名、目录、代码风格与协作方式，后续所有修改都必须遵守。
+> 姓名：林奕含　|　学号：24002120622　|　班级：商务24006
+> 时间：2026-12-04　|　大模型：DeepSeek-V4.1-Flash
+> 本文件约定项目结构、命名、记录与协作方式，后续所有修改都必须遵守。
 
-## 一、命名约定
+## 项目结构与技术栈
 
-### 1. CSS 类名与 id
-- 所有布局选择器使用 **class**，禁止使用 id 作为样式选择器（避免权重冲突）。
-- 统一以姓名拼音前缀 `lin_yihan-` 开头，格式：`lin_yihan-模块-元素-状态`。
-  - 示例：`lin_yihan-goods-card`、`lin_yihan-detail-pricebox`、`lin_yihan-faq-on`
-- 状态类统一用 `-on` / `-off` / `-show` / `-disabled` 后缀。
-- 页面级标记类：`lin_yihan-page-<页面名>`，挂在 `<html>` 上。
+- 前端：`frontend/` 目录
+  - 原生 HTML、CSS、JavaScript，**禁止使用任何第三方库、框架、CDN 链接**
+  - 目录结构：`frontend/` 下 `css/`、`js/`、`fonts/`、`images/` 子目录
+  - `fonts/` 存放 iconfont 图标文件（本项目使用 SVG 图标精灵，暂为空目录）
+- 后端：`backend/` 目录，Node.js + Express，RESTful + MVC 风格
+  - 所有接口以 `/api/` 为前缀，端口固定为 **8622**（学号 24002120622 后三位为 622）
+- 使用 `express.static` 托管 `frontend/` 静态资源目录
+- 后端通过 `cors` 中间件开放全部跨域访问，本配置仅用于课程作业
+- 后端依赖安装：预先将 npm 切换为国内镜像
+  ```
+  npm config set registry https://registry.npmmirror.com
+  ```
+- 后端依赖安装：`npm i 包名`（已安装 express / cors / mysql2 / dotenv）
+- 数据库：MySQL（用户名 root，密码仅写入 `backend/.env`）
+- 数据库凭据写入 `backend/.env`（变量名：`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`），
+  不得出现在代码或 AGENTS.md 中；`.env` 同时加入 `.gitignore`
+- 根据后端的要求自行建立和修改数据库表；每张表建立后，插入至少 **8 条**有真实业务意义的测试数据
+- 数据库不可用时，接口自动降级读取 `frontend/mock/*.json`，保证页面始终可运行
 
-### 2. JavaScript
-- 全局只暴露一个对象 `LYH`，其余代码全部包裹在 IIFE 内，并启用 `"use strict"`。
-- 函数、变量统一使用 `lyh` + 驼峰：`lyhRenderTable`、`lyhPageSize`、`lyhFetchJson`。
-- 事件处理函数以 `lyhInit` 开头：`lyhInitMenu`、`lyhInitGoodsBox`。
-- 常量使用 `lyh` + 语义名：`lyhApiBase`、`lyhTokenKey`。
-- 自定义数据属性统一 `data-lin_yihan-*`，例如 `data-lin_yihan-page`、`data-lin_yihan-kind`。
+## 命名与注释
 
-### 3. 数据与文件
-- mock 数据文件名使用英文小写 + 连字符：`goods-detail.json`、`admin-stats.json`。
-- 本地存储 key 统一 `lyh_` 前缀 + 版本号：`lyh_cart_v1`、`lyh_token_v1`、`lyh_ai_cfg_v1`。
-- 所有目录、文件名只使用英文小写，禁止中文文件名（提交物文档除外，见课程要求）。
+- CSS 类名、JS 变量名、JS 函数名、数据库表名（及字段相关命名）一律以本人前缀 **lyh** 开头：
+  - CSS 类名：`lyh-goods-card`、`lyh-detail-pricebox`（连字符分隔）
+  - JS 变量 / 函数：`lyhFetchJson`、`lyhRenderTable`、`lyhState`
+  - 数据库表名 / 字段名：`lyh_goods`、`lyh_orders`、`lyh_members`、`lyh_title`、`lyh_price`
+  - HTML 自定义属性：`data-lyh-kind`、`data-lyh-page`
+- 每个文件头部包含注释块：
+  ```
+  姓名：林奕含 | 学号：24002120622 | 时间：yyyy-mm-dd | 大模型：本次使用的大模型名称
+  ```
 
-## 二、目录约定
+## 记录文件（一律追加写入，禁止覆盖已有内容）
 
-```
-vipshop-lyh/
-├── *.html              # 前台页面（admin.html 为后台，不计入前台 8 页）
-├── css/linyihan.css    # 全站唯一 CSS 入口（@import 汇总 4 个分片）
-├── js/                 # common.js 公共能力 + 每页一个脚本
-├── images/             # 全部本地 SVG 素材，按 banner/category/goods/payment 分类
-├── mock/               # 路径 C 的 JSON 接口数据
-└── docs/               # 提交物文档（提示词记录、接口文档、数据库文档）
-```
+- `linyihan_prompt.md`（项目根目录）：每次向 AI 发出开发指令后，追加记录：
+  时间 | 提示词全文 | 大模型名称
+- `backend/lyh_interface.md`：每次创建或修改接口后，追加：
+  接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间
+- `backend/lyh_database.md`：每次建表、改表或插入数据后，按执行顺序追加对应 SQL 语句
+  （含测试数据的 INSERT），要求仅凭此文件即可在新机器上完整重建数据库
+- 统一 JSON 响应格式：`{ "code": 0, "msg": "提示信息", "data": { ... } }`，
+  `code = 0` 表示成功，非 0 表示失败
 
-- 新增页面：`<name>.html` + `js/<name>.js`，并复用公共页头页脚结构。
-- 新增样式：优先改 `css/pages.css` / `css/components.css`，页面不写内联样式。
-- 新增图片：只允许本地文件，按用途放入 `images/` 子目录，禁止 CDN 与网络字体。
+## 前端约定
 
-## 三、代码风格
+- 服务器返回的数据和错误信息输出到浏览器控制台（`console.log` / `console.error`）
+- 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；文件名包含 `detail` 的页面除外
+- 页面数据统一通过 `LYH.fetchJson()` 获取：http/https 下请求 `/api/` 接口，失败时自动降级本地数据
 
-- HTML：4 空格缩进，标签小写，属性双引号，每页 `<head>` 必须包含 viewport。
-- CSS：`@charset "utf-8";` 开头，属性按「布局 → 盒模型 → 文字 → 装饰」顺序书写。
-- JavaScript：ES5/ES6 语法，使用 `var` / `function` 保持兼容；缩进 4 空格；分号结尾。
-- 所有文件头部注释必须包含：`学号`、`姓名`、`班级`、`时间`、`说明`。
-- 数据渲染统一走 `LYH.fetchJson()`，响应结构固定为 `{ code, message, data }`。
+## Git 提交约定
 
-## 四、接口与鉴权约定
-
-- 路径 C：`mock/*.json` 视为 GET 接口，统一返回 `{ code, message, data }`。
-- 登录成功后写入 token（`lyh_token_v1`）；后台页面启动时调用 `LYH.auth.requireLogin()`。
-- 受保护操作统一走 `LYH.auth.secureApi()`，无 token 时返回 `401 未登录` 并跳转登录页。
-- 后台三个实体（商品 / 订单 / 会员）均需支持：列表、搜索、分页、新增、编辑、删除。
-
-## 五、Git 提交约定
-
-- 提交信息格式：`<type>: <说明>`，type ∈ `feat` / `fix` / `style` / `docs` / `chore`。
-- 一个功能一次提交，禁止一次性 push 全部代码。
-- 不提交 `node_modules/`、`*.env`、编辑器配置与临时文件。
+- 提交信息格式：`<type>: <说明>`，type ∈ `feat` / `fix` / `style` / `docs` / `chore`
+- 一个功能一次提交，不提交 `node_modules/`、`.env` 与临时文件
