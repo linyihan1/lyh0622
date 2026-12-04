@@ -14,3 +14,5 @@ build/
 *.log
 *.tmp
 ~$*
+.screenshots/
+.trae-html-share-packages/

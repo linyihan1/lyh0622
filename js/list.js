@@ -1,6 +1,7 @@
 /* ==========================================================================
    唯品会特卖商城 · 栏目页脚本
    学号：24002120622   姓名：林奕含   班级：商务24006
+   时间：2026-12-04
    JavaScript 效果：分类/品牌/价格/折扣多条件筛选、四种排序、分页切换、
                   搜索关键词过滤（数据全部来自 fetch 接口）
    ========================================================================== */
@@ -48,9 +49,9 @@
             return;
         }
         box.innerHTML = list.map(function (item) {
-            return '<button type="button" class="lyh-filter-opt'
-                + (item.id === current ? " lyh-filter-opt-on" : "")
-                + '" data-lyh-opt="' + LYH.escape(item.id) + '" data-lyh-key="' + key + '">'
+            return '<button type="button" class="lin_yihan-filter-opt'
+                + (item.id === current ? " lin_yihan-filter-opt-on" : "")
+                + '" data-lin_yihan-opt="' + LYH.escape(item.id) + '" data-lin_yihan-key="' + key + '">'
                 + LYH.escape(item.name) + "</button>";
         }).join("");
     }
@@ -105,7 +106,7 @@
     }
 
     function lyhRenderBrands() {
-        var box = document.querySelector(".lyh-filter-brand-js");
+        var box = document.querySelector(".lin_yihan-filter-brand-js");
         var pool = lyhAllGoods.filter(function (item) {
             return lyhState.cate === "all" || item.categoryId === lyhState.cate;
         });
@@ -122,7 +123,7 @@
     }
 
     function lyhRenderCates() {
-        var box = document.querySelector(".lyh-filter-cate-js");
+        var box = document.querySelector(".lin_yihan-filter-cate-js");
         var list = [{ id: "all", name: "全部" }].concat(lyhCates.map(function (item) {
             return { id: item.id, name: item.name };
         }));
@@ -130,23 +131,23 @@
     }
 
     function lyhRenderSorts() {
-        var box = document.querySelector(".lyh-sort-list-js");
+        var box = document.querySelector(".lin_yihan-sort-list-js");
         if (!box) {
             return;
         }
         box.innerHTML = lyhSorts.map(function (item) {
             var arrow = "";
             if (item.id === "priceAsc") {
-                arrow = '<svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-up"></use></svg>';
+                arrow = '<svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-up"></use></svg>';
             }
-            return '<button type="button" class="lyh-sort-item'
-                + (item.id === lyhState.sort ? " lyh-sort-on" : "")
-                + '" data-lyh-sort="' + item.id + '">' + item.name + arrow + "</button>";
+            return '<button type="button" class="lin_yihan-sort-item'
+                + (item.id === lyhState.sort ? " lin_yihan-sort-on" : "")
+                + '" data-lin_yihan-sort="' + item.id + '">' + item.name + arrow + "</button>";
         }).join("");
     }
 
     function lyhRenderPager(total) {
-        var box = document.querySelector(".lyh-pager-js");
+        var box = document.querySelector(".lin_yihan-pager-js");
         if (!box) {
             return;
         }
@@ -154,19 +155,19 @@
         if (lyhState.page > pages) {
             lyhState.page = pages;
         }
-        var html = '<span class="lyh-pager-total">第 ' + lyhState.page + " / " + pages + " 页</span>";
-        html += '<button type="button" class="lyh-pager-btn'
-            + (lyhState.page === 1 ? " lyh-pager-disabled" : "")
-            + '" data-lyh-page="' + (lyhState.page - 1) + '">上一页</button>';
+        var html = '<span class="lin_yihan-pager-total">第 ' + lyhState.page + " / " + pages + " 页</span>";
+        html += '<button type="button" class="lin_yihan-pager-btn'
+            + (lyhState.page === 1 ? " lin_yihan-pager-disabled" : "")
+            + '" data-lin_yihan-page="' + (lyhState.page - 1) + '">上一页</button>';
         var i;
         for (i = 1; i <= pages; i++) {
-            html += '<button type="button" class="lyh-pager-btn'
-                + (i === lyhState.page ? " lyh-pager-on" : "")
-                + '" data-lyh-page="' + i + '">' + i + "</button>";
+            html += '<button type="button" class="lin_yihan-pager-btn'
+                + (i === lyhState.page ? " lin_yihan-pager-on" : "")
+                + '" data-lin_yihan-page="' + i + '">' + i + "</button>";
         }
-        html += '<button type="button" class="lyh-pager-btn'
-            + (lyhState.page === pages ? " lyh-pager-disabled" : "")
-            + '" data-lyh-page="' + (lyhState.page + 1) + '">下一页</button>';
+        html += '<button type="button" class="lin_yihan-pager-btn'
+            + (lyhState.page === pages ? " lin_yihan-pager-disabled" : "")
+            + '" data-lin_yihan-page="' + (lyhState.page + 1) + '">下一页</button>';
         box.innerHTML = html;
     }
 
@@ -174,9 +175,9 @@
         var list = lyhFiltered();
         var start = (lyhState.page - 1) * lyhPageSize;
         var pageList = list.slice(start, start + lyhPageSize);
-        var box = document.querySelector(".lyh-list-js");
-        var totalNode = document.querySelector(".lyh-sort-total-js");
-        var cateNode = document.querySelector(".lyh-crumb-cate-js");
+        var box = document.querySelector(".lin_yihan-list-js");
+        var totalNode = document.querySelector(".lin_yihan-sort-total-js");
+        var cateNode = document.querySelector(".lin_yihan-crumb-cate-js");
 
         if (totalNode) {
             totalNode.textContent = list.length;
@@ -200,49 +201,49 @@
     }
 
     function lyhBind() {
-        var filter = document.querySelector(".lyh-filter");
+        var filter = document.querySelector(".lin_yihan-filter");
         if (filter) {
             filter.addEventListener("click", function (event) {
-                var btn = event.target.closest("[data-lyh-opt]");
+                var btn = event.target.closest("[data-lin_yihan-opt]");
                 if (!btn) {
                     return;
                 }
-                var key = btn.getAttribute("data-lyh-key");
-                lyhState[key] = btn.getAttribute("data-lyh-opt");
+                var key = btn.getAttribute("data-lin_yihan-key");
+                lyhState[key] = btn.getAttribute("data-lin_yihan-opt");
                 if (key === "cate") {
                     lyhState.brand = "all";
                     lyhRenderBrands();
                 }
                 lyhState.page = 1;
-                Array.prototype.forEach.call(filter.querySelectorAll('[data-lyh-key="' + key + '"]'), function (node) {
-                    node.classList.toggle("lyh-filter-opt-on", node === btn);
+                Array.prototype.forEach.call(filter.querySelectorAll('[data-lin_yihan-key="' + key + '"]'), function (node) {
+                    node.classList.toggle("lin_yihan-filter-opt-on", node === btn);
                 });
                 lyhRender();
             });
         }
 
-        var sortBox = document.querySelector(".lyh-sort-list-js");
+        var sortBox = document.querySelector(".lin_yihan-sort-list-js");
         if (sortBox) {
             sortBox.addEventListener("click", function (event) {
-                var btn = event.target.closest("[data-lyh-sort]");
+                var btn = event.target.closest("[data-lin_yihan-sort]");
                 if (!btn) {
                     return;
                 }
-                lyhState.sort = btn.getAttribute("data-lyh-sort");
+                lyhState.sort = btn.getAttribute("data-lin_yihan-sort");
                 lyhState.page = 1;
                 lyhRenderSorts();
                 lyhRender();
             });
         }
 
-        var pager = document.querySelector(".lyh-pager-js");
+        var pager = document.querySelector(".lin_yihan-pager-js");
         if (pager) {
             pager.addEventListener("click", function (event) {
-                var btn = event.target.closest("[data-lyh-page]");
-                if (!btn || btn.classList.contains("lyh-pager-disabled")) {
+                var btn = event.target.closest("[data-lin_yihan-page]");
+                if (!btn || btn.classList.contains("lin_yihan-pager-disabled")) {
                     return;
                 }
-                lyhState.page = Number(btn.getAttribute("data-lyh-page"));
+                lyhState.page = Number(btn.getAttribute("data-lin_yihan-page"));
                 lyhRender();
                 window.scrollTo({ top: 260, behavior: "smooth" });
             });
@@ -250,15 +251,15 @@
     }
 
     function lyhInitNavCate() {
-        Array.prototype.forEach.call(document.querySelectorAll("[data-lyh-nav-cate]"), function (node) {
-            if (node.getAttribute("data-lyh-nav-cate") === lyhState.cate) {
-                node.classList.add("lyh-nav-active");
+        Array.prototype.forEach.call(document.querySelectorAll("[data-lin_yihan-nav-cate]"), function (node) {
+            if (node.getAttribute("data-lin_yihan-nav-cate") === lyhState.cate) {
+                node.classList.add("lin_yihan-nav-active");
             }
         });
     }
 
     /* ---------------- 初始化 ---------------- */
-    LYH.skeleton(document.querySelector(".lyh-list-js"), 10);
+    LYH.skeleton(document.querySelector(".lin_yihan-list-js"), 10);
     LYH.initAddDelegate(function (id) {
         return Promise.resolve(lyhAllGoods.filter(function (item) {
             return item.id === id;
@@ -277,17 +278,17 @@
             lyhRender();
 
             if (lyhState.price !== "all") {
-                lyhOptionList(document.querySelector(".lyh-filter-price-js"), lyhPriceRanges, lyhState.price, null, "price");
+                lyhOptionList(document.querySelector(".lin_yihan-filter-price-js"), lyhPriceRanges, lyhState.price, null, "price");
             } else {
-                lyhOptionList(document.querySelector(".lyh-filter-price-js"), lyhPriceRanges, "all", null, "price");
+                lyhOptionList(document.querySelector(".lin_yihan-filter-price-js"), lyhPriceRanges, "all", null, "price");
             }
-            lyhOptionList(document.querySelector(".lyh-filter-discount-js"), lyhDiscountRanges, "all", null, "discount");
+            lyhOptionList(document.querySelector(".lin_yihan-filter-discount-js"), lyhDiscountRanges, "all", null, "discount");
         })
         .catch(function () {
-            LYH.empty(document.querySelector(".lyh-list-js"), "images/empty-cart.svg", "商品数据加载失败，请稍后重试", "返回首页", "index.html");
+            LYH.empty(document.querySelector(".lin_yihan-list-js"), "images/empty-cart.svg", "商品数据加载失败，请稍后重试", "返回首页", "index.html");
         });
 
     /* 价格与折扣选项在数据就绪前先渲染，避免面板空白 */
-    lyhOptionList(document.querySelector(".lyh-filter-price-js"), lyhPriceRanges, lyhState.price, null, "price");
-    lyhOptionList(document.querySelector(".lyh-filter-discount-js"), lyhDiscountRanges, "all", null, "discount");
+    lyhOptionList(document.querySelector(".lin_yihan-filter-price-js"), lyhPriceRanges, lyhState.price, null, "price");
+    lyhOptionList(document.querySelector(".lin_yihan-filter-discount-js"), lyhDiscountRanges, "all", null, "discount");
 })();

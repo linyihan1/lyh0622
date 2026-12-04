@@ -3,6 +3,7 @@
 <!-- ==========================================================================
      唯品会特卖商城 · 会员中心 / 个人设置
      学号：24002120622   姓名：林奕含   班级：商务24006
+     时间：2026-12-04
      说明：左侧菜单切换右侧面板，包含我的订单、个人资料、收货地址、
           我的优惠券、我的收藏、账号安全；数据来自 mock 接口与本地存储。
      ========================================================================== -->
@@ -15,30 +16,39 @@
     <script>(function () {
         var lyhMode = "mobile";
         try { lyhMode = window.localStorage.getItem("lyh_view") || "mobile"; } catch (lyhErr) { }
-        if (lyhMode !== "desktop") { document.documentElement.className += " lyh-app"; }
+        if (lyhMode !== "desktop") { document.documentElement.className += " lin_yihan-app"; }
     })();</script>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/pages.css">
-    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/linyihan.css">
 </head>
 <body>
-<div class="lyh-api-warn">
-    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-warning"></use></svg>
+<div class="lin_yihan-api-warn">
+    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-warning"></use></svg>
     <span>当前以本地文件方式打开，浏览器会拦截接口请求，页面已自动切换为本地数据副本；使用本地服务器访问即可正常调用 fetch 接口。</span>
 </div>
 
+<!-- ===================== 手机版：应用标题栏 ===================== -->
+<div class="lin_yihan-m-appbar">
+    <a class="lin_yihan-m-appbar-btn" href="javascript:history.back();" aria-label="返回">
+        <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-left"></use></svg>
+    </a>
+    <a class="lin_yihan-m-appbar-btn" href="index.html" aria-label="首页">
+        <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-home"></use></svg>
+    </a>
+    <h1 class="lin_yihan-m-appbar-title">个人中心</h1>
+    <span class="lin_yihan-m-appbar-side"></span>
+</div>
+
 <!-- ===================== 顶部工具条 ===================== -->
-<div class="lyh-topbar">
-    <div class="lyh-container lyh-topbar-inner">
-        <div class="lyh-topbar-left">
-            <span class="lyh-topbar-city"><span>广州市</span>
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-location"></use></svg>
+<div class="lin_yihan-topbar">
+    <div class="lin_yihan-container lin_yihan-topbar-inner">
+        <div class="lin_yihan-topbar-left">
+            <span class="lin_yihan-topbar-city"><span>广州市</span>
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-location"></use></svg>
             </span>
-            <a href="login.html" class="lyh-topbar-pink">你好，请登录</a>
+            <a href="login.html" class="lin_yihan-topbar-pink">你好，请登录</a>
             <a href="login.html">免费注册</a>
         </div>
-        <div class="lyh-topbar-right">
+        <div class="lin_yihan-topbar-right">
             <a href="member.html">我的订单</a>
             <a href="member.html">我的特卖</a>
             <a href="member.html">会员俱乐部</a>
@@ -49,36 +59,36 @@
 </div>
 
 <!-- ===================== 网站头部 ===================== -->
-<div class="lyh-header">
-    <div class="lyh-container lyh-header-inner">
-        <a class="lyh-logo" href="index.html"><img src="images/logo.svg" alt="唯品会"></a>
-        <div class="lyh-search">
-            <input type="text" class="lyh-search-input" placeholder="搜索商品 / 品牌" aria-label="搜索商品">
-            <button type="button" class="lyh-search-btn">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-search"></use></svg>
+<div class="lin_yihan-header">
+    <div class="lin_yihan-container lin_yihan-header-inner">
+        <a class="lin_yihan-logo" href="index.html"><img src="images/logo.svg" alt="唯品会"></a>
+        <div class="lin_yihan-search">
+            <input type="text" class="lin_yihan-search-input" placeholder="搜索商品 / 品牌" aria-label="搜索商品">
+            <button type="button" class="lin_yihan-search-btn">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-search"></use></svg>
                 <span>搜索</span>
             </button>
-            <div class="lyh-search-hot"></div>
+            <div class="lin_yihan-search-hot"></div>
         </div>
-        <div class="lyh-header-tools">
-            <a class="lyh-cart" href="cart.html" data-lyh-cart-entry>
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-cart"></use></svg>
+        <div class="lin_yihan-header-tools">
+            <a class="lin_yihan-cart" href="cart.html" data-lin_yihan-cart-entry>
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-cart"></use></svg>
                 <span>购物车</span>
-                <span class="lyh-cart-num" data-lyh-cart-num>0</span>
+                <span class="lin_yihan-cart-num" data-lin_yihan-cart-num>0</span>
             </a>
-            <a class="lyh-user" href="member.html">
-                <img class="lyh-user-avatar" src="images/avatar.svg" alt="会员头像">
-                <span class="lyh-user-name" data-lyh-username>林奕含</span>
+            <a class="lin_yihan-user" href="member.html">
+                <img class="lin_yihan-user-avatar" src="images/avatar.svg" alt="会员头像">
+                <span class="lin_yihan-user-name" data-lin_yihan-username>林奕含</span>
             </a>
         </div>
     </div>
 </div>
 
-<div class="lyh-nav">
-    <div class="lyh-container lyh-nav-inner">
-        <div class="lyh-nav-cate">
+<div class="lin_yihan-nav">
+    <div class="lin_yihan-container lin_yihan-nav-inner">
+        <div class="lin_yihan-nav-cate">
             全部商品分类
-            <div class="lyh-nav-cate-panel">
+            <div class="lin_yihan-nav-cate-panel">
                 <a href="list.html?cate=woman"><img src="images/category/cat-woman.svg" alt="">女装</a>
                 <a href="list.html?cate=man"><img src="images/category/cat-man.svg" alt="">男装</a>
                 <a href="list.html?cate=beauty"><img src="images/category/cat-beauty.svg" alt="">美妆</a>
@@ -89,162 +99,220 @@
                 <a href="list.html?cate=food"><img src="images/category/cat-food.svg" alt="">食品</a>
             </div>
         </div>
-        <ul class="lyh-nav-list">
-            <li><a href="index.html" data-lyh-nav="index.html">首页</a></li>
+        <ul class="lin_yihan-nav-list">
+            <li><a href="index.html" data-lin_yihan-nav="index.html">首页</a></li>
             <li><a href="list.html?cate=woman">女装</a></li>
             <li><a href="list.html?cate=man">男装</a></li>
             <li><a href="list.html?cate=beauty">美妆</a></li>
             <li><a href="list.html?cate=shoes">鞋包</a></li>
-            <li><a href="flashsale.html" data-lyh-nav="flashsale.html">限时特卖</a></li>
-            <li><a href="brand.html" data-lyh-nav="brand.html">品牌特卖</a></li>
-            <li><a href="member.html" data-lyh-nav="member.html" class="lyh-nav-active">会员中心</a></li>
+            <li><a href="flashsale.html" data-lin_yihan-nav="flashsale.html">限时特卖</a></li>
+            <li><a href="brand.html" data-lin_yihan-nav="brand.html">品牌特卖</a></li>
+            <li><a href="member.html" data-lin_yihan-nav="member.html" class="lin_yihan-nav-active">会员中心</a></li>
         </ul>
     </div>
 </div>
 
-<div class="lyh-container">
-    <div class="lyh-crumb">
+<div class="lin_yihan-container">
+    <div class="lin_yihan-crumb">
         <a href="index.html">首页</a><span>&gt;</span><b>会员中心</b>
     </div>
 
-    <div class="lyh-layout">
-        <!-- ===================== 左侧菜单 ===================== -->
-        <div class="lyh-aside">
-            <div class="lyh-aside-user">
-                <img class="lyh-aside-avatar-js" src="images/avatar.svg" alt="会员头像">
-                <h3 class="lyh-aside-name-js">林奕含</h3>
-                <p class="lyh-aside-level-js">白银会员 · 积分 0</p>
+    <!-- ===================== 手机版：会员信息卡 ===================== -->
+    <section class="lin_yihan-m-member">
+        <div class="lin_yihan-m-member-top">
+            <img class="lin_yihan-m-member-avatar" src="images/avatar.svg" alt="会员头像">
+            <div class="lin_yihan-m-member-info">
+                <strong>唯品会会员</strong>
+                <a class="lin_yihan-m-member-set" href="javascript:;" data-lin_yihan-panel="profile">
+                    账户设置
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-right"></use></svg>
+                </a>
             </div>
-            <nav class="lyh-aside-menu lyh-aside-menu-js">
-                <a href="javascript:;" class="lyh-aside-menu-on" data-lyh-panel="order">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-list"></use></svg><span>我的订单</span>
+        </div>
+        <div class="lin_yihan-m-orders">
+            <a href="javascript:;" data-lin_yihan-panel="order">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-coupon"></use></svg>
+                <span>待付款</span>
+            </a>
+            <a href="javascript:;" data-lin_yihan-panel="order">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-truck"></use></svg>
+                <span>待收货</span>
+            </a>
+            <a href="javascript:;" data-lin_yihan-panel="order">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-comment"></use></svg>
+                <span>待评价</span>
+            </a>
+            <a href="javascript:;" data-lin_yihan-panel="order">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-refund"></use></svg>
+                <span>退换售后</span>
+            </a>
+            <a href="javascript:;" data-lin_yihan-panel="order">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-list"></use></svg>
+                <span>全部订单</span>
+            </a>
+        </div>
+        <div class="lin_yihan-m-member-row">
+            <a href="javascript:;" data-lin_yihan-panel="favorite">收藏 <b>0</b></a>
+            <a href="javascript:;">足迹 <b>0</b></a>
+            <a href="javascript:;">订阅 <b>0</b></a>
+        </div>
+        <div class="lin_yihan-m-assets">
+            <a href="javascript:;" data-lin_yihan-panel="coupon"><b>0</b><span>优惠券</span></a>
+            <a href="javascript:;"><b>0</b><span>唯品币</span></a>
+            <a href="javascript:;"><b>--</b><span>购物津贴</span></a>
+            <a href="javascript:;"><b>¥0</b><span>我的资产</span><em>有优惠</em></a>
+        </div>
+        <div class="lin_yihan-m-services">
+            <a href="help.html"><i><svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-service"></use></svg></i><span>唯品客服</span></a>
+            <a href="javascript:;" data-lin_yihan-panel="coupon"><i><svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-coupon"></use></svg></i><span>领券中心</span></a>
+            <a href="help.html"><i><svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-heart"></use></svg></i><span>我的公益</span></a>
+            <a href="javascript:;" data-lin_yihan-panel="profile"><i><svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-vip"></use></svg></i><span>会员俱乐部</span></a>
+            <a href="help.html"><i><svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-comment"></use></svg></i><span>我的问答</span></a>
+        </div>
+    </section>
+
+    <div class="lin_yihan-layout">
+        <!-- ===================== 左侧菜单 ===================== -->
+        <div class="lin_yihan-aside">
+            <div class="lin_yihan-aside-user">
+                <img class="lin_yihan-aside-avatar-js" src="images/avatar.svg" alt="会员头像">
+                <h3 class="lin_yihan-aside-name-js">林奕含</h3>
+                <p class="lin_yihan-aside-level-js">白银会员 · 积分 0</p>
+            </div>
+            <nav class="lin_yihan-aside-menu lin_yihan-aside-menu-js">
+                <a href="javascript:;" class="lin_yihan-aside-menu-on" data-lin_yihan-panel="order">
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-list"></use></svg><span>我的订单</span>
                 </a>
-                <a href="javascript:;" data-lyh-panel="profile">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-user"></use></svg><span>个人资料</span>
+                <a href="javascript:;" data-lin_yihan-panel="profile">
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-user"></use></svg><span>个人资料</span>
                 </a>
-                <a href="javascript:;" data-lyh-panel="address">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-location"></use></svg><span>收货地址</span>
+                <a href="javascript:;" data-lin_yihan-panel="address">
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-location"></use></svg><span>收货地址</span>
                 </a>
-                <a href="javascript:;" data-lyh-panel="coupon">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-coupon"></use></svg><span>我的优惠券</span>
+                <a href="javascript:;" data-lin_yihan-panel="coupon">
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-coupon"></use></svg><span>我的优惠券</span>
                 </a>
-                <a href="javascript:;" data-lyh-panel="favorite">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-heart"></use></svg><span>我的收藏</span>
+                <a href="javascript:;" data-lin_yihan-panel="favorite">
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-heart"></use></svg><span>我的收藏</span>
                 </a>
-                <a href="javascript:;" data-lyh-panel="safe">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-shield"></use></svg><span>账号安全</span>
+                <a href="javascript:;" data-lin_yihan-panel="safe">
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-shield"></use></svg><span>账号安全</span>
                 </a>
                 <a href="login.html">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-logout"></use></svg><span>退出登录</span>
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-logout"></use></svg><span>退出登录</span>
                 </a>
             </nav>
         </div>
 
         <!-- ===================== 右侧内容 ===================== -->
-        <div class="lyh-main">
+        <div class="lin_yihan-main">
             <!-- 我的订单 -->
-            <div class="lyh-card" data-lyh-panel-box="order">
-                <div class="lyh-card-title">
+            <div class="lin_yihan-card" data-lin_yihan-panel-box="order">
+                <div class="lin_yihan-card-title">
                     <span>我的订单</span>
-                    <span class="lyh-section-sub">数据来自 mock/orders.json</span>
+                    <span class="lin_yihan-section-sub">数据来自 mock/orders.json</span>
                 </div>
-                <div class="lyh-tabs lyh-order-tabs-js"></div>
-                <div class="lyh-order-list lyh-order-list-js"></div>
+                <div class="lin_yihan-tabs lin_yihan-order-tabs-js"></div>
+                <div class="lin_yihan-order-list lin_yihan-order-list-js"></div>
             </div>
 
             <!-- 个人资料 -->
-            <div class="lyh-card lyh-hidden" data-lyh-panel-box="profile">
-                <div class="lyh-card-title">
+            <div class="lin_yihan-card lin_yihan-hidden" data-lin_yihan-panel-box="profile">
+                <div class="lin_yihan-card-title">
                     <span>个人资料</span>
-                    <span class="lyh-section-sub">修改后点击保存，数据写入浏览器本地存储</span>
+                    <span class="lin_yihan-section-sub">修改后点击保存，数据写入浏览器本地存储</span>
                 </div>
-                <div class="lyh-profile-form lyh-profile-form-js"></div>
+                <div class="lin_yihan-profile-form lin_yihan-profile-form-js"></div>
             </div>
 
             <!-- 收货地址 -->
-            <div class="lyh-card lyh-hidden" data-lyh-panel-box="address">
-                <div class="lyh-card-title">
+            <div class="lin_yihan-card lin_yihan-hidden" data-lin_yihan-panel-box="address">
+                <div class="lin_yihan-card-title">
                     <span>收货地址</span>
-                    <button type="button" class="lyh-btn lyh-btn-plain lyh-btn-sm lyh-address-add-js">新增地址</button>
+                    <button type="button" class="lin_yihan-btn lin_yihan-btn-plain lin_yihan-btn-sm lin_yihan-address-add-js">新增地址</button>
                 </div>
-                <div class="lyh-address-list lyh-address-list-js"></div>
+                <div class="lin_yihan-address-list lin_yihan-address-list-js"></div>
             </div>
 
             <!-- 我的优惠券 -->
-            <div class="lyh-card lyh-hidden" data-lyh-panel-box="coupon">
-                <div class="lyh-card-title"><span>我的优惠券</span></div>
-                <div class="lyh-coupon-list lyh-coupon-list-js"></div>
+            <div class="lin_yihan-card lin_yihan-hidden" data-lin_yihan-panel-box="coupon">
+                <div class="lin_yihan-card-title"><span>我的优惠券</span></div>
+                <div class="lin_yihan-coupon-list lin_yihan-coupon-list-js"></div>
             </div>
 
             <!-- 我的收藏 -->
-            <div class="lyh-card lyh-hidden" data-lyh-panel-box="favorite">
-                <div class="lyh-card-title"><span>我的收藏</span></div>
-                <div class="lyh-goods-list lyh-goods-list-col4 lyh-fav-list-js"></div>
+            <div class="lin_yihan-card lin_yihan-hidden" data-lin_yihan-panel-box="favorite">
+                <div class="lin_yihan-card-title"><span>我的收藏</span></div>
+                <div class="lin_yihan-goods-list lin_yihan-goods-list-col4 lin_yihan-fav-list-js"></div>
             </div>
 
             <!-- 账号安全 -->
-            <div class="lyh-card lyh-hidden" data-lyh-panel-box="safe">
-                <div class="lyh-card-title"><span>账号安全</span></div>
-                <div class="lyh-safe-form lyh-safe-form-js"></div>
+            <div class="lin_yihan-card lin_yihan-hidden" data-lin_yihan-panel-box="safe">
+                <div class="lin_yihan-card-title"><span>账号安全</span></div>
+                <div class="lin_yihan-safe-form lin_yihan-safe-form-js"></div>
             </div>
         </div>
     </div>
+
+    <!-- 手机版：猜你喜欢商品流 -->
+    <div class="lin_yihan-m-recommend"><span>猜你喜欢</span></div>
+    <div class="lin_yihan-goods-list lin_yihan-goods-list-col4 lin_yihan-m-waterfall-js"></div>
 </div>
 
 <!-- ===================== 页脚 ===================== -->
-<div class="lyh-footer">
-    <div class="lyh-container">
-        <div class="lyh-footer-service">
-            <div class="lyh-footer-service-item">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-check"></use></svg>100% 正品
+<div class="lin_yihan-footer">
+    <div class="lin_yihan-container">
+        <div class="lin_yihan-footer-service">
+            <div class="lin_yihan-footer-service-item">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-check"></use></svg>100% 正品
             </div>
-            <div class="lyh-footer-service-item">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-refund"></use></svg>七天无理由退换
+            <div class="lin_yihan-footer-service-item">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-refund"></use></svg>七天无理由退换
             </div>
-            <div class="lyh-footer-service-item">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-truck"></use></svg>全场满 199 包邮
+            <div class="lin_yihan-footer-service-item">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-truck"></use></svg>全场满 199 包邮
             </div>
-            <div class="lyh-footer-service-item">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-lock"></use></svg>安全支付
+            <div class="lin_yihan-footer-service-item">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-lock"></use></svg>安全支付
             </div>
         </div>
-        <div class="lyh-footer-main">
-            <div class="lyh-footer-col">
+        <div class="lin_yihan-footer-main">
+            <div class="lin_yihan-footer-col">
                 <h4>关于我们</h4>
                 <a href="help.html">公司介绍</a><a href="help.html">加入我们</a>
                 <a href="help.html">联系我们</a><a href="help.html">服务协议</a>
             </div>
-            <div class="lyh-footer-col">
+            <div class="lin_yihan-footer-col">
                 <h4>购物指南</h4>
                 <a href="help.html">购物流程</a><a href="help.html">常见问题</a>
                 <a href="help.html">支付方式</a><a href="help.html">售后政策</a>
             </div>
-            <div class="lyh-footer-col">
+            <div class="lin_yihan-footer-col">
                 <h4>会员服务</h4>
                 <a href="member.html">会员中心</a><a href="brand.html">品牌特卖</a>
                 <a href="flashsale.html">限时抢购</a><a href="admin.html">后台管理</a>
             </div>
-            <div class="lyh-footer-col">
+            <div class="lin_yihan-footer-col">
                 <h4>配送方式</h4>
                 <a href="help.html">配送范围</a><a href="help.html">配送费用</a>
                 <a href="help.html">物流查询</a><a href="help.html">验货签收</a>
             </div>
-            <div class="lyh-footer-qrcode">
+            <div class="lin_yihan-footer-qrcode">
                 <img src="images/qrcode.svg" alt="唯品会手机版二维码">
                 <p>扫码下载手机版</p>
             </div>
         </div>
     </div>
-    <div class="lyh-footer-copy">
-        <div class="lyh-container">
+    <div class="lin_yihan-footer-copy">
+        <div class="lin_yihan-container">
             <p>唯品会特卖商城（教学演示项目） · 高级网页设计 I 课程作品</p>
             <p>学号：24002120622 &nbsp; 姓名：林奕含 &nbsp; 班级：商务24006 &nbsp; 所有资源均为本地资源</p>
         </div>
     </div>
 </div>
 
-<button type="button" class="lyh-to-top" aria-label="回到顶部">
-    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-top"></use></svg>
+<button type="button" class="lin_yihan-to-top" aria-label="回到顶部">
+    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-top"></use></svg>
 </button>
 
 <script src="js/icons.js"></script>

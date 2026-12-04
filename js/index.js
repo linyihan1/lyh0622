@@ -1,6 +1,7 @@
 /* ==========================================================================
    唯品会特卖商城 · 首页脚本
    学号：24002120622   姓名：林奕含   班级：商务24006
+   时间：2026-12-04
    JavaScript 效果：轮播图自动播放 / 限时特卖倒计时 / 抢购榜单 / 分类入口 /
                   品牌墙渲染 / 加入购物车（公共能力）
    ========================================================================== */
@@ -13,36 +14,36 @@
 
     /* ---------------- 1. 首页轮播图 ---------------- */
     function lyhInitBanner(list) {
-        var track = document.querySelector(".lyh-banner-track-js");
-        var dots = document.querySelector(".lyh-banner-dots-js");
-        var box = document.querySelector(".lyh-banner");
+        var track = document.querySelector(".lin_yihan-banner-track-js");
+        var dots = document.querySelector(".lin_yihan-banner-dots-js");
+        var box = document.querySelector(".lin_yihan-banner");
         if (!track || !list.length) {
             return;
         }
         lyhBannerTotal = list.length;
         track.innerHTML = list.map(function (item) {
             return ''
-                + '<a class="lyh-banner-slide" href="' + LYH.escape(item.link) + '">'
-                + '  <img class="lyh-banner-bg" src="' + LYH.escape(item.image) + '" alt="' + LYH.escape(item.title) + '">'
-                + '  <div class="lyh-banner-text">'
-                + '    <span class="lyh-banner-tag">' + LYH.escape(item.tag) + "</span>"
-                + '    <h3 class="lyh-banner-title">' + LYH.escape(item.title) + "</h3>"
-                + '    <p class="lyh-banner-desc">' + LYH.escape(item.desc) + "</p>"
-                + '    <span class="lyh-banner-btn">立即抢购'
-                +      '<svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-right"></use></svg></span>'
+                + '<a class="lin_yihan-banner-slide" href="' + LYH.escape(item.link) + '">'
+                + '  <img class="lin_yihan-banner-bg" src="' + LYH.escape(item.image) + '" alt="' + LYH.escape(item.title) + '">'
+                + '  <div class="lin_yihan-banner-text">'
+                + '    <span class="lin_yihan-banner-tag">' + LYH.escape(item.tag) + "</span>"
+                + '    <h3 class="lin_yihan-banner-title">' + LYH.escape(item.title) + "</h3>"
+                + '    <p class="lin_yihan-banner-desc">' + LYH.escape(item.desc) + "</p>"
+                + '    <span class="lin_yihan-banner-btn">立即抢购'
+                +      '<svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-right"></use></svg></span>'
                 + "  </div>"
                 + "</a>";
         }).join("");
         dots.innerHTML = list.map(function (item, index) {
-            return '<button type="button" class="lyh-banner-dot' + (index === 0 ? " lyh-banner-dot-on" : "")
-                + '" data-lyh-dot="' + index + '" aria-label="第 ' + (index + 1) + ' 张"></button>';
+            return '<button type="button" class="lin_yihan-banner-dot' + (index === 0 ? " lin_yihan-banner-dot-on" : "")
+                + '" data-lin_yihan-dot="' + index + '" aria-label="第 ' + (index + 1) + ' 张"></button>';
         }).join("");
 
         function lyhGoTo(index) {
             lyhBannerIndex = (index + lyhBannerTotal) % lyhBannerTotal;
             track.style.transform = "translateX(-" + lyhBannerIndex * 100 + "%)";
             Array.prototype.forEach.call(dots.children, function (dot, i) {
-                dot.classList.toggle("lyh-banner-dot-on", i === lyhBannerIndex);
+                dot.classList.toggle("lin_yihan-banner-dot-on", i === lyhBannerIndex);
             });
         }
 
@@ -53,20 +54,20 @@
             }, 4000);
         }
 
-        document.querySelector(".lyh-banner-prev").addEventListener("click", function () {
+        document.querySelector(".lin_yihan-banner-prev").addEventListener("click", function () {
             lyhGoTo(lyhBannerIndex - 1);
             lyhStart();
         });
-        document.querySelector(".lyh-banner-next").addEventListener("click", function () {
+        document.querySelector(".lin_yihan-banner-next").addEventListener("click", function () {
             lyhGoTo(lyhBannerIndex + 1);
             lyhStart();
         });
         dots.addEventListener("click", function (event) {
-            var dot = event.target.closest("[data-lyh-dot]");
+            var dot = event.target.closest("[data-lin_yihan-dot]");
             if (!dot) {
                 return;
             }
-            lyhGoTo(Number(dot.getAttribute("data-lyh-dot")));
+            lyhGoTo(Number(dot.getAttribute("data-lin_yihan-dot")));
             lyhStart();
         });
         box.addEventListener("mouseenter", function () {
@@ -104,13 +105,14 @@
 
     /* ---------------- 2. 限时特卖倒计时 ---------------- */
     function lyhInitCountdown() {
-        var hourNode = document.querySelector(".lyh-countdown-hour-js");
-        var minNode = document.querySelector(".lyh-countdown-min-js");
-        var secNode = document.querySelector(".lyh-countdown-sec-js");
+        var hourNode = document.querySelector(".lin_yihan-countdown-hour-js");
+        var minNode = document.querySelector(".lin_yihan-countdown-min-js");
+        var secNode = document.querySelector(".lin_yihan-countdown-sec-js");
         if (!hourNode) {
             return;
         }
         var endTime = new Date().getTime() + 2 * 60 * 60 * 1000;
+        var cardTimeNode = document.querySelector(".lin_yihan-m-sale3-time-js");
 
         function lyhPad(num) {
             return num < 10 ? "0" + num : String(num);
@@ -118,9 +120,15 @@
 
         function lyhTick() {
             var diff = Math.max(0, endTime - new Date().getTime());
-            hourNode.textContent = lyhPad(Math.floor(diff / 3600000));
-            minNode.textContent = lyhPad(Math.floor(diff % 3600000 / 60000));
-            secNode.textContent = lyhPad(Math.floor(diff % 60000 / 1000));
+            var hh = lyhPad(Math.floor(diff / 3600000));
+            var mm = lyhPad(Math.floor(diff % 3600000 / 60000));
+            var ss = lyhPad(Math.floor(diff % 60000 / 1000));
+            hourNode.textContent = hh;
+            minNode.textContent = mm;
+            secNode.textContent = ss;
+            if (cardTimeNode) {
+                cardTimeNode.textContent = hh + ":" + mm + ":" + ss;
+            }
             if (diff <= 0) {
                 endTime = new Date().getTime() + 2 * 60 * 60 * 1000;
                 LYH.toast("本场特卖已结束，已为您切换下一场");
@@ -133,16 +141,16 @@
 
     /* ---------------- 3. 限时特卖柱状图（各场次抢购进度） ---------------- */
     function lyhInitChart(data) {
-        var box = document.querySelector(".lyh-chart-js");
+        var box = document.querySelector(".lin_yihan-chart-js");
         if (!box) {
             return;
         }
         box.innerHTML = data.sessions.map(function (item) {
             var height = Math.round(item.progress * 0.9 + 20);
             return ''
-                + '<a class="lyh-chart-item" href="flashsale.html" title="' + LYH.escape(item.name)
+                + '<a class="lin_yihan-chart-item" href="flashsale.html" title="' + LYH.escape(item.name)
                 + " 已抢 " + item.progress + '%">'
-                + '  <span class="lyh-chart-bar" style="height:' + height + 'px"></span>'
+                + '  <span class="lin_yihan-chart-bar" style="height:' + height + 'px"></span>'
                 + "  <span>" + LYH.escape(item.name.replace("专场", "")) + "</span>"
                 + "</a>";
         }).join("");
@@ -150,7 +158,7 @@
 
     /* ---------------- 4. 分类入口 ---------------- */
     function lyhInitCates(list) {
-        var box = document.querySelector(".lyh-cate-nav-js");
+        var box = document.querySelector(".lin_yihan-cate-nav-js");
         if (!box) {
             return;
         }
@@ -165,17 +173,17 @@
 
     /* ---------------- 5. 正在疯抢榜单 ---------------- */
     function lyhInitNotice(list) {
-        var box = document.querySelector(".lyh-notice-list-js");
+        var box = document.querySelector(".lin_yihan-notice-list-js");
         if (!box) {
             return;
         }
         box.innerHTML = list.slice(0, 3).map(function (item) {
             return ''
-                + '<a class="lyh-notice-item" href="detail.html?id=' + LYH.escape(item.id) + '">'
+                + '<a class="lin_yihan-notice-item" href="detail.html?id=' + LYH.escape(item.id) + '">'
                 + '  <img src="' + LYH.escape(item.image) + '" alt="' + LYH.escape(item.title) + '">'
-                + '  <span class="lyh-notice-item-info">'
-                + '    <span class="lyh-notice-item-name lyh-ellipsis">' + LYH.escape(item.title) + "</span>"
-                + '    <span class="lyh-notice-item-price">¥' + LYH.money(item.price) + "</span>"
+                + '  <span class="lin_yihan-notice-item-info">'
+                + '    <span class="lin_yihan-notice-item-name lin_yihan-ellipsis">' + LYH.escape(item.title) + "</span>"
+                + '    <span class="lin_yihan-notice-item-price">¥' + LYH.money(item.price) + "</span>"
                 + "  </span>"
                 + "</a>";
         }).join("");
@@ -183,14 +191,14 @@
 
     /* ---------------- 6. 品牌墙 ---------------- */
     function lyhInitBrands(list) {
-        var box = document.querySelector(".lyh-brand-wall-js");
+        var box = document.querySelector(".lin_yihan-brand-wall-js");
         if (!box) {
             return;
         }
         box.innerHTML = list.slice(0, 8).map(function (item) {
             return ''
-                + '<a class="lyh-brand-item" href="brand.html?id=' + LYH.escape(item.id) + '">'
-                + '  <span class="lyh-brand-logo">' + LYH.escape(item.name) + "</span>"
+                + '<a class="lin_yihan-brand-item" href="brand.html?id=' + LYH.escape(item.id) + '">'
+                + '  <span class="lin_yihan-brand-logo">' + LYH.escape(item.name) + "</span>"
                 + "  <small>" + LYH.escape(item.discount) + "</small>"
                 + "</a>";
         }).join("");
@@ -198,7 +206,7 @@
 
     /* ---------------- 7. 爆款推荐（网页元素2 商品卡片） ---------------- */
     function lyhInitHot(list) {
-        var box = document.querySelector(".lyh-hot-list-js");
+        var box = document.querySelector(".lin_yihan-hot-list-js");
         window.LYH_GOODS_TITLES = list.map(function (item) {
             return item.title;
         }).concat(window.LYH_GOODS_TITLES || []);
@@ -208,7 +216,7 @@
     /* ---------------- 初始化 ---------------- */
     window.LYH_GOODS = [];
 
-    LYH.skeleton(document.querySelector(".lyh-hot-list-js"), 10);
+    LYH.skeleton(document.querySelector(".lin_yihan-hot-list-js"), 10);
 
     LYH.fetchJson("banners.json").then(function (res) {
         lyhInitBanner(res.data);

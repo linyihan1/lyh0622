@@ -1,6 +1,7 @@
 /* ==========================================================================
    唯品会特卖商城 · 会员中心脚本
    学号：24002120622   姓名：林奕含   班级：商务24006
+   时间：2026-12-04
    JavaScript 效果：左侧菜单面板切换、订单状态筛选、资料表单读取与保存、
                   地址设为默认/删除、优惠券与收藏渲染、密码强度校验
    ========================================================================== */
@@ -14,18 +15,18 @@
 
     /* ---------------- 面板切换 ---------------- */
     function lyhInitMenu() {
-        var menu = document.querySelector(".lyh-aside-menu-js");
+        var menu = document.querySelector(".lin_yihan-aside-menu-js");
         menu.addEventListener("click", function (event) {
-            var node = event.target.closest("[data-lyh-panel]");
+            var node = event.target.closest("[data-lin_yihan-panel]");
             if (!node) {
                 return;
             }
-            var name = node.getAttribute("data-lyh-panel");
+            var name = node.getAttribute("data-lin_yihan-panel");
             Array.prototype.forEach.call(menu.children, function (item) {
-                item.classList.toggle("lyh-aside-menu-on", item === node);
+                item.classList.toggle("lin_yihan-aside-menu-on", item === node);
             });
-            Array.prototype.forEach.call(document.querySelectorAll("[data-lyh-panel-box]"), function (box) {
-                box.classList.toggle("lyh-hidden", box.getAttribute("data-lyh-panel-box") !== name);
+            Array.prototype.forEach.call(document.querySelectorAll("[data-lin_yihan-panel-box]"), function (box) {
+                box.classList.toggle("lin_yihan-hidden", box.getAttribute("data-lin_yihan-panel-box") !== name);
             });
             window.scrollTo({ top: 200, behavior: "smooth" });
         });
@@ -33,25 +34,25 @@
 
     /* ---------------- 我的订单 ---------------- */
     function lyhOrderTabs() {
-        var box = document.querySelector(".lyh-order-tabs-js");
+        var box = document.querySelector(".lin_yihan-order-tabs-js");
         var list = ["全部", "待付款", "待发货", "待收货", "已完成"];
         box.innerHTML = list.map(function (name) {
-            return '<button type="button" class="lyh-tab' + (name === lyhOrderStatus ? " lyh-tab-on" : "")
-                + '" data-lyh-status="' + LYH.escape(name) + '">' + LYH.escape(name) + "</button>";
+            return '<button type="button" class="lin_yihan-tab' + (name === lyhOrderStatus ? " lin_yihan-tab-on" : "")
+                + '" data-lin_yihan-status="' + LYH.escape(name) + '">' + LYH.escape(name) + "</button>";
         }).join("");
         box.addEventListener("click", function (event) {
-            var tab = event.target.closest("[data-lyh-status]");
+            var tab = event.target.closest("[data-lin_yihan-status]");
             if (!tab) {
                 return;
             }
-            lyhOrderStatus = tab.getAttribute("data-lyh-status");
+            lyhOrderStatus = tab.getAttribute("data-lin_yihan-status");
             lyhOrderTabs();
             lyhRenderOrders();
         });
     }
 
     function lyhRenderOrders() {
-        var box = document.querySelector(".lyh-order-list-js");
+        var box = document.querySelector(".lin_yihan-order-list-js");
         var list = lyhOrders.filter(function (item) {
             return lyhOrderStatus === "全部" || item.status === lyhOrderStatus;
         });
@@ -64,29 +65,29 @@
         box.innerHTML = list.map(function (order) {
             var goods = order.goods.map(function (item) {
                 return ''
-                    + '<div class="lyh-order-body">'
+                    + '<div class="lin_yihan-order-body">'
                     + '  <img src="' + LYH.escape(item.image) + '" alt="商品图">'
-                    + '  <div class="lyh-order-body-info">'
+                    + '  <div class="lin_yihan-order-body-info">'
                     + "    <h4>" + LYH.escape(item.title) + "</h4>"
                     + "    <p>数量：" + item.num + " &nbsp;|&nbsp; 单价：¥" + LYH.money(item.price) + "</p>"
                     + "  </div>"
-                    + '  <div class="lyh-price"><span class="lyh-price-now"><span class="lyh-price-symbol">¥</span>'
+                    + '  <div class="lin_yihan-price"><span class="lin_yihan-price-now"><span class="lin_yihan-price-symbol">¥</span>'
                     + LYH.money(item.price * item.num) + "</span></div>"
                     + "</div>";
             }).join("");
 
             return ''
-                + '<div class="lyh-order-item">'
-                + '  <div class="lyh-order-head">'
+                + '<div class="lin_yihan-order-item">'
+                + '  <div class="lin_yihan-order-head">'
                 + "    <span>订单号：" + LYH.escape(order.id) + " &nbsp;|&nbsp; " + LYH.escape(order.time) + "</span>"
-                + '    <span class="lyh-badge '
-                + (order.status === "已完成" ? "lyh-badge-off" : "lyh-badge-warn") + '">'
+                + '    <span class="lin_yihan-badge '
+                + (order.status === "已完成" ? "lin_yihan-badge-off" : "lin_yihan-badge-warn") + '">'
                 + LYH.escape(order.status) + "</span>"
                 + "  </div>"
                 + goods
-                + '  <div class="lyh-order-head">'
-                + "    <span>实付金额：<b class=\"lyh-price\">¥" + LYH.money(order.total) + "</b></span>"
-                + '    <span class="lyh-admin-op">'
+                + '  <div class="lin_yihan-order-head">'
+                + "    <span>实付金额：<b class=\"lin_yihan-price\">¥" + LYH.money(order.total) + "</b></span>"
+                + '    <span class="lin_yihan-admin-op">'
                 + "      <span>查看详情</span>"
                 + (order.status === "待收货" ? "<span>确认收货</span>" : "")
                 + (order.status === "已完成" ? "<span>再次购买</span>" : "")
@@ -110,66 +111,66 @@
     ];
 
     function lyhRenderProfile() {
-        var box = document.querySelector(".lyh-profile-form-js");
+        var box = document.querySelector(".lin_yihan-profile-form-js");
         var html = lyhProfileFields.map(function (field) {
             var value = lyhUser[field.key] === undefined ? "" : lyhUser[field.key];
             var ctrl = "";
             if (field.type === "select") {
-                ctrl = '<select class="lyh-select" data-lyh-field="' + field.key + '">'
+                ctrl = '<select class="lin_yihan-select" data-lin_yihan-field="' + field.key + '">'
                     + field.options.map(function (option) {
                         return '<option value="' + option + '"' + (option === value ? " selected" : "") + ">" + option + "</option>";
                     }).join("") + "</select>";
             } else if (field.type === "textarea") {
-                ctrl = '<textarea class="lyh-textarea" data-lyh-field="' + field.key + '">' + LYH.escape(value) + "</textarea>";
+                ctrl = '<textarea class="lin_yihan-textarea" data-lin_yihan-field="' + field.key + '">' + LYH.escape(value) + "</textarea>";
             } else {
-                ctrl = '<input type="' + field.type + '" class="lyh-input" data-lyh-field="' + field.key + '" value="'
+                ctrl = '<input type="' + field.type + '" class="lin_yihan-input" data-lin_yihan-field="' + field.key + '" value="'
                     + LYH.escape(value) + '"' + (field.readonly ? " readonly" : "") + ">";
             }
             return ''
-                + '<div class="lyh-form-item">'
-                + '  <div class="lyh-form-label">' + (field.readonly ? "" : "<em>*</em>") + field.label + "</div>"
-                + '  <div class="lyh-form-ctrl">' + ctrl
-                + (field.tip ? '<p class="lyh-form-tip">' + field.tip + "</p>" : "")
+                + '<div class="lin_yihan-form-item">'
+                + '  <div class="lin_yihan-form-label">' + (field.readonly ? "" : "<em>*</em>") + field.label + "</div>"
+                + '  <div class="lin_yihan-form-ctrl">' + ctrl
+                + (field.tip ? '<p class="lin_yihan-form-tip">' + field.tip + "</p>" : "")
                 + "  </div>"
                 + "</div>";
         }).join("");
 
         html += ''
-            + '<div class="lyh-form-item">'
-            + '  <div class="lyh-form-label">消息通知</div>'
-            + '  <div class="lyh-form-ctrl">'
-            + '    <p class="lyh-form-tip">短信通知'
-            + '      <button type="button" class="lyh-switch' + (lyhUser.notify.sms ? " lyh-switch-on" : "")
-            + '" data-lyh-notify="sms"></button></p>'
-            + '    <p class="lyh-form-tip">邮件通知'
-            + '      <button type="button" class="lyh-switch' + (lyhUser.notify.email ? " lyh-switch-on" : "")
-            + '" data-lyh-notify="email"></button></p>'
-            + '    <p class="lyh-form-tip">APP 推送'
-            + '      <button type="button" class="lyh-switch' + (lyhUser.notify.app ? " lyh-switch-on" : "")
-            + '" data-lyh-notify="app"></button></p>'
+            + '<div class="lin_yihan-form-item">'
+            + '  <div class="lin_yihan-form-label">消息通知</div>'
+            + '  <div class="lin_yihan-form-ctrl">'
+            + '    <p class="lin_yihan-form-tip">短信通知'
+            + '      <button type="button" class="lin_yihan-switch' + (lyhUser.notify.sms ? " lin_yihan-switch-on" : "")
+            + '" data-lin_yihan-notify="sms"></button></p>'
+            + '    <p class="lin_yihan-form-tip">邮件通知'
+            + '      <button type="button" class="lin_yihan-switch' + (lyhUser.notify.email ? " lin_yihan-switch-on" : "")
+            + '" data-lin_yihan-notify="email"></button></p>'
+            + '    <p class="lin_yihan-form-tip">APP 推送'
+            + '      <button type="button" class="lin_yihan-switch' + (lyhUser.notify.app ? " lin_yihan-switch-on" : "")
+            + '" data-lin_yihan-notify="app"></button></p>'
             + "  </div>"
             + "</div>"
-            + '<div class="lyh-form-item">'
-            + '  <div class="lyh-form-label"></div>'
-            + '  <div class="lyh-form-ctrl">'
-            + '    <button type="button" class="lyh-btn lyh-btn-primary lyh-profile-save-js">保存资料</button>'
-            + '    <button type="button" class="lyh-btn lyh-btn-gray lyh-profile-reset-js">恢复默认</button>'
+            + '<div class="lin_yihan-form-item">'
+            + '  <div class="lin_yihan-form-label"></div>'
+            + '  <div class="lin_yihan-form-ctrl">'
+            + '    <button type="button" class="lin_yihan-btn lin_yihan-btn-primary lin_yihan-profile-save-js">保存资料</button>'
+            + '    <button type="button" class="lin_yihan-btn lin_yihan-btn-gray lin_yihan-profile-reset-js">恢复默认</button>'
             + "  </div>"
             + "</div>";
         box.innerHTML = html;
     }
 
     function lyhInitProfile() {
-        var box = document.querySelector(".lyh-profile-form-js");
+        var box = document.querySelector(".lin_yihan-profile-form-js");
         box.addEventListener("click", function (event) {
-            var sw = event.target.closest("[data-lyh-notify]");
+            var sw = event.target.closest("[data-lin_yihan-notify]");
             if (sw) {
-                var key = sw.getAttribute("data-lyh-notify");
+                var key = sw.getAttribute("data-lin_yihan-notify");
                 lyhUser.notify[key] = !lyhUser.notify[key];
-                sw.classList.toggle("lyh-switch-on", lyhUser.notify[key]);
+                sw.classList.toggle("lin_yihan-switch-on", lyhUser.notify[key]);
                 return;
             }
-            if (event.target.closest(".lyh-profile-save-js")) {
+            if (event.target.closest(".lin_yihan-profile-save-js")) {
                 var email = lyhUser.email;
                 if (!/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(email)) {
                     LYH.toast("邮箱格式不正确，请检查后再保存", "error");
@@ -180,65 +181,65 @@
                 LYH.toast("资料已保存到本地");
                 return;
             }
-            if (event.target.closest(".lyh-profile-reset-js")) {
+            if (event.target.closest(".lin_yihan-profile-reset-js")) {
                 window.localStorage.removeItem("lyh_user_v1");
                 LYH.toast("已恢复默认资料，刷新后生效");
             }
         });
         box.addEventListener("change", function (event) {
-            var ctrl = event.target.closest("[data-lyh-field]");
+            var ctrl = event.target.closest("[data-lin_yihan-field]");
             if (ctrl) {
-                lyhUser[ctrl.getAttribute("data-lyh-field")] = ctrl.value;
+                lyhUser[ctrl.getAttribute("data-lin_yihan-field")] = ctrl.value;
             }
         });
         box.addEventListener("input", function (event) {
-            var ctrl = event.target.closest("[data-lyh-field]");
+            var ctrl = event.target.closest("[data-lin_yihan-field]");
             if (ctrl) {
-                lyhUser[ctrl.getAttribute("data-lyh-field")] = ctrl.value;
+                lyhUser[ctrl.getAttribute("data-lin_yihan-field")] = ctrl.value;
             }
         });
     }
 
     function lyhRenderAside() {
-        Array.prototype.forEach.call(document.querySelectorAll(".lyh-aside-name-js"), function (node) {
+        Array.prototype.forEach.call(document.querySelectorAll(".lin_yihan-aside-name-js"), function (node) {
             node.textContent = lyhUser.nickname;
         });
-        Array.prototype.forEach.call(document.querySelectorAll(".lyh-aside-level-js"), function (node) {
+        Array.prototype.forEach.call(document.querySelectorAll(".lin_yihan-aside-level-js"), function (node) {
             node.textContent = lyhUser.level + " · 积分 " + LYH.money(lyhUser.points);
         });
-        Array.prototype.forEach.call(document.querySelectorAll(".lyh-aside-avatar-js"), function (node) {
+        Array.prototype.forEach.call(document.querySelectorAll(".lin_yihan-aside-avatar-js"), function (node) {
             node.src = lyhUser.avatar;
         });
     }
 
     /* ---------------- 收货地址 ---------------- */
     function lyhRenderAddress() {
-        var box = document.querySelector(".lyh-address-list-js");
+        var box = document.querySelector(".lin_yihan-address-list-js");
         box.innerHTML = lyhUser.addresses.map(function (item) {
             return ''
-                + '<div class="lyh-address' + (item.isDefault ? " lyh-address-default" : "") + '">'
-                + '  <div class="lyh-address-head">'
+                + '<div class="lin_yihan-address' + (item.isDefault ? " lin_yihan-address-default" : "") + '">'
+                + '  <div class="lin_yihan-address-head">'
                 + "    <b>" + LYH.escape(item.name) + "</b>"
-                + (item.isDefault ? '<span class="lyh-badge lyh-badge-on">默认</span>' : "")
+                + (item.isDefault ? '<span class="lin_yihan-badge lin_yihan-badge-on">默认</span>' : "")
                 + "  </div>"
                 + "  <p>" + LYH.escape(item.phone) + "</p>"
                 + "  <p>" + LYH.escape(item.region) + "</p>"
                 + "  <p>" + LYH.escape(item.detail) + "</p>"
-                + '  <div class="lyh-address-op">'
-                + '    <span data-lyh-setdefault="' + LYH.escape(item.id) + '">设为默认</span>'
-                + '    <span data-lyh-editaddress="' + LYH.escape(item.id) + '">编辑</span>'
-                + '    <span data-lyh-deladdress="' + LYH.escape(item.id) + '">删除</span>'
+                + '  <div class="lin_yihan-address-op">'
+                + '    <span data-lin_yihan-setdefault="' + LYH.escape(item.id) + '">设为默认</span>'
+                + '    <span data-lin_yihan-editaddress="' + LYH.escape(item.id) + '">编辑</span>'
+                + '    <span data-lin_yihan-deladdress="' + LYH.escape(item.id) + '">删除</span>'
                 + "  </div>"
                 + "</div>";
         }).join("");
     }
 
     function lyhInitAddress() {
-        var box = document.querySelector(".lyh-address-list-js");
+        var box = document.querySelector(".lin_yihan-address-list-js");
         box.addEventListener("click", function (event) {
             var node;
-            if ((node = event.target.closest("[data-lyh-setdefault]"))) {
-                var id = node.getAttribute("data-lyh-setdefault");
+            if ((node = event.target.closest("[data-lin_yihan-setdefault]"))) {
+                var id = node.getAttribute("data-lin_yihan-setdefault");
                 lyhUser.addresses.forEach(function (item) {
                     item.isDefault = item.id === id;
                 });
@@ -246,8 +247,8 @@
                 LYH.toast("已设为默认收货地址");
                 return;
             }
-            if ((node = event.target.closest("[data-lyh-deladdress]"))) {
-                var delId = node.getAttribute("data-lyh-deladdress");
+            if ((node = event.target.closest("[data-lin_yihan-deladdress]"))) {
+                var delId = node.getAttribute("data-lin_yihan-deladdress");
                 if (lyhUser.addresses.length <= 1) {
                     LYH.toast("至少需要保留一个收货地址", "error");
                     return;
@@ -259,12 +260,12 @@
                 LYH.toast("地址已删除");
                 return;
             }
-            if ((node = event.target.closest("[data-lyh-editaddress]"))) {
+            if ((node = event.target.closest("[data-lin_yihan-editaddress]"))) {
                 LYH.toast("演示项目暂不支持在线编辑地址");
             }
         });
 
-        var addBtn = document.querySelector(".lyh-address-add-js");
+        var addBtn = document.querySelector(".lin_yihan-address-add-js");
         addBtn.addEventListener("click", function () {
             lyhUser.addresses.push({
                 id: "a" + (lyhUser.addresses.length + 1) + Date.now().toString().slice(-3),
@@ -281,24 +282,24 @@
 
     /* ---------------- 优惠券 ---------------- */
     function lyhRenderCoupon() {
-        var box = document.querySelector(".lyh-coupon-list-js");
+        var box = document.querySelector(".lin_yihan-coupon-list-js");
         box.innerHTML = lyhUser.couponList.map(function (item) {
             return ''
-                + '<div class="lyh-address">'
-                + '  <div class="lyh-address-head">'
-                + '    <b class="lyh-price"><span class="lyh-price-symbol">¥</span>' + item.amount + "</b>"
-                + '    <span class="lyh-badge lyh-badge-warn">' + LYH.escape(item.scope) + "</span>"
+                + '<div class="lin_yihan-address">'
+                + '  <div class="lin_yihan-address-head">'
+                + '    <b class="lin_yihan-price"><span class="lin_yihan-price-symbol">¥</span>' + item.amount + "</b>"
+                + '    <span class="lin_yihan-badge lin_yihan-badge-warn">' + LYH.escape(item.scope) + "</span>"
                 + "  </div>"
                 + "  <p>满 " + item.limit + " 元可用</p>"
                 + "  <p>有效期至 " + LYH.escape(item.expire) + "</p>"
-                + '  <div class="lyh-address-op"><a href="list.html">立即使用</a><span>使用说明</span></div>'
+                + '  <div class="lin_yihan-address-op"><a href="list.html">立即使用</a><span>使用说明</span></div>'
                 + "</div>";
         }).join("");
     }
 
     /* ---------------- 我的收藏 ---------------- */
     function lyhRenderFav() {
-        var box = document.querySelector(".lyh-fav-list-js");
+        var box = document.querySelector(".lin_yihan-fav-list-js");
         var ids = LYH.fav.list();
         if (!ids.length) {
             LYH.empty(box, "images/empty-cart.svg", "还没有收藏任何商品，点击商品卡片上的爱心即可收藏", "去逛逛", "list.html");
@@ -314,38 +315,47 @@
         LYH.renderGoods(box, list);
     }
 
+    /* ---------------- 手机版：猜你喜欢商品流 ---------------- */
+    function lyhRenderWaterfall() {
+        var box = document.querySelector(".lin_yihan-m-waterfall-js");
+        if (!box) {
+            return;
+        }
+        LYH.renderGoods(box, lyhAllGoods.slice(0, 8));
+    }
+
     /* ---------------- 账号安全 ---------------- */
     function lyhInitSafe() {
-        var box = document.querySelector(".lyh-safe-form-js");
+        var box = document.querySelector(".lin_yihan-safe-form-js");
         box.innerHTML = ''
-            + '<div class="lyh-form-item"><div class="lyh-form-label">原密码</div>'
-            + '<div class="lyh-form-ctrl"><input type="password" class="lyh-input" data-lyh-pwd="old"></div></div>'
-            + '<div class="lyh-form-item"><div class="lyh-form-label"><em>*</em>新密码</div>'
-            + '<div class="lyh-form-ctrl"><input type="password" class="lyh-input" data-lyh-pwd="new">'
-            + '<p class="lyh-form-tip lyh-safe-tip-js">至少 8 位，需同时包含字母与数字</p></div></div>'
-            + '<div class="lyh-form-item"><div class="lyh-form-label"><em>*</em>确认密码</div>'
-            + '<div class="lyh-form-ctrl"><input type="password" class="lyh-input" data-lyh-pwd="confirm"></div></div>'
-            + '<div class="lyh-form-item"><div class="lyh-form-label"></div>'
-            + '<div class="lyh-form-ctrl"><button type="button" class="lyh-btn lyh-btn-primary lyh-safe-save-js">修改密码</button></div></div>';
+            + '<div class="lin_yihan-form-item"><div class="lin_yihan-form-label">原密码</div>'
+            + '<div class="lin_yihan-form-ctrl"><input type="password" class="lin_yihan-input" data-lin_yihan-pwd="old"></div></div>'
+            + '<div class="lin_yihan-form-item"><div class="lin_yihan-form-label"><em>*</em>新密码</div>'
+            + '<div class="lin_yihan-form-ctrl"><input type="password" class="lin_yihan-input" data-lin_yihan-pwd="new">'
+            + '<p class="lin_yihan-form-tip lin_yihan-safe-tip-js">至少 8 位，需同时包含字母与数字</p></div></div>'
+            + '<div class="lin_yihan-form-item"><div class="lin_yihan-form-label"><em>*</em>确认密码</div>'
+            + '<div class="lin_yihan-form-ctrl"><input type="password" class="lin_yihan-input" data-lin_yihan-pwd="confirm"></div></div>'
+            + '<div class="lin_yihan-form-item"><div class="lin_yihan-form-label"></div>'
+            + '<div class="lin_yihan-form-ctrl"><button type="button" class="lin_yihan-btn lin_yihan-btn-primary lin_yihan-safe-save-js">修改密码</button></div></div>';
 
         box.addEventListener("input", function (event) {
-            var input = event.target.closest('[data-lyh-pwd="new"]');
+            var input = event.target.closest('[data-lin_yihan-pwd="new"]');
             if (!input) {
                 return;
             }
-            var tip = box.querySelector(".lyh-safe-tip-js");
+            var tip = box.querySelector(".lin_yihan-safe-tip-js");
             var strong = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(input.value);
-            tip.className = "lyh-form-tip lyh-safe-tip-js " + (strong ? "lyh-form-tip-ok" : "lyh-form-tip-error");
+            tip.className = "lin_yihan-form-tip lin_yihan-safe-tip-js " + (strong ? "lin_yihan-form-tip-ok" : "lin_yihan-form-tip-error");
             tip.textContent = strong ? "密码强度符合要求" : "至少 8 位，需同时包含字母与数字";
         });
 
         box.addEventListener("click", function (event) {
-            if (!event.target.closest(".lyh-safe-save-js")) {
+            if (!event.target.closest(".lin_yihan-safe-save-js")) {
                 return;
             }
-            var oldPwd = box.querySelector('[data-lyh-pwd="old"]').value;
-            var newPwd = box.querySelector('[data-lyh-pwd="new"]').value;
-            var confirmPwd = box.querySelector('[data-lyh-pwd="confirm"]').value;
+            var oldPwd = box.querySelector('[data-lin_yihan-pwd="old"]').value;
+            var newPwd = box.querySelector('[data-lin_yihan-pwd="new"]').value;
+            var confirmPwd = box.querySelector('[data-lin_yihan-pwd="confirm"]').value;
             if (!oldPwd) {
                 LYH.toast("请输入原密码", "error");
                 return;
@@ -383,6 +393,7 @@
             lyhInitAddress();
             lyhRenderCoupon();
             lyhRenderFav();
+            lyhRenderWaterfall();
             lyhInitSafe();
 
             LYH.initAddDelegate(function (id) {
@@ -397,7 +408,7 @@
 
     /* 收藏按钮点击后同步刷新收藏面板 */
     document.addEventListener("click", function (event) {
-        if (event.target.closest("[data-lyh-fav]")) {
+        if (event.target.closest("[data-lin_yihan-fav]")) {
             window.setTimeout(lyhRenderFav, 30);
         }
     });

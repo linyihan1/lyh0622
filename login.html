@@ -3,6 +3,7 @@
 <!-- ==========================================================================
      唯品会特卖商城 · 登录 / 注册
      学号：24002120622   姓名：林奕含   班级：商务24006
+     时间：2026-12-04
      说明：登录与注册切换、图形验证码（canvas 绘制）、短信验证码倒计时、
           密码显示/隐藏、表单实时校验。
      ========================================================================== -->
@@ -15,92 +16,89 @@
     <script>(function () {
         var lyhMode = "mobile";
         try { lyhMode = window.localStorage.getItem("lyh_view") || "mobile"; } catch (lyhErr) { }
-        if (lyhMode !== "desktop") { document.documentElement.className += " lyh-app"; }
+        if (lyhMode !== "desktop") { document.documentElement.className += " lin_yihan-app"; }
     })();</script>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/pages.css">
-    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/linyihan.css">
 </head>
 <body>
-<div class="lyh-login">
-    <span class="lyh-login-deco lyh-login-deco-1"></span>
-    <span class="lyh-login-deco lyh-login-deco-2"></span>
+<div class="lin_yihan-login">
+    <span class="lin_yihan-login-deco lin_yihan-login-deco-1"></span>
+    <span class="lin_yihan-login-deco lin_yihan-login-deco-2"></span>
 
-    <div class="lyh-login-box">
+    <div class="lin_yihan-login-box">
         <!-- ===================== 左侧品牌区 ===================== -->
-        <div class="lyh-login-left">
-            <img class="lyh-login-logo" src="images/logo-white.svg" alt="唯品会">
+        <div class="lin_yihan-login-left">
+            <img class="lin_yihan-login-logo" src="images/logo-white.svg" alt="唯品会">
             <h2>品牌特卖<br>天天都有好价格</h2>
             <p>唯品会特卖商城教学演示项目<br>高级网页设计 I 课程作品</p>
-            <ul class="lyh-login-feature">
+            <ul class="lin_yihan-login-feature">
                 <li>
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-check"></use></svg>100% 正品保障，假一赔十
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-check"></use></svg>100% 正品保障，假一赔十
                 </li>
                 <li>
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-check"></use></svg>七天无理由退换货
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-check"></use></svg>七天无理由退换货
                 </li>
                 <li>
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-check"></use></svg>会员专享折扣与积分
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-check"></use></svg>会员专享折扣与积分
                 </li>
                 <li>
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-check"></use></svg>全部资源本地化，可离线演示
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-check"></use></svg>全部资源本地化，可离线演示
                 </li>
             </ul>
-            <p class="lyh-mt-20">学号：24002120622 &nbsp; 姓名：林奕含 &nbsp; 班级：商务24006</p>
+            <p class="lin_yihan-mt-20">学号：24002120622 &nbsp; 姓名：林奕含 &nbsp; 班级：商务24006</p>
         </div>
 
         <!-- ===================== 右侧表单区 ===================== -->
-        <div class="lyh-login-right">
-            <div class="lyh-login-tabs">
-                <button type="button" class="lyh-login-tab lyh-login-tab-on" data-lyh-mode="login">会员登录</button>
-                <button type="button" class="lyh-login-tab" data-lyh-mode="register">免费注册</button>
+        <div class="lin_yihan-login-right">
+            <div class="lin_yihan-login-tabs">
+                <button type="button" class="lin_yihan-login-tab lin_yihan-login-tab-on" data-lin_yihan-mode="login">会员登录</button>
+                <button type="button" class="lin_yihan-login-tab" data-lin_yihan-mode="register">免费注册</button>
             </div>
 
-            <div class="lyh-login-tip lyh-login-tip-js lyh-login-tip-err"></div>
+            <div class="lin_yihan-login-tip lin_yihan-login-tip-js lin_yihan-login-tip-err"></div>
 
-            <form class="lyh-login-form lyh-login-form-js" novalidate>
-                <div class="lyh-login-field">
-                    <svg class="lyh-icon lyh-login-icon" aria-hidden="true"><use href="#lyh-i-mobile"></use></svg>
-                    <input type="text" class="lyh-input" data-lyh-login="phone" placeholder="请输入手机号" maxlength="11">
+            <form class="lin_yihan-login-form lin_yihan-login-form-js" novalidate>
+                <div class="lin_yihan-login-field">
+                    <svg class="lin_yihan-icon lin_yihan-login-icon" aria-hidden="true"><use href="#lin_yihan-i-mobile"></use></svg>
+                    <input type="text" class="lin_yihan-input" data-lin_yihan-login="phone" placeholder="请输入手机号" maxlength="11">
                 </div>
-                <div class="lyh-login-field lyh-register-only lyh-hidden">
-                    <svg class="lyh-icon lyh-login-icon" aria-hidden="true"><use href="#lyh-i-user"></use></svg>
-                    <input type="text" class="lyh-input" data-lyh-login="nickname" placeholder="请输入昵称" maxlength="12">
+                <div class="lin_yihan-login-field lin_yihan-register-only lin_yihan-hidden">
+                    <svg class="lin_yihan-icon lin_yihan-login-icon" aria-hidden="true"><use href="#lin_yihan-i-user"></use></svg>
+                    <input type="text" class="lin_yihan-input" data-lin_yihan-login="nickname" placeholder="请输入昵称" maxlength="12">
                 </div>
-                <div class="lyh-login-field">
-                    <svg class="lyh-icon lyh-login-icon" aria-hidden="true"><use href="#lyh-i-lock"></use></svg>
-                    <input type="password" class="lyh-input" data-lyh-login="password" placeholder="请输入密码（8 位以上，含字母和数字）" maxlength="20">
-                    <button type="button" class="lyh-login-eye lyh-login-eye-js" aria-label="显示密码">
-                        <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-eye"></use></svg>
+                <div class="lin_yihan-login-field">
+                    <svg class="lin_yihan-icon lin_yihan-login-icon" aria-hidden="true"><use href="#lin_yihan-i-lock"></use></svg>
+                    <input type="password" class="lin_yihan-input" data-lin_yihan-login="password" placeholder="请输入密码（8 位以上，含字母和数字）" maxlength="20">
+                    <button type="button" class="lin_yihan-login-eye lin_yihan-login-eye-js" aria-label="显示密码">
+                        <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-eye"></use></svg>
                     </button>
                 </div>
-                <div class="lyh-login-field">
-                    <input type="text" class="lyh-input lyh-login-captcha-input" data-lyh-login="captcha" placeholder="请输入右侧图形验证码" maxlength="4">
-                    <canvas class="lyh-login-captcha lyh-login-captcha-js" width="150" height="46"
+                <div class="lin_yihan-login-field">
+                    <input type="text" class="lin_yihan-input lin_yihan-login-captcha-input" data-lin_yihan-login="captcha" placeholder="请输入右侧图形验证码" maxlength="4">
+                    <canvas class="lin_yihan-login-captcha lin_yihan-login-captcha-js" width="150" height="46"
                             title="点击可刷新验证码"></canvas>
                 </div>
-                <div class="lyh-login-field lyh-register-only lyh-hidden">
-                    <div class="lyh-login-code">
-                        <input type="text" class="lyh-input" data-lyh-login="smscode" placeholder="请输入短信验证码" maxlength="6">
-                        <button type="button" class="lyh-login-code-btn lyh-login-sms-js">获取验证码</button>
+                <div class="lin_yihan-login-field lin_yihan-register-only lin_yihan-hidden">
+                    <div class="lin_yihan-login-code">
+                        <input type="text" class="lin_yihan-input" data-lin_yihan-login="smscode" placeholder="请输入短信验证码" maxlength="6">
+                        <button type="button" class="lin_yihan-login-code-btn lin_yihan-login-sms-js">获取验证码</button>
                     </div>
                 </div>
-                <div class="lyh-login-row">
-                    <label class="lyh-login-remember">
-                        <button type="button" class="lyh-checkbox lyh-checkbox-on lyh-login-remember-js"
+                <div class="lin_yihan-login-row">
+                    <label class="lin_yihan-login-remember">
+                        <button type="button" class="lin_yihan-checkbox lin_yihan-checkbox-on lin_yihan-login-remember-js"
                                 aria-label="记住登录状态"></button>
                         <span>记住登录状态</span>
                     </label>
                     <a href="help.html">忘记密码？</a>
                 </div>
-                <button type="submit" class="lyh-btn lyh-btn-primary lyh-btn-block lyh-btn-lg lyh-login-submit-js">立即登录</button>
-                <p class="lyh-form-tip lyh-mt-10">登录代表已阅读并同意《服务协议》与《隐私政策》，演示项目不会收集真实信息。</p>
+                <button type="submit" class="lin_yihan-btn lin_yihan-btn-primary lin_yihan-btn-block lin_yihan-btn-lg lin_yihan-login-submit-js">立即登录</button>
+                <p class="lin_yihan-form-tip lin_yihan-mt-10">登录代表已阅读并同意《服务协议》与《隐私政策》，演示项目不会收集真实信息。</p>
             </form>
 
-            <p class="lyh-form-tip lyh-mt-20">
+            <p class="lin_yihan-form-tip lin_yihan-mt-20">
                 演示账号：手机号 13800006622 &nbsp;|&nbsp; 密码 lyh24002120622
-                <br><a href="index.html">先随便逛逛 &gt;</a>
+                <br>没有账号？<a href="register.html">免费注册</a> &nbsp;|&nbsp; <a href="index.html">先随便逛逛 &gt;</a>
             </p>
         </div>
     </div>

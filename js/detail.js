@@ -1,6 +1,7 @@
 /* ==========================================================================
    唯品会特卖商城 · 商品详情页脚本
    学号：24002120622   姓名：林奕含   班级：商务24006
+   时间：2026-12-04
    JavaScript 效果：商品图集切换、颜色/规格选择、购买数量加减、
                   详情页签切换、加入购物车与立即购买、评价与推荐渲染
    ========================================================================== */
@@ -23,9 +24,9 @@
 
     /* ---------------- 图集 ---------------- */
     function lyhInitGallery(goods) {
-        var big = document.querySelector(".lyh-gallery-big-js");
-        var thumbs = document.querySelector(".lyh-gallery-thumbs-js");
-        var badge = document.querySelector(".lyh-gallery-badge-js");
+        var big = document.querySelector(".lin_yihan-gallery-big-js");
+        var thumbs = document.querySelector(".lin_yihan-gallery-thumbs-js");
+        var badge = document.querySelector(".lin_yihan-gallery-badge-js");
         if (!big || !thumbs) {
             return;
         }
@@ -36,18 +37,18 @@
             badge.textContent = goods.discount + " 特卖";
         }
         thumbs.innerHTML = images.map(function (src, index) {
-            return '<button type="button" class="lyh-gallery-thumb'
-                + (index === 0 ? " lyh-gallery-thumb-on" : "")
-                + '" data-lyh-thumb="' + LYH.escape(src) + '">'
+            return '<button type="button" class="lin_yihan-gallery-thumb'
+                + (index === 0 ? " lin_yihan-gallery-thumb-on" : "")
+                + '" data-lin_yihan-thumb="' + LYH.escape(src) + '">'
                 + '<img src="' + LYH.escape(src) + '" alt="商品图 ' + (index + 1) + '"></button>';
         }).join("");
 
         thumbs.addEventListener("click", function (event) {
-            var btn = event.target.closest("[data-lyh-thumb]");
+            var btn = event.target.closest("[data-lin_yihan-thumb]");
             if (!btn) {
                 return;
             }
-            var src = btn.getAttribute("data-lyh-thumb");
+            var src = btn.getAttribute("data-lin_yihan-thumb");
             big.style.opacity = "0.35";
             window.setTimeout(function () {
                 big.src = src;
@@ -55,7 +56,7 @@
             }, 120);
             lyhState.image = src;
             Array.prototype.forEach.call(thumbs.children, function (node) {
-                node.classList.toggle("lyh-gallery-thumb-on", node === btn);
+                node.classList.toggle("lin_yihan-gallery-thumb-on", node === btn);
             });
         });
     }
@@ -66,15 +67,15 @@
             return;
         }
         box.innerHTML = list.map(function (item, index) {
-            var off = index > 3 && key === "size" ? " lyh-detail-spec-off" : "";
-            return '<button type="button" class="lyh-detail-spec' + (index === 0 ? " lyh-detail-spec-on" : "")
-                + off + '" data-lyh-spec="' + LYH.escape(item) + '">' + LYH.escape(item) + "</button>";
+            var off = index > 3 && key === "size" ? " lin_yihan-detail-spec-off" : "";
+            return '<button type="button" class="lin_yihan-detail-spec' + (index === 0 ? " lin_yihan-detail-spec-on" : "")
+                + off + '" data-lin_yihan-spec="' + LYH.escape(item) + '">' + LYH.escape(item) + "</button>";
         }).join("");
     }
 
     function lyhInitSpecs(goods) {
-        var colorBox = document.querySelector(".lyh-detail-colors-js");
-        var sizeBox = document.querySelector(".lyh-detail-sizes-js");
+        var colorBox = document.querySelector(".lin_yihan-detail-colors-js");
+        var sizeBox = document.querySelector(".lin_yihan-detail-sizes-js");
         lyhState.color = goods.colors[0];
         lyhState.size = goods.sizes[0];
         lyhInitSpec(goods.colors, colorBox, lyhState.color, "color");
@@ -85,21 +86,21 @@
                 return;
             }
             box.addEventListener("click", function (event) {
-                var btn = event.target.closest("[data-lyh-spec]");
+                var btn = event.target.closest("[data-lin_yihan-spec]");
                 if (!btn) {
                     return;
                 }
-                if (btn.classList.contains("lyh-detail-spec-off")) {
+                if (btn.classList.contains("lin_yihan-detail-spec-off")) {
                     LYH.toast("该规格暂时缺货，换个规格试试", "error");
                     return;
                 }
                 Array.prototype.forEach.call(box.children, function (node) {
-                    node.classList.toggle("lyh-detail-spec-on", node === btn);
+                    node.classList.toggle("lin_yihan-detail-spec-on", node === btn);
                 });
                 if (box === colorBox) {
-                    lyhState.color = btn.getAttribute("data-lyh-spec");
+                    lyhState.color = btn.getAttribute("data-lin_yihan-spec");
                 } else {
-                    lyhState.size = btn.getAttribute("data-lyh-spec");
+                    lyhState.size = btn.getAttribute("data-lin_yihan-spec");
                 }
             });
         });
@@ -107,9 +108,9 @@
 
     /* ---------------- 数量加减 ---------------- */
     function lyhInitStepper() {
-        var numInput = document.querySelector(".lyh-detail-num-js");
-        var minus = document.querySelector(".lyh-detail-minus-js");
-        var plus = document.querySelector(".lyh-detail-plus-js");
+        var numInput = document.querySelector(".lin_yihan-detail-num-js");
+        var minus = document.querySelector(".lin_yihan-detail-minus-js");
+        var plus = document.querySelector(".lin_yihan-detail-plus-js");
         if (!numInput) {
             return;
         }
@@ -135,30 +136,30 @@
 
     /* ---------------- 详情页签 ---------------- */
     function lyhInitTabs() {
-        var tabs = document.querySelector(".lyh-detail-tabs-js");
+        var tabs = document.querySelector(".lin_yihan-detail-tabs-js");
         if (!tabs) {
             return;
         }
         tabs.addEventListener("click", function (event) {
-            var tab = event.target.closest("[data-lyh-tab]");
+            var tab = event.target.closest("[data-lin_yihan-tab]");
             if (!tab) {
                 return;
             }
-            var name = tab.getAttribute("data-lyh-tab");
+            var name = tab.getAttribute("data-lin_yihan-tab");
             Array.prototype.forEach.call(tabs.children, function (node) {
-                node.classList.toggle("lyh-tab-on", node === tab);
+                node.classList.toggle("lin_yihan-tab-on", node === tab);
             });
-            Array.prototype.forEach.call(document.querySelectorAll("[data-lyh-panel]"), function (panel) {
-                panel.classList.toggle("lyh-detail-panel-on", panel.getAttribute("data-lyh-panel") === name);
+            Array.prototype.forEach.call(document.querySelectorAll("[data-lin_yihan-panel]"), function (panel) {
+                panel.classList.toggle("lin_yihan-detail-panel-on", panel.getAttribute("data-lin_yihan-panel") === name);
             });
         });
     }
 
     /* ---------------- 详情内容 ---------------- */
     function lyhInitContent(goods) {
-        var descBox = document.querySelector(".lyh-detail-desc-js");
-        var paramBox = document.querySelector(".lyh-detail-param-js");
-        var commentBox = document.querySelector(".lyh-comment-list-js");
+        var descBox = document.querySelector(".lin_yihan-detail-desc-js");
+        var paramBox = document.querySelector(".lin_yihan-detail-param-js");
+        var commentBox = document.querySelector(".lin_yihan-comment-list-js");
         var images = goods.detailImages || [goods.image];
         var params = goods.params || {};
 
@@ -181,49 +182,49 @@
         if (commentBox) {
             commentBox.innerHTML = (goods.comments || []).map(function (item) {
                 return ''
-                    + '<div class="lyh-comment">'
-                    + '  <img class="lyh-comment-avatar" src="' + LYH.escape(item.avatar) + '" alt="用户头像">'
-                    + '  <div class="lyh-comment-body">'
-                    + '    <div class="lyh-comment-head">'
+                    + '<div class="lin_yihan-comment">'
+                    + '  <img class="lin_yihan-comment-avatar" src="' + LYH.escape(item.avatar) + '" alt="用户头像">'
+                    + '  <div class="lin_yihan-comment-body">'
+                    + '    <div class="lin_yihan-comment-head">'
                     + "      <span>" + LYH.escape(item.user) + "</span>"
                     + "      <span>" + LYH.escape(item.time) + "</span>"
                     + "    </div>"
                     + "    <div>" + LYH.stars(item.star) + "</div>"
-                    + '    <p class="lyh-comment-text">' + LYH.escape(item.text) + "</p>"
-                    + '    <div class="lyh-comment-tags">'
+                    + '    <p class="lin_yihan-comment-text">' + LYH.escape(item.text) + "</p>"
+                    + '    <div class="lin_yihan-comment-tags">'
                     + (item.tags || []).map(function (tag) { return "<span>" + LYH.escape(tag) + "</span>"; }).join("")
                     + "    </div>"
-                    + '    <div class="lyh-comment-head lyh-mt-10"><span>规格：' + LYH.escape(item.spec) + "</span></div>"
+                    + '    <div class="lin_yihan-comment-head lin_yihan-mt-10"><span>规格：' + LYH.escape(item.spec) + "</span></div>"
                     + "  </div>"
                     + "</div>";
             }).join("");
         }
 
-        lyhSetText(".lyh-comment-total-js", goods.commentTotal || 0);
+        lyhSetText(".lin_yihan-comment-total-js", goods.commentTotal || 0);
     }
 
     /* ---------------- 主信息渲染 ---------------- */
     function lyhRenderMain(goods) {
         document.title = goods.title + " - 24002120622 林奕含";
-        lyhSetText(".lyh-detail-title-js", goods.title);
-        lyhSetText(".lyh-detail-price-js", LYH.money(goods.price));
-        lyhSetText(".lyh-detail-origin-js", "¥" + LYH.money(goods.originPrice));
-        lyhSetText(".lyh-detail-save-js", "立省 " + LYH.money(goods.originPrice - goods.price) + " 元");
-        lyhSetText(".lyh-detail-brand-js", goods.brand);
-        lyhSetText(".lyh-detail-sales-js", LYH.money(goods.sales));
-        lyhSetText(".lyh-detail-stock-js", LYH.money(goods.stock));
-        lyhSetText(".lyh-detail-sub-js", (goods.tags || []).join(" · "));
-        lyhSetText(".lyh-crumb-cate-js", goods.categoryName);
-        lyhSetText(".lyh-crumb-title-js", goods.title.slice(0, 18) + "…");
-        Array.prototype.forEach.call(document.querySelectorAll(".lyh-crumb-cate-js"), function (node) {
+        lyhSetText(".lin_yihan-detail-title-js", goods.title);
+        lyhSetText(".lin_yihan-detail-price-js", LYH.money(goods.price));
+        lyhSetText(".lin_yihan-detail-origin-js", "¥" + LYH.money(goods.originPrice));
+        lyhSetText(".lin_yihan-detail-save-js", "立省 " + LYH.money(goods.originPrice - goods.price) + " 元");
+        lyhSetText(".lin_yihan-detail-brand-js", goods.brand);
+        lyhSetText(".lin_yihan-detail-sales-js", LYH.money(goods.sales));
+        lyhSetText(".lin_yihan-detail-stock-js", LYH.money(goods.stock));
+        lyhSetText(".lin_yihan-detail-sub-js", (goods.tags || []).join(" · "));
+        lyhSetText(".lin_yihan-crumb-cate-js", goods.categoryName);
+        lyhSetText(".lin_yihan-crumb-title-js", goods.title.slice(0, 18) + "…");
+        Array.prototype.forEach.call(document.querySelectorAll(".lin_yihan-crumb-cate-js"), function (node) {
             node.setAttribute("href", "list.html?cate=" + goods.categoryId);
         });
-        var starNode = document.querySelector(".lyh-detail-star-js");
+        var starNode = document.querySelector(".lin_yihan-detail-star-js");
         if (starNode) {
             starNode.innerHTML = LYH.stars(goods.rating) + " " + goods.rating + " 分";
         }
 
-        var serviceBox = document.querySelector(".lyh-detail-service-js");
+        var serviceBox = document.querySelector(".lin_yihan-detail-service-js");
         if (serviceBox) {
             serviceBox.innerHTML = (goods.services || []).map(function (text) {
                 return "<span>" + LYH.icon("check") + LYH.escape(text) + "</span>";
@@ -233,9 +234,9 @@
 
     /* ---------------- 加入购物车 / 立即购买 / 收藏 ---------------- */
     function lyhInitActions() {
-        var addBtn = document.querySelector(".lyh-detail-add-js");
-        var buyBtn = document.querySelector(".lyh-detail-buy-js");
-        var favBtn = document.querySelector(".lyh-detail-fav-js");
+        var addBtn = document.querySelector(".lin_yihan-detail-add-js");
+        var buyBtn = document.querySelector(".lin_yihan-detail-buy-js");
+        var favBtn = document.querySelector(".lin_yihan-detail-fav-js");
 
         function lyhSpecText() {
             return lyhState.color + " / " + lyhState.size;
@@ -258,12 +259,12 @@
         }
         if (favBtn) {
             var on = LYH.fav.has(lyhGoods.id);
-            favBtn.classList.toggle("lyh-btn-primary", on);
-            favBtn.classList.toggle("lyh-btn-gray", !on);
+            favBtn.classList.toggle("lin_yihan-btn-primary", on);
+            favBtn.classList.toggle("lin_yihan-btn-gray", !on);
             favBtn.addEventListener("click", function () {
                 var now = LYH.fav.toggle(lyhGoods.id);
-                favBtn.classList.toggle("lyh-btn-primary", now);
-                favBtn.classList.toggle("lyh-btn-gray", !now);
+                favBtn.classList.toggle("lin_yihan-btn-primary", now);
+                favBtn.classList.toggle("lin_yihan-btn-gray", !now);
                 LYH.toast(now ? "已收藏，可在会员中心查看" : "已取消收藏");
             });
         }
@@ -271,7 +272,7 @@
 
     /* ---------------- 猜你喜欢 ---------------- */
     function lyhInitAside(list, currentId) {
-        var box = document.querySelector(".lyh-aside-list-js");
+        var box = document.querySelector(".lin_yihan-aside-list-js");
         if (!box) {
             return;
         }
@@ -279,11 +280,11 @@
             return item.id !== currentId;
         }).slice(0, 4).map(function (item) {
             return ''
-                + '<a class="lyh-aside-goods" href="detail.html?id=' + LYH.escape(item.id) + '">'
+                + '<a class="lin_yihan-aside-goods" href="detail.html?id=' + LYH.escape(item.id) + '">'
                 + '  <img src="' + LYH.escape(item.image) + '" alt="' + LYH.escape(item.title) + '">'
-                + '  <span class="lyh-aside-goods-info">'
-                + '    <span class="lyh-ellipsis-2">' + LYH.escape(item.title) + "</span>"
-                + '    <span class="lyh-price"><span class="lyh-price-now"><span class="lyh-price-symbol">¥</span>'
+                + '  <span class="lin_yihan-aside-goods-info">'
+                + '    <span class="lin_yihan-ellipsis-2">' + LYH.escape(item.title) + "</span>"
+                + '    <span class="lin_yihan-price"><span class="lin_yihan-price-now"><span class="lin_yihan-price-symbol">¥</span>'
                 + LYH.money(item.price) + "</span></span>"
                 + "  </span>"
                 + "</a>";
@@ -325,10 +326,10 @@
         lyhInitContent(goods);
         lyhInitActions();
         var on = LYH.fav.has(goods.id);
-        var favBtn = document.querySelector(".lyh-detail-fav-js");
+        var favBtn = document.querySelector(".lin_yihan-detail-fav-js");
         if (favBtn) {
-            favBtn.classList.toggle("lyh-btn-primary", on);
-            favBtn.classList.toggle("lyh-btn-gray", !on);
+            favBtn.classList.toggle("lin_yihan-btn-primary", on);
+            favBtn.classList.toggle("lin_yihan-btn-gray", !on);
         }
         return LYH.fetchJson("goods-hot.json");
     }).then(function (hot) {

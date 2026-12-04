@@ -1,6 +1,7 @@
 /* ==========================================================================
    唯品会特卖商城 · 帮助中心脚本
    学号：24002120622   姓名：林奕含   班级：商务24006
+   时间：2026-12-04
    JavaScript 效果：帮助分类渲染、常见问题折叠面板（手风琴）、
                   关键词实时筛选问题
    ========================================================================== */
@@ -11,7 +12,7 @@
     var lyhKeyword = "";
 
     function lyhRenderCates(list) {
-        var box = document.querySelector(".lyh-help-cate-js");
+        var box = document.querySelector(".lin_yihan-help-cate-js");
         box.innerHTML = list.map(function (item) {
             return ''
                 + '<a href="javascript:;">'
@@ -22,45 +23,45 @@
     }
 
     function lyhRenderFaq() {
-        var box = document.querySelector(".lyh-faq-js");
+        var box = document.querySelector(".lin_yihan-faq-js");
         var keyword = lyhKeyword.trim();
         var list = lyhFaq.filter(function (item) {
             return !keyword || (item.q + item.a).indexOf(keyword) > -1;
         });
 
         if (!list.length) {
-            box.innerHTML = '<p class="lyh-empty">没有找到相关问题，可以换个关键词，或联系在线客服。</p>';
+            box.innerHTML = '<p class="lin_yihan-empty">没有找到相关问题，可以换个关键词，或联系在线客服。</p>';
             return;
         }
 
         box.innerHTML = list.map(function (item, index) {
             return ''
-                + '<div class="lyh-faq-item' + (index === 0 && !keyword ? " lyh-faq-on" : "") + '">'
-                + '  <button type="button" class="lyh-faq-q">'
+                + '<div class="lin_yihan-faq-item' + (index === 0 && !keyword ? " lin_yihan-faq-on" : "") + '">'
+                + '  <button type="button" class="lin_yihan-faq-q">'
                 + "    <span>" + LYH.escape(item.q) + "</span>"
                 + LYH.icon("down")
                 + "  </button>"
-                + '  <div class="lyh-faq-a">' + LYH.escape(item.a) + "</div>"
+                + '  <div class="lin_yihan-faq-a">' + LYH.escape(item.a) + "</div>"
                 + "</div>";
         }).join("");
     }
 
     function lyhBind() {
-        var box = document.querySelector(".lyh-faq-js");
+        var box = document.querySelector(".lin_yihan-faq-js");
         box.addEventListener("click", function (event) {
-            var q = event.target.closest(".lyh-faq-q");
+            var q = event.target.closest(".lin_yihan-faq-q");
             if (!q) {
                 return;
             }
             var item = q.parentNode;
-            var on = item.classList.contains("lyh-faq-on");
+            var on = item.classList.contains("lin_yihan-faq-on");
             Array.prototype.forEach.call(box.children, function (node) {
-                node.classList.remove("lyh-faq-on");
+                node.classList.remove("lin_yihan-faq-on");
             });
-            item.classList.toggle("lyh-faq-on", !on);
+            item.classList.toggle("lin_yihan-faq-on", !on);
         });
 
-        var search = document.querySelector(".lyh-help-search-js");
+        var search = document.querySelector(".lin_yihan-help-search-js");
         search.addEventListener("input", function () {
             lyhKeyword = search.value;
             lyhRenderFaq();

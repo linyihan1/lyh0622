@@ -1,6 +1,7 @@
 /* ==========================================================================
    唯品会特卖商城 · 品牌特卖脚本
    学号：24002120622   姓名：林奕含   班级：商务24006
+   时间：2026-12-04
    JavaScript 效果：品牌墙渲染、点击品牌筛选该品牌商品、品牌搜索、
                   热度排序、加入购物车
    ========================================================================== */
@@ -14,7 +15,7 @@
     var lyhSortHot = true;
 
     function lyhRenderWall() {
-        var box = document.querySelector(".lyh-brand-wall-js");
+        var box = document.querySelector(".lin_yihan-brand-wall-js");
         if (!box) {
             return;
         }
@@ -25,23 +26,23 @@
             return (item.name + item.cn).toLowerCase().indexOf(lyhKeyword.toLowerCase()) > -1;
         });
         if (!list.length) {
-            box.innerHTML = '<p class="lyh-filter-label">没有匹配的品牌，试试其他关键词</p>';
+            box.innerHTML = '<p class="lin_yihan-filter-label">没有匹配的品牌，试试其他关键词</p>';
             return;
         }
         box.innerHTML = list.map(function (item) {
             return ''
-                + '<button type="button" class="lyh-brand-item'
-                + (item.name === lyhCurrent ? " lyh-brand-item-on" : "")
-                + '" data-lyh-brand="' + LYH.escape(item.name) + '">'
-                + '  <span class="lyh-brand-logo">' + LYH.escape(item.name) + "</span>"
+                + '<button type="button" class="lin_yihan-brand-item'
+                + (item.name === lyhCurrent ? " lin_yihan-brand-item-on" : "")
+                + '" data-lin_yihan-brand="' + LYH.escape(item.name) + '">'
+                + '  <span class="lin_yihan-brand-logo">' + LYH.escape(item.name) + "</span>"
                 + "  <small>" + LYH.escape(item.cn) + " · " + LYH.escape(item.discount) + "</small>"
                 + "</button>";
         }).join("");
     }
 
     function lyhRenderGoods() {
-        var box = document.querySelector(".lyh-brand-goods-js");
-        var titleBox = document.querySelector(".lyh-brand-title-js");
+        var box = document.querySelector(".lin_yihan-brand-goods-js");
+        var titleBox = document.querySelector(".lin_yihan-brand-title-js");
         var list = lyhGoods.slice(0);
 
         if (lyhCurrent) {
@@ -65,20 +66,20 @@
     }
 
     function lyhBind() {
-        var wall = document.querySelector(".lyh-brand-wall-js");
+        var wall = document.querySelector(".lin_yihan-brand-wall-js");
         wall.addEventListener("click", function (event) {
-            var node = event.target.closest("[data-lyh-brand]");
+            var node = event.target.closest("[data-lin_yihan-brand]");
             if (!node) {
                 return;
             }
-            var name = node.getAttribute("data-lyh-brand");
+            var name = node.getAttribute("data-lin_yihan-brand");
             lyhCurrent = lyhCurrent === name ? "" : name;
             lyhRenderWall();
             lyhRenderGoods();
             LYH.toast(lyhCurrent ? "已筛选品牌：" + lyhCurrent : "已显示全部品牌商品");
         });
 
-        var search = document.querySelector(".lyh-brand-search-js");
+        var search = document.querySelector(".lin_yihan-brand-search-js");
         if (search) {
             search.addEventListener("input", function () {
                 lyhKeyword = search.value.trim();
@@ -86,11 +87,11 @@
             });
         }
 
-        var sortBtn = document.querySelector(".lyh-brand-sort-js");
+        var sortBtn = document.querySelector(".lin_yihan-brand-sort-js");
         if (sortBtn) {
             sortBtn.addEventListener("click", function () {
                 lyhSortHot = !lyhSortHot;
-                sortBtn.classList.toggle("lyh-sort-on", lyhSortHot);
+                sortBtn.classList.toggle("lin_yihan-sort-on", lyhSortHot);
                 sortBtn.textContent = lyhSortHot ? "按销量排序" : "按默认排序";
                 lyhRenderGoods();
             });
@@ -98,7 +99,7 @@
     }
 
     /* ---------------- 初始化 ---------------- */
-    LYH.skeleton(document.querySelector(".lyh-brand-goods-js"), 10);
+    LYH.skeleton(document.querySelector(".lin_yihan-brand-goods-js"), 10);
     LYH.initAddDelegate(function (id) {
         return Promise.resolve(lyhGoods.filter(function (item) {
             return item.id === id;

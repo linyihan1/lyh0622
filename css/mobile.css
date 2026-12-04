@@ -1,125 +1,126 @@
-@charset "utf-8";
+﻿@charset "utf-8";
 /* ==========================================================================
    唯品会特卖商城 · 手机版（App 风格）样式
    学号：24002120622   姓名：林奕含   班级：商务24006
+   时间：2026-12-04
    说明：站点默认以手机版呈现：顶部搜索栏 + 内容区 + 底部 Tab 栏。
-        在 html 上添加 lyh-app 类即启用本文件中的全部规则（js/mobile.js 会自动添加），
-        点右下角按钮可切换为电脑版（html 上的 lyh-desktop 类）。
+        在 html 上添加 lin_yihan-app 类即启用本文件中的全部规则（js/mobile.js 会自动添加），
+        点右下角按钮可切换为电脑版（html 上的 lin_yihan-desktop 类）。
         宽屏下手机版以 430px 的手机画面居中显示，方便在电脑上预览。
    ========================================================================== */
 
 /* ============ 尺寸变量（两种模式共用） ============ */
 :root {
-    --lyh-appbar-h: 56px;
-    --lyh-tabbar-h: 54px;
-    --lyh-app-max: 430px;
+    --lin_yihan-appbar-h: 56px;
+    --lin_yihan-tabbar-h: 54px;
+    --lin_yihan-app-max: 430px;
 }
 
 /* ==========================================================================
    1. 全局：容器、字体、页面留白
    ========================================================================== */
-html.lyh-app body {
-    padding-bottom: calc(var(--lyh-tabbar-h) + 18px);
+html.lin_yihan-app body {
+    padding-bottom: calc(var(--lin_yihan-tabbar-h) + 18px);
     font-size: 13px;
-    background: var(--lyh-bg);
+    background: var(--lin_yihan-bg);
     -webkit-tap-highlight-color: transparent;
 }
 
-html.lyh-app .lyh-container,
-html.lyh-app .lyh-container-fluid {
+html.lin_yihan-app .lin_yihan-container,
+html.lin_yihan-app .lin_yihan-container-fluid {
     width: 100%;
     max-width: 100%;
     padding: 0 12px;
 }
 
-html.lyh-app .lyh-panel,
-html.lyh-app .lyh-card {
+html.lin_yihan-app .lin_yihan-panel,
+html.lin_yihan-app .lin_yihan-card {
     padding: 14px;
 }
 
-html.lyh-app .lyh-section-title {
+html.lin_yihan-app .lin_yihan-section-title {
     margin: 18px 0 10px;
     padding-left: 9px;
     border-left-width: 3px;
     font-size: 16px;
 }
 
-html.lyh-app .lyh-section-title .lyh-section-sub {
+html.lin_yihan-app .lin_yihan-section-title .lin_yihan-section-sub {
     display: none;
 }
 
-html.lyh-app .lyh-tabs {
+html.lin_yihan-app .lin_yihan-tabs {
     overflow-x: auto;
 }
 
-html.lyh-app .lyh-tab {
+html.lin_yihan-app .lin_yihan-tab {
     flex: 0 0 auto;
     padding: 9px 12px;
     font-size: 13px;
 }
 
 /* 移动端取消桌面的悬停位移效果 */
-html.lyh-app .lyh-goods-card:hover,
-html.lyh-app .lyh-brand-item:hover,
-html.lyh-app .lyh-help-cate a:hover {
+html.lin_yihan-app .lin_yihan-goods-card:hover,
+html.lin_yihan-app .lin_yihan-brand-item:hover,
+html.lin_yihan-app .lin_yihan-help-cate a:hover {
     transform: none;
     box-shadow: none;
 }
 
-html.lyh-app .lyh-to-top {
+html.lin_yihan-app .lin_yihan-to-top {
     display: none;
 }
 
-html.lyh-app .lyh-api-warn {
+html.lin_yihan-app .lin_yihan-api-warn {
     padding: 7px 12px;
     font-size: 12px;
     text-align: left;
 }
 
 /* 横向滚动条在手机上隐藏 */
-html.lyh-app .lyh-nav-list::-webkit-scrollbar,
-html.lyh-app .lyh-filter-opts::-webkit-scrollbar,
-html.lyh-app .lyh-session-list::-webkit-scrollbar,
-html.lyh-app .lyh-aside-menu::-webkit-scrollbar,
-html.lyh-app .lyh-admin-menu::-webkit-scrollbar,
-html.lyh-app .lyh-admin-table-wrap::-webkit-scrollbar,
-html.lyh-app .lyh-tabs::-webkit-scrollbar {
+html.lin_yihan-app .lin_yihan-nav-list::-webkit-scrollbar,
+html.lin_yihan-app .lin_yihan-filter-opts::-webkit-scrollbar,
+html.lin_yihan-app .lin_yihan-session-list::-webkit-scrollbar,
+html.lin_yihan-app .lin_yihan-aside-menu::-webkit-scrollbar,
+html.lin_yihan-app .lin_yihan-admin-menu::-webkit-scrollbar,
+html.lin_yihan-app .lin_yihan-admin-table-wrap::-webkit-scrollbar,
+html.lin_yihan-app .lin_yihan-tabs::-webkit-scrollbar {
     display: none;
 }
 
 /* ==========================================================================
    2. 顶部：隐藏桌面工具条，头部变成搜索栏
    ========================================================================== */
-html.lyh-app .lyh-topbar {
+html.lin_yihan-app .lin_yihan-topbar {
     display: none;
 }
 
-html.lyh-app .lyh-header {
+html.lin_yihan-app .lin_yihan-header {
     position: sticky;
     top: 0;
     z-index: 60;
-    height: var(--lyh-appbar-h);
+    height: var(--lin_yihan-appbar-h);
     padding: 0;
-    border-bottom: 1px solid var(--lyh-line);
+    border-bottom: 1px solid var(--lin_yihan-line);
     background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(6px);
 }
 
-html.lyh-app .lyh-header-inner {
-    height: var(--lyh-appbar-h);
+html.lin_yihan-app .lin_yihan-header-inner {
+    height: var(--lin_yihan-appbar-h);
     gap: 10px;
 }
 
-html.lyh-app .lyh-logo img {
+html.lin_yihan-app .lin_yihan-logo img {
     width: 84px;
 }
 
-html.lyh-app .lyh-search {
+html.lin_yihan-app .lin_yihan-search {
     flex: 1;
     width: auto;
 }
 
-html.lyh-app .lyh-search-input {
+html.lin_yihan-app .lin_yihan-search-input {
     height: 34px;
     padding: 0 12px;
     border: 0;
@@ -128,7 +129,7 @@ html.lyh-app .lyh-search-input {
     font-size: 13px;
 }
 
-html.lyh-app .lyh-search-btn {
+html.lin_yihan-app .lin_yihan-search-btn {
     width: 40px;
     height: 34px;
     border-radius: 17px;
@@ -136,21 +137,21 @@ html.lyh-app .lyh-search-btn {
     font-size: 0;
 }
 
-html.lyh-app .lyh-search-btn svg {
+html.lin_yihan-app .lin_yihan-search-btn svg {
     width: 17px;
     height: 17px;
 }
 
-html.lyh-app .lyh-search-hot {
+html.lin_yihan-app .lin_yihan-search-hot {
     top: 40px;
     padding: 8px 12px;
 }
 
-html.lyh-app .lyh-header-tools {
+html.lin_yihan-app .lin_yihan-header-tools {
     gap: 0;
 }
 
-html.lyh-app .lyh-cart {
+html.lin_yihan-app .lin_yihan-cart {
     position: relative;
     width: 34px;
     height: 34px;
@@ -158,16 +159,16 @@ html.lyh-app .lyh-cart {
     border: 0;
 }
 
-html.lyh-app .lyh-cart > span:not(.lyh-cart-num) {
+html.lin_yihan-app .lin_yihan-cart > span:not(.lin_yihan-cart-num) {
     display: none;
 }
 
-html.lyh-app .lyh-cart svg {
+html.lin_yihan-app .lin_yihan-cart svg {
     width: 22px;
     height: 22px;
 }
 
-html.lyh-app .lyh-cart-num {
+html.lin_yihan-app .lin_yihan-cart-num {
     position: absolute;
     top: -4px;
     right: -4px;
@@ -179,54 +180,54 @@ html.lyh-app .lyh-cart-num {
     line-height: 14px;
 }
 
-html.lyh-app .lyh-user {
+html.lin_yihan-app .lin_yihan-user {
     display: none;
 }
 
 /* 主导航 → 横向滚动分类条 */
-html.lyh-app .lyh-nav {
+html.lin_yihan-app .lin_yihan-nav {
     background: #fff;
-    border-bottom: 1px solid var(--lyh-line);
+    border-bottom: 1px solid var(--lin_yihan-line);
 }
 
-html.lyh-app .lyh-nav-cate {
+html.lin_yihan-app .lin_yihan-nav-cate {
     display: none;
 }
 
-html.lyh-app .lyh-nav-inner {
+html.lin_yihan-app .lin_yihan-nav-inner {
     padding: 0 4px;
 }
 
-html.lyh-app .lyh-nav-list {
+html.lin_yihan-app .lin_yihan-nav-list {
     height: 40px;
     overflow-x: auto;
     flex-wrap: nowrap;
     -webkit-overflow-scrolling: touch;
 }
 
-html.lyh-app .lyh-nav-list a {
+html.lin_yihan-app .lin_yihan-nav-list a {
     height: 40px;
     padding: 0 12px;
-    color: var(--lyh-text-sub);
+    color: var(--lin_yihan-text-sub);
     font-size: 13px;
     line-height: 40px;
     white-space: nowrap;
 }
 
-html.lyh-app .lyh-nav-list a:hover {
+html.lin_yihan-app .lin_yihan-nav-list a:hover {
     background: transparent;
-    color: var(--lyh-pink);
+    color: var(--lin_yihan-pink);
 }
 
-html.lyh-app .lyh-nav-list .lyh-nav-active {
+html.lin_yihan-app .lin_yihan-nav-list .lin_yihan-nav-active {
     background: transparent;
-    color: var(--lyh-pink);
+    color: var(--lin_yihan-pink);
     font-weight: bold;
-    box-shadow: inset 0 -2px 0 var(--lyh-pink);
+    box-shadow: inset 0 -2px 0 var(--lin_yihan-pink);
 }
 
 /* 面包屑 */
-html.lyh-app .lyh-crumb {
+html.lin_yihan-app .lin_yihan-crumb {
     padding: 10px 0 6px;
     font-size: 12px;
 }
@@ -234,23 +235,23 @@ html.lyh-app .lyh-crumb {
 /* ==========================================================================
    3. 底部 Tab 栏
    ========================================================================== */
-.lyh-tabbar {
+.lin_yihan-tabbar {
     position: fixed;
     right: 0;
     bottom: 0;
     left: 0;
     z-index: 70;
     display: flex;
-    max-width: var(--lyh-app-max);
-    height: var(--lyh-tabbar-h);
+    max-width: var(--lin_yihan-app-max);
+    height: var(--lin_yihan-tabbar-h);
     margin: 0 auto;
     padding-bottom: env(safe-area-inset-bottom);
-    border-top: 1px solid var(--lyh-line);
+    border-top: 1px solid var(--lin_yihan-line);
     background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(8px);
 }
 
-.lyh-tabbar-item {
+.lin_yihan-tabbar-item {
     position: relative;
     display: flex;
     flex: 1;
@@ -262,17 +263,17 @@ html.lyh-app .lyh-crumb {
     font-size: 11px;
 }
 
-.lyh-tabbar-item svg {
+.lin_yihan-tabbar-item svg {
     width: 22px;
     height: 22px;
 }
 
-.lyh-tabbar-item.lyh-tabbar-on {
-    color: var(--lyh-pink);
+.lin_yihan-tabbar-item.lin_yihan-tabbar-on {
+    color: var(--lin_yihan-pink);
     font-weight: bold;
 }
 
-.lyh-tabbar-badge {
+.lin_yihan-tabbar-badge {
     position: absolute;
     top: 3px;
     left: 50%;
@@ -282,7 +283,7 @@ html.lyh-app .lyh-crumb {
     padding: 0 4px;
     border: 1px solid #fff;
     border-radius: 8px;
-    background: var(--lyh-pink);
+    background: var(--lin_yihan-pink);
     color: #fff;
     font-size: 10px;
     font-style: normal;
@@ -290,17 +291,17 @@ html.lyh-app .lyh-crumb {
     text-align: center;
 }
 
-html:not(.lyh-app) .lyh-tabbar {
+html:not(.lin_yihan-app) .lin_yihan-tabbar {
     display: none;
 }
 
 /* ==========================================================================
    4. 手机版 / 电脑版 切换按钮
    ========================================================================== */
-.lyh-view-toggle {
+.lin_yihan-view-toggle {
     position: fixed;
     right: 12px;
-    bottom: calc(var(--lyh-tabbar-h) + 14px);
+    bottom: calc(var(--lin_yihan-tabbar-h) + 14px);
     z-index: 90;
     display: inline-flex;
     align-items: center;
@@ -314,85 +315,85 @@ html:not(.lyh-app) .lyh-tabbar {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
-.lyh-view-toggle svg {
+.lin_yihan-view-toggle svg {
     width: 14px;
     height: 14px;
 }
 
-.lyh-view-toggle:hover {
-    background: var(--lyh-pink);
+.lin_yihan-view-toggle:hover {
+    background: var(--lin_yihan-pink);
     color: #fff;
 }
 
-html:not(.lyh-app) .lyh-view-toggle {
+html:not(.lin_yihan-app) .lin_yihan-view-toggle {
     bottom: 22px;
 }
 
 /* 宽屏下的手机画面居中对齐 */
 @media (min-width: 760px) {
-    html.lyh-app {
+    html.lin_yihan-app {
         background: #e4e4ec;
         background-image: radial-gradient(circle at 50% 0, #f3f3f8 0%, #e4e4ec 60%);
     }
 
-    html.lyh-app body {
-        max-width: var(--lyh-app-max);
+    html.lin_yihan-app body {
+        max-width: var(--lin_yihan-app-max);
         margin: 0 auto;
         box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 18px 50px rgba(0, 0, 0, 0.14);
     }
 
-    html.lyh-app .lyh-view-toggle {
-        right: calc(50% - var(--lyh-app-max) / 2 + 12px);
+    html.lin_yihan-app .lin_yihan-view-toggle {
+        right: calc(50% - var(--lin_yihan-app-max) / 2 + 12px);
     }
 }
 
 /* ==========================================================================
    5. 首页
    ========================================================================== */
-html.lyh-app .lyh-index-top {
+html.lin_yihan-app .lin_yihan-index-top {
     flex-direction: column;
     gap: 10px;
     margin-top: 10px;
 }
 
-html.lyh-app .lyh-index-aside {
+html.lin_yihan-app .lin_yihan-index-aside {
     display: block;
     flex: none;
 }
 
-html.lyh-app .lyh-notice {
+html.lin_yihan-app .lin_yihan-notice {
     display: none;
 }
 
-html.lyh-app .lyh-banner,
-html.lyh-app .lyh-banner-track,
-html.lyh-app .lyh-banner-slide {
+html.lin_yihan-app .lin_yihan-banner,
+html.lin_yihan-app .lin_yihan-banner-track,
+html.lin_yihan-app .lin_yihan-banner-slide {
     height: 168px;
 }
 
-html.lyh-app .lyh-banner-text {
+html.lin_yihan-app .lin_yihan-banner-text {
     top: 22px;
     left: 18px;
 }
 
-html.lyh-app .lyh-banner-title {
+html.lin_yihan-app .lin_yihan-banner-title {
     font-size: 22px;
     letter-spacing: 1px;
 }
 
-html.lyh-app .lyh-banner-tag {
+html.lin_yihan-app .lin_yihan-banner-tag {
     margin-bottom: 8px;
     padding: 2px 10px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-banner-desc {
+html.lin_yihan-app .lin_yihan-banner-desc {
     display: block;
     margin-top: 6px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-banner-btn {
+html.lin_yihan-app .lin_yihan-banner-btn {
     display: inline-flex;
     height: 32px;
     margin-top: 14px;
@@ -400,7 +401,7 @@ html.lyh-app .lyh-banner-btn {
     font-size: 13px;
 }
 
-html.lyh-app .lyh-banner-arrow {
+html.lin_yihan-app .lin_yihan-banner-arrow {
     width: 30px;
     height: 44px;
     margin-top: -22px;
@@ -408,212 +409,212 @@ html.lyh-app .lyh-banner-arrow {
     background: rgba(0, 0, 0, 0.16);
 }
 
-html.lyh-app .lyh-cate-nav {
+html.lin_yihan-app .lin_yihan-cate-nav {
     flex-wrap: wrap;
     gap: 4px 0;
     padding: 14px 6px;
 }
 
-html.lyh-app .lyh-cate-nav a {
+html.lin_yihan-app .lin_yihan-cate-nav a {
     flex: 0 0 25%;
     gap: 6px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-cate-nav img {
+html.lin_yihan-app .lin_yihan-cate-nav img {
     width: 46px;
     height: 46px;
 }
 
-html.lyh-app .lyh-quick-entry a {
+html.lin_yihan-app .lin_yihan-quick-entry a {
     padding: 12px 0;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-flashsale {
+html.lin_yihan-app .lin_yihan-flashsale {
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
     padding: 16px;
 }
 
-html.lyh-app .lyh-flashsale-title {
+html.lin_yihan-app .lin_yihan-flashsale-title {
     font-size: 18px;
 }
 
-html.lyh-app .lyh-flashsale-title span {
+html.lin_yihan-app .lin_yihan-flashsale-title span {
     display: block;
     margin: 4px 0 0;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-countdown {
+html.lin_yihan-app .lin_yihan-countdown {
     gap: 6px;
     font-size: 13px;
 }
 
-html.lyh-app .lyh-countdown-box {
+html.lin_yihan-app .lin_yihan-countdown-box {
     min-width: 38px;
     padding: 4px 8px;
     font-size: 17px;
 }
 
-html.lyh-app .lyh-chart {
+html.lin_yihan-app .lin_yihan-chart {
     gap: 10px;
     height: 96px;
 }
 
-html.lyh-app .lyh-chart-bar {
+html.lin_yihan-app .lin_yihan-chart-bar {
     width: 20px;
 }
 
-html.lyh-app .lyh-brand-wall {
+html.lin_yihan-app .lin_yihan-brand-wall {
     gap: 8px;
 }
 
-html.lyh-app .lyh-brand-item {
+html.lin_yihan-app .lin_yihan-brand-item {
     width: calc((100% - 24px) / 4);
     padding: 10px 4px;
 }
 
-html.lyh-app .lyh-brand-logo {
+html.lin_yihan-app .lin_yihan-brand-logo {
     height: 30px;
     font-size: 11px;
 }
 
-html.lyh-app .lyh-brand-item small {
+html.lin_yihan-app .lin_yihan-brand-item small {
     font-size: 11px;
 }
 
-html.lyh-app .lyh-promise {
+html.lin_yihan-app .lin_yihan-promise {
     flex-wrap: wrap;
     gap: 12px;
     padding: 16px;
     margin-top: 18px;
 }
 
-html.lyh-app .lyh-promise-item {
+html.lin_yihan-app .lin_yihan-promise-item {
     flex: 0 0 calc(50% - 6px);
     gap: 8px;
 }
 
-html.lyh-app .lyh-promise-item svg {
+html.lin_yihan-app .lin_yihan-promise-item svg {
     width: 26px;
     height: 26px;
 }
 
-html.lyh-app .lyh-promise-item h4 {
+html.lin_yihan-app .lin_yihan-promise-item h4 {
     font-size: 13px;
 }
 
-html.lyh-app .lyh-promise-item p {
+html.lin_yihan-app .lin_yihan-promise-item p {
     font-size: 11px;
 }
 
 /* ==========================================================================
    6. 商品卡片与列表（通用）
    ========================================================================== */
-html.lyh-app .lyh-goods-list {
+html.lin_yihan-app .lin_yihan-goods-list {
     gap: 10px;
 }
 
-html.lyh-app .lyh-goods-list-col4 .lyh-goods-card,
-html.lyh-app .lyh-goods-list-col5 .lyh-goods-card,
-html.lyh-app .lyh-skeleton-card {
+html.lin_yihan-app .lin_yihan-goods-list-col4 .lin_yihan-goods-card,
+html.lin_yihan-app .lin_yihan-goods-list-col5 .lin_yihan-goods-card,
+html.lin_yihan-app .lin_yihan-skeleton-card {
     width: calc((100% - 10px) / 2);
 }
 
-html.lyh-app .lyh-skeleton-card {
+html.lin_yihan-app .lin_yihan-skeleton-card {
     height: 240px;
 }
 
-html.lyh-app .lyh-goods-info {
+html.lin_yihan-app .lin_yihan-goods-info {
     padding: 8px 10px 10px;
 }
 
-html.lyh-app .lyh-goods-brand {
+html.lin_yihan-app .lin_yihan-goods-brand {
     font-size: 11px;
 }
 
-html.lyh-app .lyh-goods-title {
+html.lin_yihan-app .lin_yihan-goods-title {
     height: 38px;
     margin-bottom: 6px;
     font-size: 12px;
     line-height: 1.55;
 }
 
-html.lyh-app .lyh-goods-discount {
+html.lin_yihan-app .lin_yihan-goods-discount {
     padding: 3px 8px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-goods-fav {
+html.lin_yihan-app .lin_yihan-goods-fav {
     width: 26px;
     height: 26px;
 }
 
-html.lyh-app .lyh-price-now {
+html.lin_yihan-app .lin_yihan-price-now {
     font-size: 17px;
 }
 
-html.lyh-app .lyh-price-old,
-html.lyh-app .lyh-price-off,
-html.lyh-app .lyh-goods-tag {
+html.lin_yihan-app .lin_yihan-price-old,
+html.lin_yihan-app .lin_yihan-price-off,
+html.lin_yihan-app .lin_yihan-goods-tag {
     font-size: 11px;
 }
 
-html.lyh-app .lyh-goods-metas {
+html.lin_yihan-app .lin_yihan-goods-metas {
     font-size: 11px;
 }
 
 /* ==========================================================================
    7. 栏目页
    ========================================================================== */
-html.lyh-app .lyh-filter {
+html.lin_yihan-app .lin_yihan-filter {
     padding: 4px 12px 10px;
 }
 
-html.lyh-app .lyh-filter-row {
+html.lin_yihan-app .lin_yihan-filter-row {
     flex-direction: column;
     gap: 2px;
     padding: 8px 0;
 }
 
-html.lyh-app .lyh-filter-label {
+html.lin_yihan-app .lin_yihan-filter-label {
     flex: none;
     padding-top: 0;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-filter-opts {
+html.lin_yihan-app .lin_yihan-filter-opts {
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 2px;
     -webkit-overflow-scrolling: touch;
 }
 
-html.lyh-app .lyh-filter-opt {
+html.lin_yihan-app .lin_yihan-filter-opt {
     flex: 0 0 auto;
     padding: 4px 11px;
     font-size: 12px;
     white-space: nowrap;
 }
 
-html.lyh-app .lyh-sortbar {
+html.lin_yihan-app .lin_yihan-sortbar {
     position: sticky;
-    top: var(--lyh-appbar-h);
+    top: var(--lin_yihan-appbar-h);
     z-index: 50;
     gap: 8px;
     margin: 10px 0;
     padding: 8px 12px;
 }
 
-html.lyh-app .lyh-sort-list {
+html.lin_yihan-app .lin_yihan-sort-list {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
 
-html.lyh-app .lyh-sort-item {
+html.lin_yihan-app .lin_yihan-sort-item {
     flex: 0 0 auto;
     height: 28px;
     padding: 0 10px;
@@ -621,25 +622,25 @@ html.lyh-app .lyh-sort-item {
     white-space: nowrap;
 }
 
-html.lyh-app .lyh-sort-total {
+html.lin_yihan-app .lin_yihan-sort-total {
     flex: 0 0 auto;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-pager {
+html.lin_yihan-app .lin_yihan-pager {
     flex-wrap: wrap;
     gap: 6px;
     margin: 18px 0 6px;
 }
 
-html.lyh-app .lyh-pager-btn {
+html.lin_yihan-app .lin_yihan-pager-btn {
     min-width: 32px;
     height: 32px;
     font-size: 12px;
     line-height: 30px;
 }
 
-html.lyh-app .lyh-pager-total {
+html.lin_yihan-app .lin_yihan-pager-total {
     flex: 0 0 100%;
     margin: 0 0 4px;
     text-align: center;
@@ -648,155 +649,155 @@ html.lyh-app .lyh-pager-total {
 /* ==========================================================================
    8. 商品详情页
    ========================================================================== */
-html.lyh-app .lyh-detail-main {
+html.lin_yihan-app .lin_yihan-detail-main {
     flex-direction: column;
     gap: 12px;
     padding: 0;
     background: transparent;
 }
 
-html.lyh-app .lyh-gallery {
+html.lin_yihan-app .lin_yihan-gallery {
     flex: none;
     max-width: 100%;
 }
 
-html.lyh-app .lyh-gallery-stage {
+html.lin_yihan-app .lin_yihan-gallery-stage {
     border: 0;
     border-radius: 0;
 }
 
-html.lyh-app .lyh-gallery-thumbs {
+html.lin_yihan-app .lin_yihan-gallery-thumbs {
     gap: 8px;
     padding: 10px 12px 0;
 }
 
-html.lyh-app .lyh-gallery-thumb {
+html.lin_yihan-app .lin_yihan-gallery-thumb {
     width: 62px;
     height: 62px;
 }
 
-html.lyh-app .lyh-detail-info {
+html.lin_yihan-app .lin_yihan-detail-info {
     padding: 14px;
     border-radius: 10px;
     background: #fff;
     margin: 0 12px;
 }
 
-html.lyh-app .lyh-detail-title {
+html.lin_yihan-app .lin_yihan-detail-title {
     font-size: 17px;
 }
 
-html.lyh-app .lyh-detail-pricebox {
+html.lin_yihan-app .lin_yihan-detail-pricebox {
     gap: 10px;
     margin: 12px 0;
     padding: 12px 14px;
 }
 
-html.lyh-app .lyh-detail-pricebox .lyh-price-now {
+html.lin_yihan-app .lin_yihan-detail-pricebox .lin_yihan-price-now {
     font-size: 26px;
 }
 
-html.lyh-app .lyh-detail-pricebox .lyh-price-now .lyh-price-symbol {
+html.lin_yihan-app .lin_yihan-detail-pricebox .lin_yihan-price-now .lin_yihan-price-symbol {
     font-size: 15px;
 }
 
-html.lyh-app .lyh-detail-row {
+html.lin_yihan-app .lin_yihan-detail-row {
     align-items: flex-start;
     gap: 8px;
     padding: 7px 0;
 }
 
-html.lyh-app .lyh-detail-spec {
+html.lin_yihan-app .lin_yihan-detail-spec {
     padding: 4px 12px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-detail-service {
+html.lin_yihan-app .lin_yihan-detail-service {
     flex-wrap: wrap;
     gap: 8px 14px;
     font-size: 12px;
 }
 
 /* 底部购买操作栏 */
-html.lyh-app .lyh-detail-actions {
+html.lin_yihan-app .lin_yihan-detail-actions {
     position: fixed;
     right: 0;
     bottom: 0;
     left: 0;
     z-index: 75;
-    max-width: var(--lyh-app-max);
+    max-width: var(--lin_yihan-app-max);
     margin: 0 auto;
     padding: 8px 12px;
-    border-top: 1px solid var(--lyh-line);
+    border-top: 1px solid var(--lin_yihan-line);
     background: #fff;
     box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
 }
 
-html.lyh-app .lyh-detail-add-js,
-html.lyh-app .lyh-detail-buy-js {
+html.lin_yihan-app .lin_yihan-detail-add-js,
+html.lin_yihan-app .lin_yihan-detail-buy-js {
     flex: 1;
     height: 42px;
     padding: 0 8px;
     font-size: 14px;
 }
 
-html.lyh-app .lyh-detail-fav-js {
+html.lin_yihan-app .lin_yihan-detail-fav-js {
     flex: 0 0 48px;
     height: 42px;
     padding: 0;
 }
 
-html.lyh-app .lyh-detail-fav-js span {
+html.lin_yihan-app .lin_yihan-detail-fav-js span {
     display: none;
 }
 
-html.lyh-app.lyh-page-detail .lyh-tabbar {
+html.lin_yihan-app.lin_yihan-page-detail .lin_yihan-tabbar {
     display: none;
 }
 
-html.lyh-app.lyh-page-detail body {
+html.lin_yihan-app.lin_yihan-page-detail body {
     padding-bottom: 72px;
 }
 
-html.lyh-app .lyh-detail-body {
+html.lin_yihan-app .lin_yihan-detail-body {
     flex-direction: column;
     gap: 12px;
     margin-top: 12px;
 }
 
-html.lyh-app .lyh-detail-content,
-html.lyh-app .lyh-aside-card {
+html.lin_yihan-app .lin_yihan-detail-content,
+html.lin_yihan-app .lin_yihan-aside-card {
     padding: 14px;
 }
 
-html.lyh-app .lyh-detail-param dl {
+html.lin_yihan-app .lin_yihan-detail-param dl {
     width: 100%;
 }
 
-html.lyh-app .lyh-detail-param dt {
+html.lin_yihan-app .lin_yihan-detail-param dt {
     flex: 0 0 78px;
 }
 
-html.lyh-app .lyh-detail-desc img {
+html.lin_yihan-app .lin_yihan-detail-desc img {
     width: 100%;
 }
 
-html.lyh-app .lyh-detail-aside {
+html.lin_yihan-app .lin_yihan-detail-aside {
     flex: none;
 }
 
 /* ==========================================================================
    9. 购物车
    ========================================================================== */
-html.lyh-app .lyh-cart-page {
+html.lin_yihan-app .lin_yihan-cart-page {
     padding: 6px 12px 12px;
 }
 
-html.lyh-app .lyh-cart-head {
+html.lin_yihan-app .lin_yihan-cart-head {
     display: none;
 }
 
-html.lyh-app .lyh-cart-row {
+html.lin_yihan-app .lin_yihan-cart-row {
     display: grid;
     grid-template-columns: 22px 1fr auto;
     grid-template-areas:
@@ -807,80 +808,80 @@ html.lyh-app .lyh-cart-row {
     padding: 12px 0;
 }
 
-html.lyh-app .lyh-cart-col-check { grid-area: check; flex: none; }
-html.lyh-app .lyh-cart-col-goods { grid-area: goods; }
-html.lyh-app .lyh-cart-col-op { grid-area: op; flex: none; }
-html.lyh-app .lyh-cart-col-num { grid-area: num; flex: none; text-align: left; }
-html.lyh-app .lyh-cart-col-sum { grid-area: sum; flex: none; }
-html.lyh-app .lyh-cart-col-price { display: none; }
+html.lin_yihan-app .lin_yihan-cart-col-check { grid-area: check; flex: none; }
+html.lin_yihan-app .lin_yihan-cart-col-goods { grid-area: goods; }
+html.lin_yihan-app .lin_yihan-cart-col-op { grid-area: op; flex: none; }
+html.lin_yihan-app .lin_yihan-cart-col-num { grid-area: num; flex: none; text-align: left; }
+html.lin_yihan-app .lin_yihan-cart-col-sum { grid-area: sum; flex: none; }
+html.lin_yihan-app .lin_yihan-cart-col-price { display: none; }
 
-html.lyh-app .lyh-cart-goods img {
+html.lin_yihan-app .lin_yihan-cart-goods img {
     width: 74px;
     height: 74px;
 }
 
-html.lyh-app .lyh-cart-goods-info h4 {
+html.lin_yihan-app .lin_yihan-cart-goods-info h4 {
     font-size: 13px;
     max-height: 40px;
 }
 
-html.lyh-app .lyh-cart-goods-spec {
+html.lin_yihan-app .lin_yihan-cart-goods-spec {
     font-size: 11px;
 }
 
-html.lyh-app .lyh-stepper-btn {
+html.lin_yihan-app .lin_yihan-stepper-btn {
     width: 28px;
     height: 28px;
 }
 
-html.lyh-app .lyh-stepper-num {
+html.lin_yihan-app .lin_yihan-stepper-num {
     width: 44px;
     height: 28px;
 }
 
-html.lyh-app .lyh-cart-bar {
+html.lin_yihan-app .lin_yihan-cart-bar {
     position: fixed;
     right: 0;
-    bottom: var(--lyh-tabbar-h);
+    bottom: var(--lin_yihan-tabbar-h);
     left: 0;
     z-index: 74;
-    max-width: var(--lyh-app-max);
+    max-width: var(--lin_yihan-app-max);
     margin: 0 auto;
     padding: 8px 12px;
     border-radius: 0;
     box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.07);
 }
 
-html.lyh-app .lyh-cart-bar-left {
+html.lin_yihan-app .lin_yihan-cart-bar-left {
     gap: 12px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-cart-clear-js,
-html.lyh-app .lyh-cart-coupon {
+html.lin_yihan-app .lin_yihan-cart-clear-js,
+html.lin_yihan-app .lin_yihan-cart-coupon {
     display: none;
 }
 
-html.lyh-app .lyh-cart-bar-total strong {
+html.lin_yihan-app .lin_yihan-cart-bar-total strong {
     font-size: 19px;
 }
 
-html.lyh-app .lyh-cart-pay-js {
+html.lin_yihan-app .lin_yihan-cart-pay-js {
     height: 36px;
     padding: 0 16px;
     font-size: 13px;
 }
 
-html.lyh-app.lyh-page-cart body {
-    padding-bottom: calc(var(--lyh-tabbar-h) + 76px);
+html.lin_yihan-app.lin_yihan-page-cart body {
+    padding-bottom: calc(var(--lin_yihan-tabbar-h) + 76px);
 }
 
 /* 购物车页底部有结算栏，切换按钮需要再上移一层 */
-html.lyh-app.lyh-page-cart .lyh-view-toggle {
-    bottom: calc(var(--lyh-tabbar-h) + 78px);
+html.lin_yihan-app.lin_yihan-page-cart .lin_yihan-view-toggle {
+    bottom: calc(var(--lin_yihan-tabbar-h) + 78px);
 }
 
-html.lyh-app .lyh-modal {
+html.lin_yihan-app .lin_yihan-modal {
     width: auto;
     margin: 0 18px;
 }
@@ -888,75 +889,75 @@ html.lyh-app .lyh-modal {
 /* ==========================================================================
    10. 限时特卖专场
    ========================================================================== */
-html.lyh-app .lyh-session {
+html.lin_yihan-app .lin_yihan-session {
     flex-direction: column;
     gap: 14px;
     padding: 16px;
 }
 
-html.lyh-app .lyh-session-list {
+html.lin_yihan-app .lin_yihan-session-list {
     gap: 8px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
 
-html.lyh-app .lyh-session-item {
+html.lin_yihan-app .lin_yihan-session-item {
     flex: 0 0 auto;
     padding: 8px 16px;
 }
 
-html.lyh-app .lyh-session-item b {
+html.lin_yihan-app .lin_yihan-session-item b {
     font-size: 15px;
 }
 
-html.lyh-app .lyh-flash-list {
+html.lin_yihan-app .lin_yihan-flash-list {
     gap: 10px;
 }
 
-html.lyh-app .lyh-flash-goods {
+html.lin_yihan-app .lin_yihan-flash-goods {
     width: calc((100% - 10px) / 2);
 }
 
-html.lyh-app .lyh-flash-progress {
+html.lin_yihan-app .lin_yihan-flash-progress {
     padding: 0 10px;
 }
 
-html.lyh-app .lyh-progress {
+html.lin_yihan-app .lin_yihan-progress {
     height: 12px;
 }
 
 /* ==========================================================================
    11. 品牌特卖
    ========================================================================== */
-html.lyh-app .lyh-brand-tools {
+html.lin_yihan-app .lin_yihan-brand-tools {
     gap: 6px;
 }
 
-html.lyh-app .lyh-brand-search-js {
+html.lin_yihan-app .lin_yihan-brand-search-js {
     width: 120px;
     height: 30px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-brand-item {
+html.lin_yihan-app .lin_yihan-brand-item {
     width: calc((100% - 16px) / 3);
 }
 
 /* ==========================================================================
    12. 会员中心
    ========================================================================== */
-html.lyh-app .lyh-layout {
+html.lin_yihan-app .lin_yihan-layout {
     flex-direction: column;
     gap: 12px;
     margin-top: 12px;
 }
 
-html.lyh-app .lyh-aside {
+html.lin_yihan-app .lin_yihan-aside {
     flex: none;
     width: 100%;
 }
 
-html.lyh-app .lyh-aside-user {
+html.lin_yihan-app .lin_yihan-aside-user {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -964,24 +965,24 @@ html.lyh-app .lyh-aside-user {
     text-align: left;
 }
 
-html.lyh-app .lyh-aside-user img {
+html.lin_yihan-app .lin_yihan-aside-user img {
     width: 46px;
     height: 46px;
     margin: 0;
 }
 
-html.lyh-app .lyh-aside-user h3 {
+html.lin_yihan-app .lin_yihan-aside-user h3 {
     font-size: 15px;
 }
 
-html.lyh-app .lyh-aside-menu {
+html.lin_yihan-app .lin_yihan-aside-menu {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
 
-html.lyh-app .lyh-aside-menu a {
+html.lin_yihan-app .lin_yihan-aside-menu a {
     flex: 0 0 auto;
     padding: 11px 14px;
     border-bottom: 2px solid transparent;
@@ -990,95 +991,95 @@ html.lyh-app .lyh-aside-menu a {
     white-space: nowrap;
 }
 
-html.lyh-app .lyh-aside-menu a.lyh-aside-menu-on {
-    border-bottom-color: var(--lyh-pink);
+html.lin_yihan-app .lin_yihan-aside-menu a.lin_yihan-aside-menu-on {
+    border-bottom-color: var(--lin_yihan-pink);
     background: transparent;
 }
 
-html.lyh-app .lyh-main {
+html.lin_yihan-app .lin_yihan-main {
     width: 100%;
 }
 
-html.lyh-app .lyh-card-title {
+html.lin_yihan-app .lin_yihan-card-title {
     font-size: 15px;
 }
 
-html.lyh-app .lyh-form-item {
+html.lin_yihan-app .lin_yihan-form-item {
     flex-direction: column;
     gap: 4px;
 }
 
-html.lyh-app .lyh-form-label {
+html.lin_yihan-app .lin_yihan-form-label {
     flex: none;
     padding-top: 0;
     text-align: left;
 }
 
-html.lyh-app .lyh-form-ctrl {
+html.lin_yihan-app .lin_yihan-form-ctrl {
     width: 100%;
 }
 
-html.lyh-app .lyh-stat-row {
+html.lin_yihan-app .lin_yihan-stat-row {
     flex-wrap: wrap;
 }
 
-html.lyh-app .lyh-stat {
+html.lin_yihan-app .lin_yihan-stat {
     flex: 0 0 calc(50% - 7px);
     padding: 14px;
 }
 
-html.lyh-app .lyh-stat-num {
+html.lin_yihan-app .lin_yihan-stat-num {
     font-size: 22px;
 }
 
-html.lyh-app .lyh-order-head {
+html.lin_yihan-app .lin_yihan-order-head {
     flex-wrap: wrap;
     gap: 4px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-order-body {
+html.lin_yihan-app .lin_yihan-order-body {
     gap: 10px;
     padding: 12px;
 }
 
-html.lyh-app .lyh-order-body img {
+html.lin_yihan-app .lin_yihan-order-body img {
     width: 62px;
     height: 62px;
 }
 
-html.lyh-app .lyh-order-body-info h4 {
+html.lin_yihan-app .lin_yihan-order-body-info h4 {
     font-size: 13px;
 }
 
-html.lyh-app .lyh-address,
-html.lyh-app .lyh-coupon-list .lyh-address {
+html.lin_yihan-app .lin_yihan-address,
+html.lin_yihan-app .lin_yihan-coupon-list .lin_yihan-address {
     width: 100%;
 }
 
 /* ==========================================================================
    13. 后台管理
    ========================================================================== */
-html.lyh-app .lyh-admin-layout {
+html.lin_yihan-app .lin_yihan-admin-layout {
     flex-direction: column;
     min-height: auto;
 }
 
-html.lyh-app .lyh-admin-aside {
+html.lin_yihan-app .lin_yihan-admin-aside {
     flex: none;
     width: 100%;
 }
 
-html.lyh-app .lyh-admin-logo {
+html.lin_yihan-app .lin_yihan-admin-logo {
     height: 48px;
     padding: 0 14px;
 }
 
-html.lyh-app .lyh-admin-logo img {
+html.lin_yihan-app .lin_yihan-admin-logo img {
     width: 96px;
 }
 
-html.lyh-app .lyh-admin-menu {
+html.lin_yihan-app .lin_yihan-admin-menu {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -1086,18 +1087,18 @@ html.lyh-app .lyh-admin-menu {
     -webkit-overflow-scrolling: touch;
 }
 
-html.lyh-app .lyh-admin-menu a {
+html.lin_yihan-app .lin_yihan-admin-menu a {
     flex: 0 0 auto;
     padding: 12px 14px;
     font-size: 13px;
     white-space: nowrap;
 }
 
-html.lyh-app .lyh-admin-menu a span {
+html.lin_yihan-app .lin_yihan-admin-menu a span {
     display: inline;
 }
 
-html.lyh-app .lyh-admin-top {
+html.lin_yihan-app .lin_yihan-admin-top {
     height: auto;
     padding: 12px;
     flex-direction: column;
@@ -1105,156 +1106,156 @@ html.lyh-app .lyh-admin-top {
     gap: 6px;
 }
 
-html.lyh-app .lyh-admin-top h2 {
+html.lin_yihan-app .lin_yihan-admin-top h2 {
     font-size: 16px;
 }
 
-html.lyh-app .lyh-admin-content {
+html.lin_yihan-app .lin_yihan-admin-content {
     padding: 12px;
 }
 
-html.lyh-app .lyh-admin-stats {
+html.lin_yihan-app .lin_yihan-admin-stats {
     flex-wrap: wrap;
     gap: 10px;
 }
 
-html.lyh-app .lyh-admin-stat {
+html.lin_yihan-app .lin_yihan-admin-stat {
     flex: 0 0 calc(50% - 5px);
     padding: 14px;
 }
 
-html.lyh-app .lyh-admin-stat-num {
+html.lin_yihan-app .lin_yihan-admin-stat-num {
     font-size: 22px;
 }
 
-html.lyh-app .lyh-admin-charts {
+html.lin_yihan-app .lin_yihan-admin-charts {
     flex-direction: column;
     gap: 12px;
 }
 
-html.lyh-app .lyh-bar-chart {
+html.lin_yihan-app .lin_yihan-bar-chart {
     height: 150px;
 }
 
-html.lyh-app .lyh-donut {
+html.lin_yihan-app .lin_yihan-donut {
     flex-direction: column;
     align-items: center;
     gap: 16px;
 }
 
-html.lyh-app .lyh-donut-legend {
+html.lin_yihan-app .lin_yihan-donut-legend {
     width: 100%;
 }
 
-html.lyh-app .lyh-admin-toolbar {
+html.lin_yihan-app .lin_yihan-admin-toolbar {
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
     padding: 12px;
 }
 
-html.lyh-app .lyh-admin-search {
+html.lin_yihan-app .lin_yihan-admin-search {
     flex-direction: column;
     max-width: 100%;
 }
 
-html.lyh-app .lyh-admin-search .lyh-input {
+html.lin_yihan-app .lin_yihan-admin-search .lin_yihan-input {
     width: 100%;
 }
 
-html.lyh-app .lyh-admin-table-wrap {
+html.lin_yihan-app .lin_yihan-admin-table-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
 
-html.lyh-app .lyh-table {
+html.lin_yihan-app .lin_yihan-table {
     min-width: 720px;
 }
 
-html.lyh-app .lyh-admin-pager-js {
+html.lin_yihan-app .lin_yihan-admin-pager-js {
     padding: 0 12px;
 }
 
 /* ==========================================================================
    14. 登录页
    ========================================================================== */
-html.lyh-app .lyh-login {
+html.lin_yihan-app .lin_yihan-login {
     min-height: 100vh;
     padding: 24px 14px;
     align-items: flex-start;
 }
 
-html.lyh-app .lyh-login-box {
+html.lin_yihan-app .lin_yihan-login-box {
     flex-direction: column;
     width: 100%;
     border-radius: 12px;
 }
 
-html.lyh-app .lyh-login-left {
+html.lin_yihan-app .lin_yihan-login-left {
     flex: none;
     padding: 24px 20px;
 }
 
-html.lyh-app .lyh-login-left img.lyh-login-logo {
+html.lin_yihan-app .lin_yihan-login-left img.lin_yihan-login-logo {
     width: 132px;
     margin-bottom: 14px;
 }
 
-html.lyh-app .lyh-login-left h2 {
+html.lin_yihan-app .lin_yihan-login-left h2 {
     font-size: 20px;
 }
 
-html.lyh-app .lyh-login-left p {
+html.lin_yihan-app .lin_yihan-login-left p {
     margin-top: 8px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-login-feature {
+html.lin_yihan-app .lin_yihan-login-feature {
     display: none;
 }
 
-html.lyh-app .lyh-login-right {
+html.lin_yihan-app .lin_yihan-login-right {
     padding: 22px 20px;
 }
 
-html.lyh-app .lyh-login-tabs {
+html.lin_yihan-app .lin_yihan-login-tabs {
     gap: 20px;
     margin-bottom: 18px;
     font-size: 17px;
 }
 
-html.lyh-app .lyh-login-captcha-input {
+html.lin_yihan-app .lin_yihan-login-captcha-input {
     padding-right: 120px;
 }
 
-html.lyh-app .lyh-login-captcha {
+html.lin_yihan-app .lin_yihan-login-captcha {
     width: 108px;
 }
 
 /* ==========================================================================
    15. 帮助中心
    ========================================================================== */
-html.lyh-app .lyh-help-cate {
+html.lin_yihan-app .lin_yihan-help-cate {
     gap: 10px;
 }
 
-html.lyh-app .lyh-help-cate a {
+html.lin_yihan-app .lin_yihan-help-cate a {
     width: 100%;
     padding: 14px;
 }
 
-html.lyh-app .lyh-help-search-js {
+html.lin_yihan-app .lin_yihan-help-search-js {
     width: 130px;
     height: 30px;
     font-size: 12px;
 }
 
-html.lyh-app .lyh-faq-q {
+html.lin_yihan-app .lin_yihan-faq-q {
     padding: 13px 2px;
     font-size: 14px;
 }
 
-html.lyh-app .lyh-detail-aside {
+html.lin_yihan-app .lin_yihan-detail-aside {
     flex: none;
     width: 100%;
 }
@@ -1262,37 +1263,665 @@ html.lyh-app .lyh-detail-aside {
 /* ==========================================================================
    16. 页脚与 404
    ========================================================================== */
-html.lyh-app .lyh-footer {
+html.lin_yihan-app .lin_yihan-footer {
     margin-top: 20px;
 }
 
-html.lyh-app .lyh-footer-service,
-html.lyh-app .lyh-footer-main {
+html.lin_yihan-app .lin_yihan-footer-service,
+html.lin_yihan-app .lin_yihan-footer-main {
     display: none;
 }
 
-html.lyh-app .lyh-footer-copy {
+html.lin_yihan-app .lin_yihan-footer-copy {
     padding: 16px 12px;
     font-size: 11px;
     line-height: 1.9;
 }
 
-html.lyh-app .lyh-404 {
+html.lin_yihan-app .lin_yihan-404 {
     padding: 40px 16px;
 }
 
-html.lyh-app .lyh-404-code {
+html.lin_yihan-app .lin_yihan-404-code {
     font-size: 68px;
 }
 
-html.lyh-app .lyh-404 h2 {
+html.lin_yihan-app .lin_yihan-404 h2 {
     font-size: 18px;
 }
 
-html.lyh-app.lyh-page-login body {
+html.lin_yihan-app.lin_yihan-page-login body {
     padding-bottom: 0;
 }
 
-html.lyh-app.lyh-page-login .lyh-view-toggle {
+html.lin_yihan-app.lin_yihan-page-login .lin_yihan-view-toggle {
     bottom: 22px;
+}
+
+/* ==========================================================================
+   17. 仿唯品会 App 版面
+   ========================================================================== */
+
+/* ---- 17.1 促销标签行 ---- */
+html.lin_yihan-app .lin_yihan-m-promotabs {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 12px;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+html.lin_yihan-app .lin_yihan-m-promotabs a {
+    font-size: 14px;
+    color: #333;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 14px;
+    transition: all 0.2s;
+}
+
+html.lin_yihan-app .lin_yihan-m-promotabs a.lin_yihan-m-promotab-on {
+    color: #e60012;
+    font-weight: bold;
+    background: #fff0f3;
+}
+
+/* ---- 17.2 宅家生活日主会场 ---- */
+html.lin_yihan-app .lin_yihan-m-hero {
+    margin: 10px 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 50%, #ffb3c6 100%);
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-main {
+    display: flex;
+    padding: 16px;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-left {
+    flex: 1;
+    position: relative;
+    color: #fff;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-star {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    font-size: 20px;
+    color: #ffd700;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-ribbon {
+    display: inline-block;
+    background: #e60012;
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-title {
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-sub {
+    font-size: 12px;
+    margin-top: 8px;
+    opacity: 0.9;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-panel {
+    width: 140px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    padding: 10px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-goods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    width: 100%;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-goods img {
+    width: 100%;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-panel-line {
+    font-size: 12px;
+    color: #333;
+    margin: 8px 0;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-panel-line span {
+    color: #e60012;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-btn {
+    background: #e60012;
+    color: #fff;
+    font-size: 12px;
+    padding: 5px 16px;
+    border-radius: 12px;
+}
+
+/* ---- 17.3 四张分类卡片 ---- */
+html.lin_yihan-app .lin_yihan-m-hero-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 0 12px 10px;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-card img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+html.lin_yihan-app .lin_yihan-m-hero-card span {
+    font-size: 12px;
+    color: #333;
+    display: block;
+}
+
+/* ---- 17.4 三列促销 ---- */
+html.lin_yihan-app .lin_yihan-m-sale3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0 12px 14px;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-head i {
+    font-style: normal;
+    background: #e60012;
+    color: #fff;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-head b {
+    font-size: 13px;
+    color: #333;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-sub {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 8px;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-foot {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-price {
+    color: #e60012;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-time {
+    font-size: 10px;
+    color: #999;
+    background: #f5f5f5;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-note {
+    font-size: 10px;
+    color: #999;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-cut {
+    font-size: 10px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+html.lin_yihan-app .lin_yihan-m-sale3-grab {
+    background: #e60012;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+/* ---- 17.5 今日特卖标题 ---- */
+html.lin_yihan-app .lin_yihan-m-sublabel {
+    display: block;
+    font-size: 12px;
+    color: #999;
+    font-style: normal;
+    font-weight: normal;
+    margin-top: 4px;
+}
+
+html.lin_yihan-app .lin_yihan-m-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    color: #999;
+    text-decoration: none;
+    margin-left: auto;
+}
+
+html.lin_yihan-app .lin_yihan-m-more .lin_yihan-icon {
+    width: 12px;
+    height: 12px;
+}
+
+/* ---- 17.6 年度特卖大会标签 ---- */
+html.lin_yihan-app .lin_yihan-m-carnival {
+    display: inline-block;
+    background: linear-gradient(135deg, #e60012, #ff4d6d);
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 6px 16px;
+    border-radius: 4px 16px 16px 4px;
+    margin: 14px 12px 0;
+    position: relative;
+}
+
+html.lin_yihan-app .lin_yihan-m-carnival::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 8px solid #ff4d6d;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+}
+
+/* ---- 17.7 应用标题栏（购物车/个人中心） ---- */
+html.lin_yihan-app .lin_yihan-m-appbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+}
+
+html.lin_yihan-app .lin_yihan-m-appbar-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #333;
+}
+
+html.lin_yihan-app .lin_yihan-m-appbar-btn .lin_yihan-icon {
+    width: 20px;
+    height: 20px;
+}
+
+html.lin_yihan-app .lin_yihan-m-appbar-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+html.lin_yihan-app .lin_yihan-m-appbar-side {
+    width: 32px;
+}
+
+/* ---- 17.8 购物车标题与配送地址 ---- */
+html.lin_yihan-app .lin_yihan-m-carthead {
+    padding: 12px 16px;
+    background: #fff;
+    margin-bottom: 10px;
+}
+
+html.lin_yihan-app .lin_yihan-m-carthead-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+html.lin_yihan-app .lin_yihan-m-carthead-title .lin_yihan-icon {
+    width: 24px;
+    height: 24px;
+}
+
+html.lin_yihan-app .lin_yihan-m-carthead-city {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: #666;
+    cursor: pointer;
+}
+
+html.lin_yihan-app .lin_yihan-m-carthead-city .lin_yihan-icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* ---- 17.9 空购物车状态 ---- */
+html.lin_yihan-app .lin_yihan-m-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    background: #fff;
+    border-radius: 12px;
+    margin: 12px;
+}
+
+html.lin_yihan-app .lin_yihan-m-empty img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 16px;
+}
+
+html.lin_yihan-app .lin_yihan-m-empty p {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 20px;
+}
+
+html.lin_yihan-app .lin_yihan-m-empty-btns {
+    display: flex;
+    gap: 12px;
+}
+
+html.lin_yihan-app .lin_yihan-m-empty-btn {
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid #e60012;
+    color: #e60012;
+}
+
+html.lin_yihan-app .lin_yihan-m-empty-btn-main {
+    background: #e60012;
+    color: #fff;
+}
+
+/* ---- 17.10 精选推荐分隔 ---- */
+html.lin_yihan-app .lin_yihan-m-recommend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 12px 14px;
+    color: #333;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+html.lin_yihan-app .lin_yihan-m-recommend::before,
+html.lin_yihan-app .lin_yihan-m-recommend::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: #ddd;
+}
+
+/* ---- 17.11 会员信息卡 ---- */
+html.lin_yihan-app .lin_yihan-m-member {
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+    margin: 0 12px 12px;
+    border-radius: 12px;
+    padding: 16px;
+    color: #fff;
+}
+
+html.lin_yihan-app .lin_yihan-m-member-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+html.lin_yihan-app .lin_yihan-m-member-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+}
+
+html.lin_yihan-app .lin_yihan-m-member-info strong {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+html.lin_yihan-app .lin_yihan-m-member-set {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+html.lin_yihan-app .lin_yihan-m-member-set .lin_yihan-icon {
+    width: 12px;
+    height: 12px;
+}
+
+/* ---- 17.12 订单入口 ---- */
+html.lin_yihan-app .lin_yihan-m-orders {
+    display: flex;
+    justify-content: space-around;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 8px;
+    margin: 0 12px 12px;
+}
+
+html.lin_yihan-app .lin_yihan-m-orders a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #333;
+    font-size: 12px;
+}
+
+html.lin_yihan-app .lin_yihan-m-orders a .lin_yihan-icon {
+    width: 24px;
+    height: 24px;
+    color: #666;
+}
+
+/* ---- 17.13 收藏/足迹/订阅 ---- */
+html.lin_yihan-app .lin_yihan-m-member-row {
+    display: flex;
+    justify-content: space-around;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 8px;
+    margin: 0 12px 12px;
+}
+
+html.lin_yihan-app .lin_yihan-m-member-row a {
+    font-size: 13px;
+    color: #333;
+    text-decoration: none;
+}
+
+html.lin_yihan-app .lin_yihan-m-member-row a b {
+    color: #e60012;
+    margin-left: 4px;
+}
+
+/* ---- 17.14 资产区域 ---- */
+html.lin_yihan-app .lin_yihan-m-assets {
+    display: flex;
+    justify-content: space-around;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 8px;
+    margin: 0 12px 12px;
+}
+
+html.lin_yihan-app .lin_yihan-m-assets a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: #333;
+    font-size: 12px;
+}
+
+html.lin_yihan-app .lin_yihan-m-assets a b {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+html.lin_yihan-app .lin_yihan-m-assets a em {
+    font-style: normal;
+    font-size: 10px;
+    color: #e60012;
+    background: #fff0f3;
+    padding: 2px 6px;
+    border-radius: 8px;
+}
+
+/* ---- 17.15 服务入口 ---- */
+html.lin_yihan-app .lin_yihan-m-services {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 8px;
+    margin: 0 12px 12px;
+}
+
+html.lin_yihan-app .lin_yihan-m-services a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #333;
+    font-size: 11px;
+}
+
+html.lin_yihan-app .lin_yihan-m-services a i {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff0f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+html.lin_yihan-app .lin_yihan-m-services a i .lin_yihan-icon {
+    width: 18px;
+    height: 18px;
+    color: #e60012;
+}
+
+/* ---- 17.16 手机版商品卡调整 ---- */
+html.lin_yihan-app .lin_yihan-goods-card .lin_yihan-goods-thumb {
+    aspect-ratio: 4/3;
+}
+
+html.lin_yihan-app .lin_yihan-goods-card .lin_yihan-goods-brand {
+    display: none;
+}
+
+html.lin_yihan-app .lin_yihan-goods-card .lin_yihan-goods-fav {
+    display: none;
+}
+
+html.lin_yihan-app .lin_yihan-goods-card .lin_yihan-goods-price del {
+    display: none;
+}
+
+/* ---- 17.17 隐藏桌面版元素在手机版中 ---- */
+html.lin_yihan-app .lin_yihan-desk-only {
+    display: none !important;
 }

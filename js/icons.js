@@ -1,8 +1,9 @@
 /* ==========================================================================
    唯品会特卖商城 · SVG 图标精灵
    学号：24002120622   姓名：林奕含   班级：商务24006
+   时间：2026-12-04
    说明：以 <symbol> + <use> 的方式实现图标（矢量、可着色、无额外请求），
-        页面中通过 <svg class="lyh-icon"><use href="#lyh-i-xxx"></use></svg> 引用。
+        页面中通过 <svg class="lin_yihan-icon"><use href="#lin_yihan-i-xxx"></use></svg> 引用。
    ========================================================================== */
 (function () {
     "use strict";
@@ -68,18 +69,18 @@
     };
 
     function lyhBuildSprite() {
-        var html = '<svg xmlns="http://www.w3.org/2000/svg" class="lyh-sprite" aria-hidden="true">';
+        var html = '<svg xmlns="http://www.w3.org/2000/svg" class="lin_yihan-sprite" aria-hidden="true">';
         var name;
         for (name in lyhLineIcons) {
             if (Object.prototype.hasOwnProperty.call(lyhLineIcons, name)) {
-                html += '<symbol id="lyh-i-' + name + '" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                html += '<symbol id="lin_yihan-i-' + name + '" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
                     + ' stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
                     + lyhLineIcons[name] + "</symbol>";
             }
         }
         for (name in lyhSolidIcons) {
             if (Object.prototype.hasOwnProperty.call(lyhSolidIcons, name)) {
-                html += '<symbol id="lyh-i-s-' + name + '" viewBox="0 0 24 24" fill="currentColor">'
+                html += '<symbol id="lin_yihan-i-s-' + name + '" viewBox="0 0 24 24" fill="currentColor">'
                     + lyhSolidIcons[name] + "</symbol>";
             }
         }

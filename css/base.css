@@ -2,27 +2,28 @@
 /* ==========================================================================
    唯品会特卖商城 · 基础样式
    学号：24002120622   姓名：林奕含   班级：商务24006
-   说明：变量、重置、通用排版与工具类。布局选择器一律使用 class，且以 lyh- 开头。
+   时间：2026-12-04
+   说明：变量、重置、通用排版与工具类。布局选择器一律使用 class，且以 lin_yihan- 开头。
    ========================================================================== */
 
 :root {
-    --lyh-pink: #f10180;
-    --lyh-pink-dark: #d6006f;
-    --lyh-pink-light: #fff0f7;
-    --lyh-orange: #ff6a00;
-    --lyh-purple: #7b3ff2;
-    --lyh-blue: #1677ff;
-    --lyh-green: #07c160;
-    --lyh-text: #333333;
-    --lyh-text-sub: #666666;
-    --lyh-text-light: #999999;
-    --lyh-line: #ebebeb;
-    --lyh-bg: #f5f5f7;
-    --lyh-white: #ffffff;
-    --lyh-radius: 8px;
-    --lyh-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    --lyh-shadow-hover: 0 10px 26px rgba(241, 1, 128, 0.18);
-    --lyh-container: 1200px;
+    --lin_yihan-pink: #f10180;
+    --lin_yihan-pink-dark: #d6006f;
+    --lin_yihan-pink-light: #fff0f7;
+    --lin_yihan-orange: #ff6a00;
+    --lin_yihan-purple: #7b3ff2;
+    --lin_yihan-blue: #1677ff;
+    --lin_yihan-green: #07c160;
+    --lin_yihan-text: #333333;
+    --lin_yihan-text-sub: #666666;
+    --lin_yihan-text-light: #999999;
+    --lin_yihan-line: #ebebeb;
+    --lin_yihan-bg: #f5f5f7;
+    --lin_yihan-white: #ffffff;
+    --lin_yihan-radius: 8px;
+    --lin_yihan-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    --lin_yihan-shadow-hover: 0 10px 26px rgba(241, 1, 128, 0.18);
+    --lin_yihan-container: 1200px;
 }
 
 * {
@@ -39,8 +40,8 @@ body {
     font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", sans-serif;
     font-size: 14px;
     line-height: 1.6;
-    color: var(--lyh-text);
-    background: var(--lyh-bg);
+    color: var(--lin_yihan-text);
+    background: var(--lin_yihan-bg);
 }
 
 a {
@@ -50,7 +51,7 @@ a {
 }
 
 a:hover {
-    color: var(--lyh-pink);
+    color: var(--lin_yihan-pink);
 }
 
 ul,
@@ -94,18 +95,18 @@ h4 {
 }
 
 /* ---------- 布局容器 ---------- */
-.lyh-container {
-    width: var(--lyh-container);
+.lin_yihan-container {
+    width: var(--lin_yihan-container);
     margin: 0 auto;
 }
 
-.lyh-container-fluid {
+.lin_yihan-container-fluid {
     width: 96%;
-    max-width: var(--lyh-container);
+    max-width: var(--lin_yihan-container);
     margin: 0 auto;
 }
 
-.lyh-clearfix::after {
+.lin_yihan-clearfix::after {
     content: "";
     display: block;
     clear: both;
@@ -113,7 +114,7 @@ h4 {
 
 /* ---------- 通用间距 / 对齐 ---------- */
 /* SVG 图标精灵（由 js/icons.js 注入，只作为 symbol 容器） */
-.lyh-sprite {
+.lin_yihan-sprite {
     position: absolute;
     width: 0;
     height: 0;
@@ -121,7 +122,7 @@ h4 {
 }
 
 /* 页面中的图标统一使用该样式，颜色跟随文字颜色 */
-.lyh-icon {
+.lin_yihan-icon {
     display: inline-block;
     width: 16px;
     height: 16px;
@@ -130,63 +131,63 @@ h4 {
     pointer-events: none;
 }
 
-.lyh-hidden {
+.lin_yihan-hidden {
     display: none !important;
 }
 
-.lyh-text-center {
+.lin_yihan-text-center {
     text-align: center;
 }
 
-.lyh-text-right {
+.lin_yihan-text-right {
     text-align: right;
 }
 
-.lyh-mt-10 { margin-top: 10px; }
-.lyh-mt-20 { margin-top: 20px; }
-.lyh-mt-30 { margin-top: 30px; }
-.lyh-mb-10 { margin-bottom: 10px; }
-.lyh-mb-20 { margin-bottom: 20px; }
+.lin_yihan-mt-10 { margin-top: 10px; }
+.lin_yihan-mt-20 { margin-top: 20px; }
+.lin_yihan-mt-30 { margin-top: 30px; }
+.lin_yihan-mb-10 { margin-bottom: 10px; }
+.lin_yihan-mb-20 { margin-bottom: 20px; }
 
 /* ---------- 通用标题 ---------- */
-.lyh-section-title {
+.lin_yihan-section-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin: 30px 0 16px;
     padding-left: 12px;
-    border-left: 4px solid var(--lyh-pink);
+    border-left: 4px solid var(--lin_yihan-pink);
     font-size: 20px;
-    color: var(--lyh-pink);
+    color: var(--lin_yihan-pink);
 }
 
-.lyh-section-title .lyh-section-sub {
+.lin_yihan-section-title .lin_yihan-section-sub {
     font-size: 13px;
     font-weight: normal;
-    color: var(--lyh-text-light);
+    color: var(--lin_yihan-text-light);
 }
 
-.lyh-section-title .lyh-section-more {
+.lin_yihan-section-title .lin_yihan-section-more {
     font-size: 13px;
     font-weight: normal;
-    color: var(--lyh-text-sub);
+    color: var(--lin_yihan-text-sub);
 }
 
 /* ---------- 白色面板 ---------- */
-.lyh-panel {
-    background: var(--lyh-white);
-    border-radius: var(--lyh-radius);
+.lin_yihan-panel {
+    background: var(--lin_yihan-white);
+    border-radius: var(--lin_yihan-radius);
     padding: 20px;
 }
 
 /* ---------- 文字省略 ---------- */
-.lyh-ellipsis {
+.lin_yihan-ellipsis {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
 
-.lyh-ellipsis-2 {
+.lin_yihan-ellipsis-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -194,36 +195,36 @@ h4 {
 }
 
 /* ---------- 价格 ---------- */
-.lyh-price {
-    color: var(--lyh-pink);
+.lin_yihan-price {
+    color: var(--lin_yihan-pink);
     font-weight: bold;
 }
 
-.lyh-price-now {
+.lin_yihan-price-now {
     font-size: 20px;
 }
 
-.lyh-price-now .lyh-price-symbol {
+.lin_yihan-price-now .lin_yihan-price-symbol {
     font-size: 13px;
 }
 
-.lyh-price-old {
+.lin_yihan-price-old {
     margin-left: 8px;
     font-size: 12px;
     font-weight: normal;
-    color: var(--lyh-text-light);
+    color: var(--lin_yihan-text-light);
     text-decoration: line-through;
 }
 
-.lyh-price-off {
+.lin_yihan-price-off {
     display: inline-block;
     margin-left: 8px;
     padding: 1px 6px;
-    border: 1px solid var(--lyh-pink);
+    border: 1px solid var(--lin_yihan-pink);
     border-radius: 3px;
     font-size: 12px;
     font-weight: normal;
-    color: var(--lyh-pink);
+    color: var(--lin_yihan-pink);
 }
 
 /* ---------- 滚动条（Webkit） ---------- */
@@ -238,7 +239,7 @@ h4 {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--lyh-pink);
+    background: var(--lin_yihan-pink);
 }
 
 ::-webkit-scrollbar-track {
@@ -247,7 +248,7 @@ h4 {
 
 /* ---------- 响应式断点 ---------- */
 @media (max-width: 1240px) {
-    .lyh-container {
+    .lin_yihan-container {
         width: 96%;
     }
 }
@@ -257,7 +258,7 @@ h4 {
         font-size: 13px;
     }
 
-    .lyh-section-title {
+    .lin_yihan-section-title {
         font-size: 17px;
     }
 }

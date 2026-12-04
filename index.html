@@ -3,6 +3,7 @@
 <!-- ==========================================================================
      唯品会特卖商城 · 网站首页（一级页面）
      学号：24002120622   姓名：林奕含   班级：商务24006
+     时间：2026-12-04
      说明：本页包含网页元素1（顶部导航栏）、网页元素2（商品卡片）、
           网页元素3（限时特卖：倒计时 + CSS 柱状图）三个元素的完整实现。
      ========================================================================== -->
@@ -16,31 +17,28 @@
     <script>(function () {
         var lyhMode = "mobile";
         try { lyhMode = window.localStorage.getItem("lyh_view") || "mobile"; } catch (lyhErr) { }
-        if (lyhMode !== "desktop") { document.documentElement.className += " lyh-app"; }
+        if (lyhMode !== "desktop") { document.documentElement.className += " lin_yihan-app"; }
     })();</script>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/pages.css">
-    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/linyihan.css">
 </head>
 <body>
-<div class="lyh-api-warn">
-    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-warning"></use></svg>
+<div class="lin_yihan-api-warn">
+    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-warning"></use></svg>
     <span>当前以本地文件方式打开，浏览器会拦截接口请求，页面已自动切换为本地数据副本；使用本地服务器访问即可正常调用 fetch 接口。</span>
 </div>
 
 <!-- ===================== 顶部工具条 ===================== -->
-<div class="lyh-topbar">
-    <div class="lyh-container lyh-topbar-inner">
-        <div class="lyh-topbar-left">
-            <span class="lyh-topbar-city" title="点击切换收货城市">
+<div class="lin_yihan-topbar">
+    <div class="lin_yihan-container lin_yihan-topbar-inner">
+        <div class="lin_yihan-topbar-left">
+            <span class="lin_yihan-topbar-city" title="点击切换收货城市">
                 <span>广州市</span>
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-location"></use></svg>
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-location"></use></svg>
             </span>
-            <a href="login.html" class="lyh-topbar-pink">你好，请登录</a>
+            <a href="login.html" class="lin_yihan-topbar-pink">你好，请登录</a>
             <a href="login.html">免费注册</a>
         </div>
-        <div class="lyh-topbar-right">
+        <div class="lin_yihan-topbar-right">
             <a href="member.html">我的订单</a>
             <a href="member.html">我的特卖</a>
             <a href="member.html">会员俱乐部</a>
@@ -51,38 +49,118 @@
 </div>
 
 <!-- ===================== 网页元素1：网站头部 + 顶部导航栏 ===================== -->
-<div class="lyh-header">
-    <div class="lyh-container lyh-header-inner">
-        <a class="lyh-logo" href="index.html">
+<div class="lin_yihan-header">
+    <div class="lin_yihan-container lin_yihan-header-inner">
+        <a class="lin_yihan-logo" href="index.html">
             <img src="images/logo.svg" alt="唯品会">
         </a>
-        <div class="lyh-search">
-            <input type="text" class="lyh-search-input" placeholder="搜索商品 / 品牌" aria-label="搜索商品">
-            <button type="button" class="lyh-search-btn">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-search"></use></svg>
+        <div class="lin_yihan-search">
+            <input type="text" class="lin_yihan-search-input" placeholder="搜索商品 / 品牌" aria-label="搜索商品">
+            <button type="button" class="lin_yihan-search-btn">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-search"></use></svg>
                 <span>搜索</span>
             </button>
-            <div class="lyh-search-hot"></div>
+            <div class="lin_yihan-search-hot"></div>
         </div>
-        <div class="lyh-header-tools">
-            <a class="lyh-cart" href="cart.html" data-lyh-cart-entry>
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-cart"></use></svg>
+        <div class="lin_yihan-header-tools">
+            <a class="lin_yihan-cart" href="cart.html" data-lin_yihan-cart-entry>
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-cart"></use></svg>
                 <span>购物车</span>
-                <span class="lyh-cart-num" data-lyh-cart-num>0</span>
+                <span class="lin_yihan-cart-num" data-lin_yihan-cart-num>0</span>
             </a>
-            <a class="lyh-user" href="member.html">
-                <img class="lyh-user-avatar" src="images/avatar.svg" alt="会员头像">
-                <span class="lyh-user-name" data-lyh-username>林奕含</span>
+            <a class="lin_yihan-user" href="member.html">
+                <img class="lin_yihan-user-avatar" src="images/avatar.svg" alt="会员头像">
+                <span class="lin_yihan-user-name" data-lin_yihan-username>林奕含</span>
             </a>
         </div>
     </div>
 </div>
 
-<div class="lyh-nav">
-    <div class="lyh-container lyh-nav-inner">
-        <div class="lyh-nav-cate">
+<!-- ===================== 手机版：促销标签 + 宅家生活日主会场 ===================== -->
+<nav class="lin_yihan-m-promotabs">
+    <a class="lin_yihan-m-promotab-on" href="index.html">推荐</a>
+    <a href="flashsale.html">3折疯抢</a>
+    <a href="brand.html">唯品快抢</a>
+    <a href="list.html">国际</a>
+</nav>
+
+<section class="lin_yihan-m-hero">
+    <div class="lin_yihan-m-hero-main">
+        <div class="lin_yihan-m-hero-left">
+            <span class="lin_yihan-m-hero-star">★</span>
+            <span class="lin_yihan-m-hero-ribbon">年度特卖大会</span>
+            <h1 class="lin_yihan-m-hero-title">宅家</h1>
+            <h1 class="lin_yihan-m-hero-title">生活日</h1>
+            <p class="lin_yihan-m-hero-sub">全场特卖 官方补贴 限时抢购</p>
+        </div>
+        <a class="lin_yihan-m-hero-panel" href="flashsale.html">
+            <div class="lin_yihan-m-hero-goods">
+                <img src="images/goods/g-34.svg" alt="智能潮电">
+                <img src="images/goods/g-27.svg" alt="耳机">
+                <img src="images/goods/g-12.svg" alt="家电">
+                <img src="images/goods/g-45.svg" alt="零食">
+            </div>
+            <p class="lin_yihan-m-hero-panel-line">全场低至<span>1折</span></p>
+            <span class="lin_yihan-m-hero-btn">立即抢购</span>
+        </a>
+    </div>
+</section>
+
+<section class="lin_yihan-m-hero-cards">
+    <a class="lin_yihan-m-hero-card" href="list.html?cate=home">
+        <img src="images/goods/g-03.svg" alt="宅家生活">
+        <span>宅家生活</span>
+    </a>
+    <a class="lin_yihan-m-hero-card" href="list.html?cate=digital">
+        <img src="images/goods/g-34.svg" alt="智能潮电">
+        <span>智能潮电</span>
+    </a>
+    <a class="lin_yihan-m-hero-card" href="list.html?cate=home">
+        <img src="images/goods/g-12.svg" alt="焕新家居">
+        <span>焕新家居</span>
+    </a>
+    <a class="lin_yihan-m-hero-card" href="list.html?cate=food">
+        <img src="images/goods/g-45.svg" alt="营养食尚">
+        <span>营养食尚</span>
+    </a>
+</section>
+
+<section class="lin_yihan-m-sale3">
+    <a class="lin_yihan-m-sale3-item" href="flashsale.html">
+        <div class="lin_yihan-m-sale3-head"><i>秒</i><b>限时狂秒</b></div>
+        <p class="lin_yihan-m-sale3-sub">官方补贴</p>
+        <img class="lin_yihan-m-sale3-img" src="images/goods/g-22.svg" alt="限时狂秒">
+        <div class="lin_yihan-m-sale3-foot">
+            <b class="lin_yihan-m-sale3-price">5.6折</b>
+            <span class="lin_yihan-m-sale3-time lin_yihan-m-sale3-time-js">05:20:49</span>
+        </div>
+    </a>
+    <a class="lin_yihan-m-sale3-item" href="brand.html">
+        <div class="lin_yihan-m-sale3-head"><i>降</i><b>大牌直降</b></div>
+        <p class="lin_yihan-m-sale3-sub">大牌衣服3折买</p>
+        <img class="lin_yihan-m-sale3-img" src="images/goods/g-15.svg" alt="大牌直降">
+        <div class="lin_yihan-m-sale3-foot">
+            <b class="lin_yihan-m-sale3-price">1.2折</b>
+            <span class="lin_yihan-m-sale3-note">品牌特卖</span>
+        </div>
+    </a>
+    <a class="lin_yihan-m-sale3-item" href="detail.html?id=VIP1019">
+        <div class="lin_yihan-m-sale3-head"><i>低</i><b>天天低价</b></div>
+        <p class="lin_yihan-m-sale3-sub">又好又划算</p>
+        <img class="lin_yihan-m-sale3-img" src="images/goods/g-28.svg" alt="天天低价">
+        <div class="lin_yihan-m-sale3-foot">
+            <span class="lin_yihan-m-sale3-cut">直降¥230</span>
+            <b class="lin_yihan-m-sale3-price">¥99</b>
+            <span class="lin_yihan-m-sale3-grab">抢</span>
+        </div>
+    </a>
+</section>
+
+<div class="lin_yihan-nav">
+    <div class="lin_yihan-container lin_yihan-nav-inner">
+        <div class="lin_yihan-nav-cate">
             全部商品分类
-            <div class="lyh-nav-cate-panel">
+            <div class="lin_yihan-nav-cate-panel">
                 <a href="list.html?cate=woman"><img src="images/category/cat-woman.svg" alt="">女装</a>
                 <a href="list.html?cate=man"><img src="images/category/cat-man.svg" alt="">男装</a>
                 <a href="list.html?cate=beauty"><img src="images/category/cat-beauty.svg" alt="">美妆</a>
@@ -93,55 +171,55 @@
                 <a href="list.html?cate=food"><img src="images/category/cat-food.svg" alt="">食品</a>
             </div>
         </div>
-        <ul class="lyh-nav-list">
-            <li><a href="index.html" data-lyh-nav="index.html">首页</a></li>
+        <ul class="lin_yihan-nav-list">
+            <li><a href="index.html" data-lin_yihan-nav="index.html">首页</a></li>
             <li><a href="list.html?cate=woman">女装</a></li>
             <li><a href="list.html?cate=man">男装</a></li>
             <li><a href="list.html?cate=beauty">美妆</a></li>
             <li><a href="list.html?cate=shoes">鞋包</a></li>
-            <li><a href="flashsale.html" data-lyh-nav="flashsale.html">限时特卖</a></li>
-            <li><a href="brand.html" data-lyh-nav="brand.html">品牌特卖</a></li>
-            <li><a href="member.html" data-lyh-nav="member.html">会员中心</a></li>
+            <li><a href="flashsale.html" data-lin_yihan-nav="flashsale.html">限时特卖</a></li>
+            <li><a href="brand.html" data-lin_yihan-nav="brand.html">品牌特卖</a></li>
+            <li><a href="member.html" data-lin_yihan-nav="member.html">会员中心</a></li>
         </ul>
     </div>
 </div>
 
-<div class="lyh-container">
+<div class="lin_yihan-container">
     <!-- ===================== 轮播图 + 右侧快捷面板 ===================== -->
-    <div class="lyh-index-top">
-        <div class="lyh-banner" id="lyhBanner">
-            <div class="lyh-banner-track lyh-banner-track-js"></div>
-            <button type="button" class="lyh-banner-arrow lyh-banner-prev" aria-label="上一张">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-left"></use></svg>
+    <div class="lin_yihan-index-top">
+        <div class="lin_yihan-banner" id="lin_yihanBanner">
+            <div class="lin_yihan-banner-track lin_yihan-banner-track-js"></div>
+            <button type="button" class="lin_yihan-banner-arrow lin_yihan-banner-prev" aria-label="上一张">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-left"></use></svg>
             </button>
-            <button type="button" class="lyh-banner-arrow lyh-banner-next" aria-label="下一张">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-right"></use></svg>
+            <button type="button" class="lin_yihan-banner-arrow lin_yihan-banner-next" aria-label="下一张">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-right"></use></svg>
             </button>
-            <div class="lyh-banner-dots lyh-banner-dots-js"></div>
+            <div class="lin_yihan-banner-dots lin_yihan-banner-dots-js"></div>
         </div>
-        <div class="lyh-index-aside">
-            <div class="lyh-notice">
-                <div class="lyh-notice-head">
+        <div class="lin_yihan-index-aside">
+            <div class="lin_yihan-notice">
+                <div class="lin_yihan-notice-head">
                     <span>正在疯抢</span>
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-fire"></use></svg>
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-fire"></use></svg>
                 </div>
-                <div class="lyh-notice-list lyh-notice-list-js"></div>
+                <div class="lin_yihan-notice-list lin_yihan-notice-list-js"></div>
             </div>
-            <div class="lyh-quick-entry">
+            <div class="lin_yihan-quick-entry">
                 <a href="member.html">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-coupon"></use></svg>
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-coupon"></use></svg>
                     <span>我的优惠券</span>
                 </a>
                 <a href="member.html">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-vip"></use></svg>
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-vip"></use></svg>
                     <span>会员积分</span>
                 </a>
                 <a href="member.html">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-heart"></use></svg>
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-heart"></use></svg>
                     <span>我的收藏</span>
                 </a>
                 <a href="help.html">
-                    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-service"></use></svg>
+                    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-service"></use></svg>
                     <span>联系客服</span>
                 </a>
             </div>
@@ -149,70 +227,75 @@
     </div>
 
     <!-- ===================== 分类入口（接口渲染） ===================== -->
-    <div class="lyh-cate-nav lyh-cate-nav-js lyh-mt-20"></div>
+    <div class="lin_yihan-cate-nav lin_yihan-cate-nav-js lin_yihan-mt-20"></div>
 
     <!-- ===================== 网页元素3：限时特卖（倒计时 + CSS 柱状图） ===================== -->
-    <h2 class="lyh-section-title">
+    <h2 class="lin_yihan-section-title">
         限时特卖
-        <a class="lyh-section-more" href="flashsale.html">更多场次 &gt;</a>
+        <a class="lin_yihan-section-more" href="flashsale.html">更多场次 &gt;</a>
     </h2>
-    <div class="lyh-flashsale">
+    <div class="lin_yihan-flashsale">
         <div>
-            <div class="lyh-flashsale-title">
+            <div class="lin_yihan-flashsale-title">
                 早 10 晚 8 准时开抢
                 <span>全场低至 1 折起</span>
             </div>
-            <div class="lyh-countdown">
+            <div class="lin_yihan-countdown">
                 距本场结束
-                <span class="lyh-countdown-box lyh-countdown-hour-js">02</span>
-                <span class="lyh-countdown-colon">:</span>
-                <span class="lyh-countdown-box lyh-countdown-min-js">15</span>
-                <span class="lyh-countdown-colon">:</span>
-                <span class="lyh-countdown-box lyh-countdown-sec-js">30</span>
+                <span class="lin_yihan-countdown-box lin_yihan-countdown-hour-js">02</span>
+                <span class="lin_yihan-countdown-colon">:</span>
+                <span class="lin_yihan-countdown-box lin_yihan-countdown-min-js">15</span>
+                <span class="lin_yihan-countdown-colon">:</span>
+                <span class="lin_yihan-countdown-box lin_yihan-countdown-sec-js">30</span>
             </div>
         </div>
-        <div class="lyh-chart lyh-chart-js"></div>
+        <div class="lin_yihan-chart lin_yihan-chart-js"></div>
     </div>
 
     <!-- ===================== 网页元素2：商品卡片（爆款推荐） ===================== -->
-    <h2 class="lyh-section-title">
-        今日特卖 · 爆款推荐
-        <span class="lyh-section-sub">数据来自本地 mock 接口 mock/goods-hot.json</span>
+    <h2 class="lin_yihan-section-title">
+        今日特卖
+        <span class="lin_yihan-section-sub">数据来自本地 mock 接口 mock/goods-hot.json</span>
+        <em class="lin_yihan-m-sublabel">爆款直降，天天好货推荐</em>
+        <a class="lin_yihan-m-more" href="list.html">更多
+            <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-right"></use></svg>
+        </a>
     </h2>
-    <div class="lyh-goods-list lyh-goods-list-col5 lyh-hot-list-js"></div>
+    <div class="lin_yihan-goods-list lin_yihan-goods-list-col5 lin_yihan-hot-list-js"></div>
 
     <!-- ===================== 品牌特卖 ===================== -->
-    <h2 class="lyh-section-title">
+    <div class="lin_yihan-m-carnival">年度特卖大会</div>
+    <h2 class="lin_yihan-section-title">
         品牌特卖
-        <span class="lyh-section-sub">大牌折扣 · 天天上新</span>
+        <span class="lin_yihan-section-sub">大牌折扣 · 天天上新</span>
     </h2>
-    <div class="lyh-brand-wall lyh-brand-wall-js"></div>
+    <div class="lin_yihan-brand-wall lin_yihan-brand-wall-js"></div>
 
     <!-- ===================== 服务承诺 ===================== -->
-    <div class="lyh-promise">
-        <div class="lyh-promise-item">
-            <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-shield"></use></svg>
+    <div class="lin_yihan-promise">
+        <div class="lin_yihan-promise-item">
+            <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-shield"></use></svg>
             <div>
                 <h4>正品保障</h4>
                 <p>品牌授权，假一赔十</p>
             </div>
         </div>
-        <div class="lyh-promise-item">
-            <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-refund"></use></svg>
+        <div class="lin_yihan-promise-item">
+            <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-refund"></use></svg>
             <div>
                 <h4>七天无理由</h4>
                 <p>不满意可随时退换</p>
             </div>
         </div>
-        <div class="lyh-promise-item">
-            <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-truck"></use></svg>
+        <div class="lin_yihan-promise-item">
+            <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-truck"></use></svg>
             <div>
                 <h4>满 199 包邮</h4>
                 <p>48 小时内极速发货</p>
             </div>
         </div>
-        <div class="lyh-promise-item">
-            <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-service"></use></svg>
+        <div class="lin_yihan-promise-item">
+            <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-service"></use></svg>
             <div>
                 <h4>贴心客服</h4>
                 <p>9:00 - 22:00 在线</p>
@@ -222,67 +305,67 @@
 </div>
 
 <!-- ===================== 页脚 ===================== -->
-<div class="lyh-footer">
-    <div class="lyh-container">
-        <div class="lyh-footer-service">
-            <div class="lyh-footer-service-item">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-check"></use></svg>100% 正品
+<div class="lin_yihan-footer">
+    <div class="lin_yihan-container">
+        <div class="lin_yihan-footer-service">
+            <div class="lin_yihan-footer-service-item">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-check"></use></svg>100% 正品
             </div>
-            <div class="lyh-footer-service-item">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-refund"></use></svg>七天无理由退换
+            <div class="lin_yihan-footer-service-item">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-refund"></use></svg>七天无理由退换
             </div>
-            <div class="lyh-footer-service-item">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-truck"></use></svg>全场满 199 包邮
+            <div class="lin_yihan-footer-service-item">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-truck"></use></svg>全场满 199 包邮
             </div>
-            <div class="lyh-footer-service-item">
-                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-lock"></use></svg>安全支付
+            <div class="lin_yihan-footer-service-item">
+                <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-lock"></use></svg>安全支付
             </div>
         </div>
-        <div class="lyh-footer-main">
-            <div class="lyh-footer-col">
+        <div class="lin_yihan-footer-main">
+            <div class="lin_yihan-footer-col">
                 <h4>关于我们</h4>
                 <a href="help.html">公司介绍</a>
                 <a href="help.html">加入我们</a>
                 <a href="help.html">联系我们</a>
                 <a href="help.html">服务协议</a>
             </div>
-            <div class="lyh-footer-col">
+            <div class="lin_yihan-footer-col">
                 <h4>购物指南</h4>
                 <a href="help.html">购物流程</a>
                 <a href="help.html">常见问题</a>
                 <a href="help.html">支付方式</a>
                 <a href="help.html">售后政策</a>
             </div>
-            <div class="lyh-footer-col">
+            <div class="lin_yihan-footer-col">
                 <h4>会员服务</h4>
                 <a href="member.html">会员中心</a>
                 <a href="brand.html">品牌特卖</a>
                 <a href="flashsale.html">限时抢购</a>
                 <a href="admin.html">后台管理</a>
             </div>
-            <div class="lyh-footer-col">
+            <div class="lin_yihan-footer-col">
                 <h4>配送方式</h4>
                 <a href="help.html">配送范围</a>
                 <a href="help.html">配送费用</a>
                 <a href="help.html">物流查询</a>
                 <a href="help.html">验货签收</a>
             </div>
-            <div class="lyh-footer-qrcode">
+            <div class="lin_yihan-footer-qrcode">
                 <img src="images/qrcode.svg" alt="唯品会手机版二维码">
                 <p>扫码下载手机版</p>
             </div>
         </div>
     </div>
-    <div class="lyh-footer-copy">
-        <div class="lyh-container">
+    <div class="lin_yihan-footer-copy">
+        <div class="lin_yihan-container">
             <p>唯品会特卖商城（教学演示项目） · 高级网页设计 I 课程作品</p>
             <p>学号：24002120622 &nbsp; 姓名：林奕含 &nbsp; 班级：商务24006 &nbsp; 所有资源均为本地资源</p>
         </div>
     </div>
 </div>
 
-<button type="button" class="lyh-to-top" aria-label="回到顶部">
-    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-top"></use></svg>
+<button type="button" class="lin_yihan-to-top" aria-label="回到顶部">
+    <svg class="lin_yihan-icon" aria-hidden="true"><use href="#lin_yihan-i-top"></use></svg>
 </button>
 
 <script src="js/icons.js"></script>
