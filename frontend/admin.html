@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- ==========================================================================
+     唯品会特卖商城 · 后台管理
+     学号：24002120622   姓名：林奕含   班级：商务24006
+     时间：2026-12-04　大模型：DeepSeek-V4.1-Flash
+     说明：左侧菜单 + 右侧内容的后台布局，包含数据看板（指标卡、柱状图、
+          环形图）、商品 / 订单 / 会员三个实体的搜索、分页与增删改，
+          后台页面与受保护操作均需登录 token，未登录跳转登录页。
+     ========================================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唯品会特卖商城 · 后台管理 - 24002120622 林奕含</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <!-- 默认手机版：右下角按钮可切换电脑版，选择会被记住 -->
+    <script>(function () {
+        var lyhMode = "mobile";
+        try { lyhMode = window.localStorage.getItem("lyh_view") || "mobile"; } catch (lyhErr) { }
+        if (lyhMode !== "desktop") { document.documentElement.className += " lyh-app"; }
+    })();</script>
+    <link rel="stylesheet" href="css/linyihan.css">
+</head>
+<body>
+<div class="lyh-admin-layout">
+    <!-- ===================== 后台左侧菜单 ===================== -->
+    <aside class="lyh-admin-aside">
+        <div class="lyh-admin-logo">
+            <img src="images/logo-white.svg" alt="唯品会">
+        </div>
+        <nav class="lyh-admin-menu lyh-admin-menu-js">
+            <a href="javascript:;" class="lyh-admin-menu-on" data-lyh-admin="dashboard">
+                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-dashboard"></use></svg>
+                <span>数据看板</span>
+            </a>
+            <a href="javascript:;" data-lyh-admin="goods">
+                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-box"></use></svg>
+                <span>商品管理</span>
+            </a>
+            <a href="javascript:;" data-lyh-admin="order">
+                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-list"></use></svg>
+                <span>订单管理</span>
+            </a>
+            <a href="javascript:;" data-lyh-admin="member">
+                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-user"></use></svg>
+                <span>会员管理</span>
+            </a>
+            <a href="index.html">
+                <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-home"></use></svg>
+                <span>返回前台</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ===================== 后台右侧内容 ===================== -->
+    <div class="lyh-admin-body">
+        <div class="lyh-admin-top">
+            <h2 class="lyh-admin-title-js">数据看板</h2>
+            <div class="lyh-admin-top-right">
+                <span>今天是 2026-12-04</span>
+                <span>管理员：林奕含</span>
+                <a href="javascript:;" class="lyh-admin-logout-js">退出登录</a>
+                <img src="images/avatar.svg" alt="管理员头像">
+            </div>
+        </div>
+
+        <div class="lyh-admin-content">
+            <!-- 数据看板 -->
+            <div data-lyh-admin-box="dashboard">
+                <div class="lyh-admin-stats lyh-admin-stats-js"></div>
+                <div class="lyh-admin-charts">
+                    <div class="lyh-admin-chart-card">
+                        <h3>近 7 日销售额趋势（单位：元）</h3>
+                        <div class="lyh-bar-chart lyh-bar-chart-js"></div>
+                    </div>
+                    <div class="lyh-admin-chart-card">
+                        <h3>品类销售占比</h3>
+                        <div class="lyh-donut">
+                            <div class="lyh-donut-ring lyh-donut-ring-js">
+                                <div class="lyh-donut-hole"><b>100%</b><span>全品类</span></div>
+                            </div>
+                            <ul class="lyh-donut-legend lyh-donut-legend-js"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 商品管理 -->
+            <div class="lyh-hidden" data-lyh-admin-box="goods">
+                <div class="lyh-admin-toolbar">
+                    <div class="lyh-admin-search">
+                        <input type="text" class="lyh-input" data-lyh-search="goods" placeholder="搜索商品名称 / 品牌">
+                        <select class="lyh-select lyh-admin-cate-js"></select>
+                        <button type="button" class="lyh-btn lyh-btn-plain" data-lyh-search-btn="goods">搜索</button>
+                    </div>
+                    <button type="button" class="lyh-btn lyh-btn-primary" data-lyh-add="goods">
+                        <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-plus"></use></svg>
+                        <span>新增商品</span>
+                    </button>
+                </div>
+                <div class="lyh-admin-table-wrap">
+                    <table class="lyh-table">
+                        <thead>
+                        <tr>
+                            <th>商品信息</th>
+                            <th>品牌</th>
+                            <th>分类</th>
+                            <th>特卖价</th>
+                            <th>折扣</th>
+                            <th>库存</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody class="lyh-admin-goods-body-js"></tbody>
+                    </table>
+                </div>
+                <div class="lyh-pager" data-lyh-pager="goods"></div>
+            </div>
+
+            <!-- 订单管理 -->
+            <div class="lyh-hidden" data-lyh-admin-box="order">
+                <div class="lyh-admin-toolbar">
+                    <div class="lyh-admin-search">
+                        <input type="text" class="lyh-input" data-lyh-search="order" placeholder="搜索订单号 / 状态">
+                        <button type="button" class="lyh-btn lyh-btn-plain" data-lyh-search-btn="order">搜索</button>
+                    </div>
+                    <button type="button" class="lyh-btn lyh-btn-primary" data-lyh-add="order">
+                        <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-plus"></use></svg>
+                        <span>新增订单</span>
+                    </button>
+                </div>
+                <div class="lyh-admin-table-wrap">
+                    <table class="lyh-table">
+                        <thead>
+                        <tr>
+                            <th>订单号</th>
+                            <th>下单时间</th>
+                            <th>商品件数</th>
+                            <th>订单金额</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody class="lyh-admin-order-body-js"></tbody>
+                    </table>
+                </div>
+                <div class="lyh-pager" data-lyh-pager="order"></div>
+            </div>
+
+            <!-- 会员管理 -->
+            <div class="lyh-hidden" data-lyh-admin-box="member">
+                <div class="lyh-admin-toolbar">
+                    <div class="lyh-admin-search">
+                        <input type="text" class="lyh-input" data-lyh-search="member" placeholder="搜索昵称 / 手机号 / 等级">
+                        <button type="button" class="lyh-btn lyh-btn-plain" data-lyh-search-btn="member">搜索</button>
+                    </div>
+                    <button type="button" class="lyh-btn lyh-btn-primary" data-lyh-add="member">
+                        <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-plus"></use></svg>
+                        <span>新增会员</span>
+                    </button>
+                </div>
+                <div class="lyh-admin-table-wrap">
+                    <table class="lyh-table">
+                        <thead>
+                        <tr>
+                            <th>会员编号</th>
+                            <th>昵称</th>
+                            <th>手机号</th>
+                            <th>等级</th>
+                            <th>积分</th>
+                            <th>累计订单</th>
+                            <th>累计消费</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody class="lyh-admin-member-body-js"></tbody>
+                    </table>
+                </div>
+                <div class="lyh-pager" data-lyh-pager="member"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button type="button" class="lyh-to-top" aria-label="回到顶部">
+    <svg class="lyh-icon" aria-hidden="true"><use href="#lyh-i-top"></use></svg>
+</button>
+
+<script src="js/icons.js"></script>
+<script src="js/mock-fallback.js"></script>
+<script src="js/common.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
