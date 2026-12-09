@@ -117,3 +117,10 @@
 - **提示词**：不破坏原代码正常运用、能跳转使用的基础上，按图片里的 AGENTS.md 规则改造项目：前端放 frontend/，后端 backend/ 用 Node.js + Express + MySQL，接口 /api/ 前缀、端口 8622，cors、express.static，数据库凭据写 .env，每表至少 8 条测试数据，命名统一 lyh 前缀，补记录文件与统一 JSON 格式。
 - **产出**：frontend/ 与 backend/ 分层；Express 服务（app.js、routes、controllers、models）；MySQL 建表与种子脚本 `npm run db:init`；前端 `LYH.fetchJson` 改为 API 优先、失败降级 mock。
 - **本人修改**：保留原页面结构与交互不变；全站类名由 lin_yihan- 统一替换为 lyh-；数据库未配置时接口自动读 mock 数据，保证页面仍可正常运行。
+## 记录 15
+
+- **时间**：2026-12-09 11:10
+- **模型**：DeepSeek-V4.1-Flash
+- **提示词**：接口测试图。
+- **产出**：`接口测试截图-查询.png`（7 个查询接口）、`接口测试截图-增删改.png`（POST → PUT → GET → DELETE → GET 404 全流程），均为真实调用 8622 服务的返回结果。
+- **本人修改**：先启动后端确认 `/api/health` 返回 db=true，再逐条调用接口并截图；截图同时在状态徽标中标注 HTTP 状态与业务 code，便于区分响应状态与业务结果。
